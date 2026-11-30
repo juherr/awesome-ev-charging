@@ -14,7 +14,7 @@ from datetime import datetime, timedelta, timezone
 import pytest
 
 import pipeline
-from export_helpers import render, write_csv
+from export_helpers import render, row as enriched_row, write_csv
 
 # The autouse `no_network` fixture stubs this; its own tests need the real one.
 real_fetch_readme_content = pipeline.fetch_readme_content
@@ -1829,6 +1829,17 @@ def test_a_negative_llm_call_budget_is_rejected(monkeypatch):
     assert exit_info.value.code == 2
 
 
+def test_only_and_max_llm_calls_combine(tmp_path, capsys):
+    """Each bound holds on its own: the budget caps the named repos too."""
+    backend = Recorder()
+    enriched, _ = run_enrich(
+        tmp_path, [paid("acme/other"), paid("acme/a"), paid("acme/b")], backend,
+        only=["acme/a", "acme/b"], max_llm_calls=1)
+    assert backend.asked == ["acme/a"]
+    assert [r["full_name"] for r in enriched] == ["acme/a"]
+    assert "deferred: 2" in capsys.readouterr().out
+
+
 def test_a_row_with_nothing_to_read_does_not_spend_the_budget(tmp_path, monkeypatch):
     """The backends answer it without starting the CLI, so it costs nothing."""
     spawned = []
@@ -1845,6 +1856,51 @@ def test_a_row_with_nothing_to_read_does_not_spend_the_budget(tmp_path, monkeypa
         pipeline.classify_with_claude, max_llm_calls=1)
     assert len(spawned) == 1
     assert [r["categories"] for r in enriched] == ["", "OCPP > Server"]
+
+
+def published(out):
+    """The full names a render published, in every curation block."""
+    import json
+    with open(out / "data" / "projects.json", encoding="utf-8") as f:
+        names = {p["full_name"] for p in json.load(f)["projects"]}
+    text = (out / "README.md").read_text(encoding="utf-8") + \
+        (out / "legacy-projects.md").read_text(encoding="utf-8")
+    assert all(f"github.com/{name}" in text for name in names)
+    return names
+
+
+def test_adding_one_repo_with_only_keeps_every_published_project(tmp_path):
+    """enrich --only, then render: the listing gains the new repo and loses none.
+
+    The deferred rows are the ones at risk: stale answers, a cached empty
+    category and an unrequested candidate all skip the classifier.
+    """
+    def input_row(name):
+        return {k: v for k, v in enriched_row(name).items() if k in pipeline.CSV_FIELDS}
+
+    listed = [input_row(f"acme/listed-{i}") for i in range(4)]
+    cache = [
+        cached("acme/listed-0", "OCPP > Server", description="Current.",
+               signals=pipeline.classifier_signature(listed[0], "")),
+        cached("acme/listed-1", "OCPP > Misc", description="Current.",
+               signals=pipeline.classifier_signature(listed[1], "")),
+        cached("acme/listed-2", "OCPI > Server", description="Stale.",
+               signals="a-stale-signature"),
+        cached("acme/listed-3", "", signals="a-stale-signature"),
+    ]
+
+    def enrich_and_render(name, rows, backend, **flags):
+        work = tmp_path / name
+        work.mkdir()
+        enriched, _ = run_enrich(work, rows, backend, cache=cache, **flags)
+        return published(render(work, enriched))
+
+    before = enrich_and_render("before", listed, never_asked, max_llm_calls=0)
+    after = enrich_and_render(
+        "after", [*listed, input_row("acme/unrequested"), input_row("acme/new")],
+        Recorder(), only=["acme/new"])
+    assert before == {r["full_name"] for r in listed}
+    assert after == before | {"acme/new"}
 
 
 # --- enrich: a dead backend must not pass for a refresh -----------------------
