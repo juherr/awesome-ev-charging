@@ -149,18 +149,19 @@ hand-edited cells — never use it when you want to keep manual edits.
 
 #### Fix a description
 
-1. `mise run ingest`, then
-   `python pipeline.py enrich --token "$(gh auth token)" --only <owner>/<repo>`,
+1. `mise run ingest`. Always run it: every later `enrich` reads the
+   `repos.csv` it writes, and a fresh checkout has none.
+2. `python pipeline.py enrich --token "$(gh auth token)" --only <owner>/<repo>`,
    so the row's `signals` fingerprint matches the repo as it is today. Skip
-   this only if none of the signature's inputs (listed below) changed since
-   the row was written. `--only` keeps the other repos away from the
+   this step only if none of the signature's inputs (listed below) changed
+   since the row was written. `--only` keeps the other repos away from the
    classifier: see "Add a project".
-2. Edit the `description` cell for that repo's row in `classifications.csv`.
-3. `python pipeline.py enrich --token "$(gh auth token)" --max-llm-calls 0` —
+3. Edit the `description` cell for that repo's row in `classifications.csv`.
+4. `python pipeline.py enrich --token "$(gh auth token)" --max-llm-calls 0` —
    it runs from the cache alone, and carries your edit into
    `repos.enriched.csv`.
-4. `python pipeline.py render --readme README.md --export-dir data`
-5. Commit `classifications.csv` and `README.md`.
+5. `python pipeline.py render --readme README.md --export-dir data`
+6. Commit `classifications.csv` and `README.md`.
 
 The `signals` fingerprint hashes the whole classifier prompt: the repo's GitHub
 description, its topics and the first 4,000 characters of its README
