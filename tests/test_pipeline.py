@@ -1680,6 +1680,11 @@ def test_restamp_accepts_repeated_reask_categories(monkeypatch):
 
 # --- enrich --only / --max-llm-calls: a bounded number of paid calls ----------
 
+def paid(full_name):
+    """A row with something to read: classifying it costs a backend call."""
+    return repo(full_name, description="An OCPP server")
+
+
 class Recorder:
     """A backend stub that answers `OCPP > Server` and records who it was asked."""
 
@@ -1785,7 +1790,7 @@ def test_max_llm_calls_zero_asks_nothing_and_keeps_the_cache(tmp_path):
 def test_max_llm_calls_stops_asking_once_spent(tmp_path, capsys):
     backend = Recorder()
     enriched, _ = run_enrich(
-        tmp_path, [repo("acme/a"), repo("acme/b"), repo("acme/c")], backend, max_llm_calls=1)
+        tmp_path, [paid("acme/a"), paid("acme/b"), paid("acme/c")], backend, max_llm_calls=1)
     assert backend.asked == ["acme/a"]
     assert [r["full_name"] for r in enriched] == ["acme/a"]
     assert "deferred: 2" in capsys.readouterr().out
@@ -1799,7 +1804,7 @@ def test_a_failed_call_counts_against_the_budget(tmp_path):
         asked.append(row["full_name"])
         return None if row["full_name"] == "acme/a" else ocpp_server(row, readme)
 
-    run_enrich(tmp_path, [repo("acme/a"), repo("acme/b")], flaky, max_llm_calls=1,
+    run_enrich(tmp_path, [paid("acme/a"), paid("acme/b")], flaky, max_llm_calls=1,
                expect_exit=True)
     assert asked == ["acme/a"]
 
@@ -1822,6 +1827,24 @@ def test_a_negative_llm_call_budget_is_rejected(monkeypatch):
     with pytest.raises(SystemExit) as exit_info:
         pipeline.main()
     assert exit_info.value.code == 2
+
+
+def test_a_row_with_nothing_to_read_does_not_spend_the_budget(tmp_path, monkeypatch):
+    """The backends answer it without starting the CLI, so it costs nothing."""
+    spawned = []
+
+    def fake_run(cmd, **kwargs):
+        spawned.append(cmd)
+        return types.SimpleNamespace(
+            returncode=0, stdout="Description: An OCPP server.\nCategories:\n- OCPP > Server",
+            stderr="")
+
+    monkeypatch.setattr(pipeline.subprocess, "run", fake_run)
+    enriched, _ = run_enrich(
+        tmp_path, [repo("acme/bare"), repo("acme/new", description="An OCPP server")],
+        pipeline.classify_with_claude, max_llm_calls=1)
+    assert len(spawned) == 1
+    assert [r["categories"] for r in enriched] == ["", "OCPP > Server"]
 
 
 # --- enrich: a dead backend must not pass for a refresh -----------------------

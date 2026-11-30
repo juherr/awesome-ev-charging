@@ -1861,7 +1861,10 @@ def enrich(args):
         cacheable = False
         tag = "⏸️  deferred"
       else:
-        asked += 1
+        # Every backend answers a row with nothing to read without starting
+        # its CLI: that answer is free and does not spend the budget.
+        if has_classifiable_signal(row, readme):
+          asked += 1
         result = classify(row, readme)
         if result is None:
           # The CLI itself failed — not the same as a repo with nothing to
