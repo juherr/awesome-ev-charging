@@ -50,6 +50,7 @@ python pipeline.py ingest --token <GITHUB_PAT> --out repos.csv
 python pipeline.py enrich --in repos.csv --out repos.enriched.csv --token <GITHUB_PAT>
 #   enrich flags: --limit N / --skip-forks / --skip-dormant / --refresh
 #   / --restamp [--reask-category 'Main > Sub' ...] (after a prompt edit)
+#   / --only owner/repo ... / --max-llm-calls N (bound the paid calls; 0 = cache only)
 
 python pipeline.py render --readme README.md   # Stage 3 -> injects the curated
 #   Selection between the markers in README.md and writes the secondary

@@ -97,32 +97,30 @@ Confirm the repo is present:
 grep "<owner>/<repo>" repos.csv
 ```
 
-**Count what `enrich` would pay for before running it.** Between two monthly
-refreshes, `ingest` also picks up repos nobody asked for, and repos already in
-`classifications.csv` may have a stale classifier signature (their
-description, topics or README head changed). Each one is a billed classifier
-call, and the extra rows would land in this PR. On 2026-11-26 (#125), adding
-one repo surfaced 38 new candidates and 31 drifted signatures: 32 paid calls
-instead of 1. When more than the requested repo would be classified:
-
-- Paid pass: write a copy of `repos.csv` holding only the header and the
-  requested repo, and run `enrich --in <that copy>`. Only that row is
-  classified and added to `classifications.csv`.
-- Free pass: write a second copy keeping the header, the rows already in
-  `classifications.csv` and the requested repo. Run
-  `enrich --in <second copy> --restamp --cache <throwaway copy of classifications.csv>`,
-  so the drifted rows are re-stamped without an LLM call (a cached row with
-  empty categories is still asked) and `render` gets a complete
-  `repos.enriched.csv`. The real `classifications.csv` keeps only
-  the new row; check with `git diff --stat classifications.csv` (+1 line).
-- Leave the new candidates and the drift to the monthly `refresh-metadata`
-  run, and say so in the PR body.
-
-### 3. Enrich → classifies the new repo
+### 3. Enrich → classifies the new repo, and only it
 
 ```bash
-mise run enrich
+python pipeline.py enrich --token "$(gh auth token)" --only <owner>/<repo>
 ```
+
+Do not run a plain `mise run enrich` here. Between two monthly refreshes,
+`ingest` also picks up repos nobody asked for, and repos already in
+`classifications.csv` may have a stale classifier signature (their
+description, topics or README head changed). A plain `enrich` asks the
+classifier about every one of them: each is a billed call, and the extra rows
+land in this PR. On 2026-11-26 (#125), adding one repo surfaced 38 new
+candidates and 31 drifted signatures: 32 paid calls instead of 1.
+
+`--only` lets only the named repo reach the classifier (repeat it for each repo
+the request adds). Every other row that would have been asked is **deferred**:
+its cached answer goes to `repos.enriched.csv` as it is and its cache entry
+keeps its stale signature, so the monthly `refresh-metadata` run still asks it;
+a candidate with no cached answer is left out of `repos.enriched.csv`, so it
+does not render. Cached rows with an empty category are deferred too. The
+run's summary line counts them (`deferred: N`), and the per-row `⏸️ deferred`
+lines name them: report that count in the PR body as left to the next
+refresh. `--only` fails when it names a repo absent from `repos.csv`, so a
+typo cannot pass for a run that classified nothing.
 
 - Enrichment is **incremental**: it reuses a cached classification while
   the repo's classifier signature (the `signals` column) is unchanged. The
@@ -131,8 +129,8 @@ mise run enrich
   the taxonomy (`CATEGORY_TREE`) and the classifier instructions
   (`CLASSIFIER_INSTRUCTIONS`). README edits past that cutoff invalidate
   nothing; editing the taxonomy or the instructions invalidates every row.
-  While it is unchanged, only new/changed repos hit the LLM. **Never pass `--refresh`**
-  here — it re-classifies everything and would overwrite any hand-pinned cells.
+  **Never pass `--refresh`** here — it ignores the cache and would overwrite
+  hand-pinned cells.
 - This can take a few minutes (it iterates all repos, fetching READMEs). Run it
   in the background and wait for it to finish rather than polling tightly.
 
@@ -149,8 +147,10 @@ grep "<owner>/<repo>" classifications.csv
 - If it **diverges** and the user's requested category is authoritative → pin it
   by editing that repo's `categories` cell in `classifications.csv` (leave
   `pushed_at` and `signals` untouched — `signals` is the cache key), then re-run
-  `mise run enrich` (cache reuse, no LLM call) so the edit flows into
-  `repos.enriched.csv`. A repo can hold several categories separated by `|`.
+  `python pipeline.py enrich --token "$(gh auth token)" --max-llm-calls 0` so
+  the edit flows into `repos.enriched.csv`. `--max-llm-calls 0` runs from the
+  cache alone and defers the same rows as step 3; a plain `enrich` would pay
+  for all of them. A repo can hold several categories separated by `|`.
   Edit only **after** an `enrich` has stamped the row's current signature: if
   any signature input changed since the row was written, the next `enrich`
   re-classifies it and overwrites the hand edit. That includes a change to the
@@ -177,20 +177,26 @@ The block a repo lands in (`Selection` vs collapsed `Dormant` / `To refine`) is
 decided by a promotion score (star lists / contributor status), not by you — so
 a low-star repo showing up under `To refine` is expected, not a bug.
 
-### 6. Review the diff — expect drift
+### 6. Review the diff — only the new repo is classified
 
-Re-running `ingest`/`enrich` commonly **re-discovers and re-classifies other
-repos** whose README, GitHub description or topics changed since the last run
-(the cache reuse key is the classifier signature, not `pushed_at`). Stars and
-forks change too, for every repo whose cached GitHub response has expired
-(24h `CACHE_TTL`) or once `cache_github/` is cleared — not on every run. So
-the diff on `README.md` / `classifications.csv` is often much larger than your
-single addition. This is normal pipeline drift, not a bug.
-Sanity-check that nothing regressed to an empty category unexpectedly:
+With `--only`, no other repo is re-classified, so the classification diff is
+the new repo alone:
 
 ```bash
-git --no-pager diff --stat
+git --no-pager diff -U0 classifications.csv
 ```
+
+It shows the new row, plus a `pushed_at` update on rows whose cached answer was
+reused (the column records the repo's last push). Any other row whose
+`categories` or `description` changed means a step ran without `--only` or
+`--max-llm-calls 0`: stop and find out which before committing.
+
+`README.md`, `legacy-projects.md` and `data/projects.json` can still move for
+other repos, from metadata alone: stars, forks and dormancy are re-read for
+every repo whose cached GitHub response has expired (24h `CACHE_TTL`), and a
+repo can change block (`Selection` / `Dormant` / `To refine`) with them. That
+costs no classifier call. Mention it in the commit body; it is not a reason to
+re-classify anything.
 
 ### 7. Commit
 
@@ -210,13 +216,14 @@ Requested in issue #<N>. <one-line description>. Classified as <Main > Sub>.
 
 Closes #<N>"
 
-# 2) the regenerated listing (includes unrelated refresh drift)
+# 2) the regenerated listing (the new repo, plus metadata drift)
 git add classifications.csv README.md legacy-projects.md \
   data/projects.json data/manifest.json
-git commit -m "chore(data): refresh project listing (adds <repo>)
+git commit -m "chore(data): add <repo> to the project listing
 
-Re-ran enrich + render. Injects <repo> (<Main > Sub>) and refreshes N
-repos whose README, description or topics changed since the last enrichment."
+Re-ran enrich --only <repo> + render. Injects <repo> (<Main > Sub>).
+N rows were deferred to the next refresh-metadata run; stars and
+forks moved for the repos whose cached GitHub data had expired."
 ```
 
 Conventions to honor:
@@ -248,4 +255,5 @@ outward-facing actions need confirmation.
   `legacy-projects.md`, `data/projects.json`, `data/manifest.json`, and (if
   changed) `pipeline.py`.
 - ✅ Never pass `--refresh` when you want to keep hand-pinned classifications.
+- ✅ Every `enrich` in this workflow carries `--only` or `--max-llm-calls 0`.
 - ✅ No AI/assistant references in commit messages.
