@@ -73,8 +73,8 @@ So decide based on **why** you're refreshing:
   and you can skip straight to render (Step 3). Hand-editing
   `classifications.csv` is *not* one of those cases: `render` reads
   `repos.enriched.csv`, not the classification cache, so keep the cache and
-  re-run `mise run enrich` (incremental, so it's cheap) to carry the edit
-  through, then render.
+  re-run `python pipeline.py enrich --token "$(gh auth token)" --max-llm-calls 0`
+  to carry the edit through from the cache alone, then render.
 
 **Don't clear a fresh cache reflexively.** Clearing forces ~900 API calls and a
 longer run; only do it when you actually want newer-than-cache data. When in
@@ -93,6 +93,25 @@ mise run ingest
 ```
 
 ### 2. Enrich → `repos.enriched.csv`
+
+**Estimate the paid calls first** when the run may be large: the first
+refresh after a long pause, or one after a taxonomy edit. A cache-only run
+against throwaway copies counts them without paying for any:
+
+```bash
+est=$(mktemp -d)
+cp classifications.csv "$est/"
+python pipeline.py enrich --token "$(gh auth token)" --max-llm-calls 0 \
+  --cache "$est/classifications.csv" --out "$est/repos.enriched.csv"
+```
+
+Its `deferred: N` summary count is the number of rows the real run would
+send to the classifier: an upper bound, since a row with no README,
+description or topics is counted but answered without a call. Add the
+`--restamp` and `--reask-category` arguments you plan to use, so the estimate
+matches the real run. The copies keep the real `classifications.csv` untouched:
+even a cache-only run rewrites the `pushed_at` of the rows it reuses. Tell the
+user the count before a large run, then:
 
 ```bash
 mise run enrich
