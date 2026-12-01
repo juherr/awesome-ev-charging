@@ -161,7 +161,9 @@ hand-edited cells — never use it when you want to keep manual edits.
    it runs from the cache alone, and carries your edit into
    `repos.enriched.csv`.
 5. `python pipeline.py render --readme README.md --export-dir data`
-6. Commit `classifications.csv` and `README.md`.
+6. Commit `classifications.csv`, `README.md` and `legacy-projects.md`: a
+   project in the Dormant or To refine group is rendered there, not in the
+   README.
 
 The `signals` fingerprint hashes the whole classifier prompt: the repo's GitHub
 description, its topics and the first 4,000 characters of its README
@@ -205,7 +207,8 @@ model never sees them.
    summary). See
    [Enrich and classification](docs/pipeline-architecture.md#enrich-and-classification).
 4. `python pipeline.py render --readme README.md --export-dir data`
-5. Commit `classifications.csv` and `README.md`.
+5. Commit `classifications.csv`, `README.md` and `legacy-projects.md`: a new
+   repo outside the Selection is rendered there, not in the README.
 
 Whether a repo lands in the **Selection** block or the collapsed **To refine**
 block is decided by a promotion score (the star lists / contributor status), not
