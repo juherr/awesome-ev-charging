@@ -1774,7 +1774,20 @@ def enrich(args):
   # in `--reask-category` are the catch-all buckets the edit split, whose old
   # answers are the ones worth paying for again.
   reask = {label.strip() for label in args.reask_category or []}
-  reused = restamped = classified = failed = unreadable = 0
+  # Adding one repo between two monthly refreshes also meets every candidate
+  # and every drifted signature since the last one: on #125 that was 32 paid
+  # calls instead of 1. `--only` and `--max-llm-calls` bound what may reach
+  # the backend; a row they hold back is deferred to the next refresh.
+  only = {name.lower() for name in args.only} if args.only is not None else None
+  if only is not None:
+    missing = only - {row["full_name"].lower() for row in rows}
+    if missing:
+      print(f"❌ --only names repositories absent from {args.infile}: "
+            f"{', '.join(sorted(missing))}")
+      sys.exit(1)
+  budget = args.max_llm_calls
+  asked = written = 0
+  reused = restamped = classified = failed = unreadable = deferred = 0
   with open(args.out, "w", encoding="utf-8", newline="") as f:
     writer = csv.DictWriter(f, fieldnames=CSV_FIELDS + ["categories", "ocpp_versions", "ocpi_versions"])
     writer.writeheader()
@@ -1831,7 +1844,27 @@ def enrich(args):
         description = prev.get("description", "")
         restamped += 1
         tag = "🔖 restamped"
+      elif ((only is not None and row["full_name"].lower() not in only)
+            or (budget is not None and asked >= budget)):
+        # Held back from the backend. The cached answer is published as it is,
+        # and its entry keeps its old signature: stamping it would hide the
+        # drift from the next refresh, which must still ask. A repo with no
+        # answer yet stays out of the output, or it would render without a
+        # category.
+        deferred += 1
+        stale = cache.get(row["full_name"])
+        if stale is None:
+          print(f"  [{i}/{len(rows)}] ⏸️  deferred, not written: {row['full_name']}")
+          continue
+        row["categories"] = stale.get("categories", "")
+        description = stale.get("description", "")
+        cacheable = False
+        tag = "⏸️  deferred"
       else:
+        # Every backend answers a row with nothing to read without starting
+        # its CLI: that answer is free and does not spend the budget.
+        if has_classifiable_signal(row, readme):
+          asked += 1
         result = classify(row, readme)
         if result is None:
           # The CLI itself failed — not the same as a repo with nothing to
@@ -1861,13 +1894,14 @@ def enrich(args):
         if paid:
           save_classifications(args.cache, cache)
       writer.writerow(row)
+      written += 1
       f.flush()
       print(f"  [{i}/{len(rows)}] {tag}: {row['full_name']} -> {row['categories'] or '(none)'}")
 
   save_classifications(args.cache, cache)
-  print(f"\n✅ Wrote {len(rows)} enriched repositories to {args.out}")
+  print(f"\n✅ Wrote {written} enriched repositories to {args.out}")
   print(f"   classified: {classified} — reused: {reused} — restamped: {restamped}"
-        f" — failed: {failed}"
+        f" — failed: {failed} — deferred: {deferred}"
         f" — README unreadable: {unreadable} — cache: {args.cache} ({len(cache)} entries)")
 
   # Every repo the backend was asked about came back a hard failure. Each one
@@ -2521,6 +2555,14 @@ def main():
                         help="With --restamp: ask again for a stale answer holding "
                              "this category (repeatable), unless CATEGORY_OVERRIDES "
                              "pins the repo.")
+  p_enrich.add_argument("--only", action="append", metavar="OWNER/REPO",
+                        help="Only this repo may reach the classifier (repeatable); "
+                             "every other row is deferred: its cached answer is kept "
+                             "unstamped, and a row with none is left out of --out.")
+  p_enrich.add_argument("--max-llm-calls", type=int, metavar="N",
+                        help="Ask the classifier at most N times, failures included; "
+                             "the rows past the budget are deferred as with --only. "
+                             "0 runs from the cache alone.")
   p_enrich.set_defaults(func=enrich)
 
   p_render = sub.add_parser("render", help="Render a curated Markdown view from the enriched CSV.")
@@ -2561,6 +2603,8 @@ def main():
       p_enrich.error("--restamp and --refresh are mutually exclusive")
     if args.reask_category and not args.restamp:
       p_enrich.error("--reask-category only applies with --restamp")
+    if args.max_llm_calls is not None and args.max_llm_calls < 0:
+      p_enrich.error("--max-llm-calls must be 0 or more")
   args.func(args)
 
 

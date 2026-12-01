@@ -14,7 +14,7 @@ from datetime import datetime, timedelta, timezone
 import pytest
 
 import pipeline
-from export_helpers import render, write_csv
+from export_helpers import render, row as enriched_row, write_csv
 
 # The autouse `no_network` fixture stubs this; its own tests need the real one.
 real_fetch_readme_content = pipeline.fetch_readme_content
@@ -55,7 +55,7 @@ def run_enrich(tmp_path, rows, classify, cache=(), expect_exit=False, **override
         infile=str(infile), out=str(tmp_path / "repos.enriched.csv"),
         cache=str(cache_path), token=None, limit=None, classifier="stub",
         skip_forks=False, skip_dormant=False, refresh=False,
-        restamp=False, reask_category=None,
+        restamp=False, reask_category=None, only=None, max_llm_calls=None,
     )
     args.__dict__.update(overrides)
 
@@ -1676,6 +1676,231 @@ def test_restamp_accepts_repeated_reask_categories(monkeypatch):
     pipeline.main()
     assert seen[0].restamp is True
     assert seen[0].reask_category == ["OCPP > Misc", "ISO 15118 > Misc"]
+
+
+# --- enrich --only / --max-llm-calls: a bounded number of paid calls ----------
+
+def paid(full_name):
+    """A row with something to read: classifying it costs a backend call."""
+    return repo(full_name, description="An OCPP server")
+
+
+class Recorder:
+    """A backend stub that answers `OCPP > Server` and records who it was asked."""
+
+    def __init__(self):
+        self.asked = []
+
+    def __call__(self, row, readme):
+        self.asked.append(row["full_name"])
+        return ("A fresh answer.", [("OCPP", "Server")])
+
+
+def test_only_asks_the_named_repo_among_thirty_stale_ones(tmp_path):
+    """On #125, adding one repo between two refreshes paid for 32 answers.
+
+    The stale rows keep their cached answer and their old signature, so the
+    next monthly refresh still sees them as stale and asks them then.
+    """
+    stale = [repo(f"acme/stale-{i}", description="An OCPP server") for i in range(30)]
+    backend = Recorder()
+    enriched, cache = run_enrich(
+        tmp_path, [*stale, repo("acme/new", description="An OCPP server")], backend,
+        only=["acme/new"],
+        cache=[cached(r["full_name"], "OCPP > Misc", description="Cached.",
+                      signals="a-stale-signature") for r in stale])
+    assert backend.asked == ["acme/new"]
+    by_name = {r["full_name"]: r for r in enriched}
+    assert by_name["acme/new"]["categories"] == "OCPP > Server"
+    assert by_name["acme/stale-0"]["categories"] == "OCPP > Misc"
+    assert by_name["acme/stale-0"]["description"] == "Cached."
+    assert cache["acme/new"]["categories"] == "OCPP > Server"
+    assert {cache[r["full_name"]]["signals"] for r in stale} == {"a-stale-signature"}
+
+
+def test_only_does_not_ask_a_named_repo_whose_answer_is_current(tmp_path):
+    entry = repo(description="An OCPP server")
+    backend = Recorder()
+    enriched, _ = run_enrich(
+        tmp_path, [entry], backend, only=["acme/charger"],
+        cache=[cached("acme/charger", "OCPP > Misc",
+                      signals=pipeline.classifier_signature(entry, ""))])
+    assert backend.asked == []
+    assert enriched[0]["categories"] == "OCPP > Misc"
+
+
+@pytest.mark.parametrize("restamp", [False, True])
+def test_only_defers_a_cached_empty_answer_with_something_to_read(tmp_path, restamp):
+    """Reuse and `--restamp` both re-ask an empty answer; `--only` must not."""
+    backend = Recorder()
+    enriched, cache = run_enrich(
+        tmp_path, [repo("acme/empty", description="An OCPP server"), repo("acme/new")],
+        backend, only=["acme/new"], restamp=restamp,
+        cache=[cached("acme/empty", "", signals="a-stale-signature")])
+    assert backend.asked == ["acme/new"]
+    assert [r["categories"] for r in enriched if r["full_name"] == "acme/empty"] == [""]
+    assert cache["acme/empty"]["signals"] == "a-stale-signature"
+
+
+def test_only_leaves_an_unrequested_new_candidate_out_of_the_output(tmp_path, capsys):
+    """Rendered with no category, it would land under "Uncategorized" in this PR."""
+    backend = Recorder()
+    enriched, cache = run_enrich(
+        tmp_path, [repo("acme/unrequested"), repo("acme/new")], backend, only=["acme/new"])
+    assert backend.asked == ["acme/new"]
+    assert [r["full_name"] for r in enriched] == ["acme/new"]
+    assert "acme/unrequested" not in cache
+    assert "deferred: 1" in capsys.readouterr().out
+
+
+def test_only_matches_names_case_insensitively(tmp_path):
+    backend = Recorder()
+    run_enrich(tmp_path, [repo("Acme/New")], backend, only=["acme/new"])
+    assert backend.asked == ["Acme/New"]
+
+
+def test_only_rejects_a_repo_missing_from_the_input(tmp_path):
+    """A typo would otherwise classify nothing and report success."""
+    backend = Recorder()
+    # It stops before opening the output, so there is nothing to read back.
+    with pytest.raises(SystemExit):
+        run_enrich(tmp_path, [repo("acme/new")], backend, only=["acme/typo"])
+    assert backend.asked == []
+
+
+def test_max_llm_calls_zero_asks_nothing_and_keeps_the_cache(tmp_path):
+    """The free pass: after a hand-pinned category, or to count the paid calls."""
+    entry = repo("acme/current", description="An OCPP server")
+    rows = [entry, repo("acme/stale", description="An OCPP server"),
+            repo("acme/empty", description="An OCPP server"), repo("acme/uncached")]
+    before = [
+        cached("acme/current", "OCPP > Server", description="Cached.",
+               signals=pipeline.classifier_signature(entry, "")),
+        cached("acme/stale", "OCPP > Misc", description="Pinned.", signals="a-stale-signature"),
+        cached("acme/empty", "", signals="a-stale-signature"),
+    ]
+    enriched, cache = run_enrich(tmp_path, rows, never_asked, max_llm_calls=0, cache=before)
+    assert [r["full_name"] for r in enriched] == ["acme/current", "acme/stale", "acme/empty"]
+    assert [r["categories"] for r in enriched] == ["OCPP > Server", "OCPP > Misc", ""]
+    keep = ("categories", "description", "signals")
+    assert {n: {k: e[k] for k in keep} for n, e in cache.items()} == \
+           {e["full_name"]: {k: e[k] for k in keep} for e in before}
+
+
+def test_max_llm_calls_stops_asking_once_spent(tmp_path, capsys):
+    backend = Recorder()
+    enriched, _ = run_enrich(
+        tmp_path, [paid("acme/a"), paid("acme/b"), paid("acme/c")], backend, max_llm_calls=1)
+    assert backend.asked == ["acme/a"]
+    assert [r["full_name"] for r in enriched] == ["acme/a"]
+    assert "deferred: 2" in capsys.readouterr().out
+
+
+def test_a_failed_call_counts_against_the_budget(tmp_path):
+    """The backend may bill a call whose answer could not be parsed."""
+    asked = []
+
+    def flaky(row, readme):
+        asked.append(row["full_name"])
+        return None if row["full_name"] == "acme/a" else ocpp_server(row, readme)
+
+    run_enrich(tmp_path, [paid("acme/a"), paid("acme/b")], flaky, max_llm_calls=1,
+               expect_exit=True)
+    assert asked == ["acme/a"]
+
+
+def test_only_and_max_llm_calls_parse_from_the_command_line(monkeypatch):
+    seen = []
+    monkeypatch.setattr(pipeline, "enrich", seen.append)
+    monkeypatch.setattr(pipeline.sys, "argv", [
+        "pipeline.py", "enrich", "--only", "acme/a", "--only", "acme/b",
+        "--max-llm-calls", "2"])
+    pipeline.main()
+    assert seen[0].only == ["acme/a", "acme/b"]
+    assert seen[0].max_llm_calls == 2
+
+
+def test_a_negative_llm_call_budget_is_rejected(monkeypatch):
+    monkeypatch.setattr(pipeline, "enrich", lambda args: None)
+    monkeypatch.setattr(pipeline.sys, "argv",
+                        ["pipeline.py", "enrich", "--max-llm-calls", "-1"])
+    with pytest.raises(SystemExit) as exit_info:
+        pipeline.main()
+    assert exit_info.value.code == 2
+
+
+def test_only_and_max_llm_calls_combine(tmp_path, capsys):
+    """Each bound holds on its own: the budget caps the named repos too."""
+    backend = Recorder()
+    enriched, _ = run_enrich(
+        tmp_path, [paid("acme/other"), paid("acme/a"), paid("acme/b")], backend,
+        only=["acme/a", "acme/b"], max_llm_calls=1)
+    assert backend.asked == ["acme/a"]
+    assert [r["full_name"] for r in enriched] == ["acme/a"]
+    assert "deferred: 2" in capsys.readouterr().out
+
+
+def test_a_row_with_nothing_to_read_does_not_spend_the_budget(tmp_path, monkeypatch):
+    """The backends answer it without starting the CLI, so it costs nothing."""
+    spawned = []
+
+    def fake_run(cmd, **kwargs):
+        spawned.append(cmd)
+        return types.SimpleNamespace(
+            returncode=0, stdout="Description: An OCPP server.\nCategories:\n- OCPP > Server",
+            stderr="")
+
+    monkeypatch.setattr(pipeline.subprocess, "run", fake_run)
+    enriched, _ = run_enrich(
+        tmp_path, [repo("acme/bare"), repo("acme/new", description="An OCPP server")],
+        pipeline.classify_with_claude, max_llm_calls=1)
+    assert len(spawned) == 1
+    assert [r["categories"] for r in enriched] == ["", "OCPP > Server"]
+
+
+def published(out):
+    """The full names a render published, in every curation block."""
+    import json
+    with open(out / "data" / "projects.json", encoding="utf-8") as f:
+        names = {p["full_name"] for p in json.load(f)["projects"]}
+    text = (out / "README.md").read_text(encoding="utf-8") + \
+        (out / "legacy-projects.md").read_text(encoding="utf-8")
+    assert all(f"github.com/{name}" in text for name in names)
+    return names
+
+
+def test_adding_one_repo_with_only_keeps_every_published_project(tmp_path):
+    """enrich --only, then render: the listing gains the new repo and loses none.
+
+    The deferred rows are the ones at risk: stale answers, a cached empty
+    category and an unrequested candidate all skip the classifier.
+    """
+    def input_row(name):
+        return {k: v for k, v in enriched_row(name).items() if k in pipeline.CSV_FIELDS}
+
+    listed = [input_row(f"acme/listed-{i}") for i in range(4)]
+    cache = [
+        cached("acme/listed-0", "OCPP > Server", description="Current.",
+               signals=pipeline.classifier_signature(listed[0], "")),
+        cached("acme/listed-1", "OCPP > Misc", description="Current.",
+               signals=pipeline.classifier_signature(listed[1], "")),
+        cached("acme/listed-2", "OCPI > Server", description="Stale.",
+               signals="a-stale-signature"),
+        cached("acme/listed-3", "", signals="a-stale-signature"),
+    ]
+
+    def enrich_and_render(name, rows, backend, **flags):
+        work = tmp_path / name
+        work.mkdir()
+        enriched, _ = run_enrich(work, rows, backend, cache=cache, **flags)
+        return published(render(work, enriched))
+
+    before = enrich_and_render("before", listed, never_asked, max_llm_calls=0)
+    after = enrich_and_render(
+        "after", [*listed, input_row("acme/unrequested"), input_row("acme/new")],
+        Recorder(), only=["acme/new"])
+    assert before == {r["full_name"] for r in listed}
+    assert after == before | {"acme/new"}
 
 
 # --- enrich: a dead backend must not pass for a refresh -----------------------

@@ -149,14 +149,21 @@ hand-edited cells — never use it when you want to keep manual edits.
 
 #### Fix a description
 
-1. `mise run ingest` then `mise run enrich`, so the row's `signals` fingerprint
-   matches the repo as it is today. Skip this only if none of the signature's
-   inputs (listed below) changed since the row was written.
-2. Edit the `description` cell for that repo's row in `classifications.csv`.
-3. `mise run enrich` again — it reuses the cache (no LLM call) because the
-   fingerprint still matches, and carries your edit into `repos.enriched.csv`.
-4. `python pipeline.py render --readme README.md --export-dir data`
-5. Commit `classifications.csv` and `README.md`.
+1. `mise run ingest`. Always run it: every later `enrich` reads the
+   `repos.csv` it writes, and a fresh checkout has none.
+2. `python pipeline.py enrich --token "$(gh auth token)" --only <owner>/<repo>`,
+   so the row's `signals` fingerprint matches the repo as it is today. Skip
+   this step only if none of the signature's inputs (listed below) changed
+   since the row was written. `--only` keeps the other repos away from the
+   classifier: see "Add a project".
+3. Edit the `description` cell for that repo's row in `classifications.csv`.
+4. `python pipeline.py enrich --token "$(gh auth token)" --max-llm-calls 0` —
+   it runs from the cache alone, and carries your edit into
+   `repos.enriched.csv`.
+5. `python pipeline.py render --readme README.md --export-dir data`
+6. Commit `classifications.csv`, `README.md` and `legacy-projects.md`: a
+   project in the Dormant or To refine group is rendered there, not in the
+   README.
 
 The `signals` fingerprint hashes the whole classifier prompt: the repo's GitHub
 description, its topics and the first 4,000 characters of its README
@@ -173,7 +180,9 @@ model never sees them.
 #### Change or move a category (section)
 
 - *Option A — edit the data:* change the `categories` cell in
-  `classifications.csv`, then `mise run enrich` → `render`.
+  `classifications.csv`, then
+  `python pipeline.py enrich --token "$(gh auth token)" --max-llm-calls 0`
+  → `render`. The same fingerprint rule as for a description applies.
 - *Option B — code override (most robust):* add an entry to `CATEGORY_OVERRIDES`
   in `pipeline.py`, e.g. `"owner/repo": "Other > Battery"`, then just
   `python pipeline.py render --readme README.md --export-dir data`. This is applied
@@ -190,10 +199,16 @@ model never sees them.
    - add its `owner/repo` to `ADDITIONAL_REPOS` in `pipeline.py`, or
    - add a GitHub link to it anywhere in `README.md`.
 2. `mise run ingest`
-3. `mise run enrich` — classifies the new repo and appends it to
-   `classifications.csv`.
+3. `python pipeline.py enrich --token "$(gh auth token)" --only <owner>/<repo>`
+   — classifies the new repo and appends it to `classifications.csv`. A plain
+   `mise run enrich` would also pay for every new candidate and every repo
+   whose description, topics or README changed since the last monthly
+   refresh; `--only` defers them to that refresh (`deferred: N` in the
+   summary). See
+   [Enrich and classification](docs/pipeline-architecture.md#enrich-and-classification).
 4. `python pipeline.py render --readme README.md --export-dir data`
-5. Commit `classifications.csv` and `README.md`.
+5. Commit `classifications.csv`, `README.md` and `legacy-projects.md`: a new
+   repo outside the Selection is rendered there, not in the README.
 
 Whether a repo lands in the **Selection** block or the collapsed **To refine**
 block is decided by a promotion score (the star lists / contributor status), not
