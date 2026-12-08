@@ -955,7 +955,7 @@ Datasets and data APIs about EV charging. Where a project also publishes its cod
 - [LiveChargeMap open statistics](https://livechargemap.com/stats) - Daily statistics on the share of public charge points reporting live availability status, by country and operator, in JSON and CSV, under CC BY 4.0 with the credit "LiveChargeMap".
 - [Open Charge Map API](https://openchargemap.org/develop/api) - Global crowdsourced registry of charging locations with a free REST API (key required); user-contributed data under CC BY 4.0, imported data under each provider's terms.
 - [Open IDRO Directory API](https://idro.juherr.dev/docs) - Read-only API over CPO and eMSP e-mobility identifiers aggregated from national IDRO registries, with per-source provenance; reuse terms vary by source.
-- [Laadprijzen NL](https://github.com/clardale/laadprijzen-nl) - Daily history of the public charging price per kWh per operator in the Netherlands (median over each operator's charge points), derived from the open NDW tariff files; CSV, CC0. NDW itself only publishes the current tariffs.
+- [Laadprijzen NL](https://github.com/clardale/laadprijzen-nl) - Daily history of the public charging price per kWh per operator in the Netherlands (median over each operator's charge points with a simple per-kWh tariff; time-based, parking and other complex tariffs are excluded, and operators with fewer than 300 qualifying points are left out), derived from the open NDW tariff files; CSV, CC0. NDW itself only publishes the current tariffs.
 
 ## Contributing
 
