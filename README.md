@@ -955,7 +955,7 @@ Datasets and data APIs about EV charging. Where a project also publishes its cod
 - [LiveChargeMap open statistics](https://livechargemap.com/stats) - Daily statistics on the share of public charge points reporting live availability status, by country and operator, in JSON and CSV, under CC BY 4.0 with the credit "LiveChargeMap".
 - [Open Charge Map API](https://openchargemap.org/develop/api) - Global crowdsourced registry of charging locations with a free REST API (key required); user-contributed data under CC BY 4.0, imported data under each provider's terms.
 - [Open IDRO Directory API](https://idro.juherr.dev/docs) - Read-only API over CPO and eMSP e-mobility identifiers aggregated from national IDRO registries, with per-source provenance; reuse terms vary by source.
-
+- [VeriApi.Pro EV charging API](https://veriapi.pro/api/sarj-istasyonu-api) - REST API for public charging stations in Türkiye, with locations, connectors, power and operator tariffs in JSON or GeoJSON; API key required, free plan with a daily limit, documentation in Turkish.
 ## Contributing
 
 Contributions are welcome! If you know of a tool or resource that is not on the list, please feel free to add it.
