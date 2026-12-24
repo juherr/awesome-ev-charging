@@ -415,6 +415,8 @@ Charge-point simulators emulate the charger to exercise a CSMS; CSMS simulators 
 
 Message inspection groups contain OCPP DebugKit, CheckOCPP, dsV2Gshark and trace decoders. They help inspect, validate or replay exchanges; a valid trace does not demonstrate complete protocol conformance. Testing & conformance groups contain developer test suites such as tzi-OCTT, whose name does not establish OCA recognition, while Security testing groups cover fuzzing, packet injection and related research. These labels describe the tool's purpose, not an official approval.
 
+- [EVtivity Lab](https://lab.evtivity.com) - Free hosted tool that tests a real charge point over OCPP-J 1.6, 2.0.1 and 2.1: the charger connects by WebSocket, guided steps cover the actions at the charger, and the run ends in a PDF report. No account; the service is closed source, and [each test case is documented](https://evtivity.com/docs/conformance/charging-station-ocpp21). Not an OCA certification.
+
 ### Certification and interoperability
 
 - [OCA testing and certification FAQ](https://openchargealliance.org/faq/) - Explains OCTT and the official OCPP certification process through designated laboratories; passing developer tests or running OCTT independently does not grant certification.
