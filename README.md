@@ -988,6 +988,7 @@ Hosted APIs, open or commercial. Reuse follows the terms of each service and of 
 
 - [Open Charge Map API](https://openchargemap.org/develop/api) - Global crowdsourced registry of charging locations with a free REST API (key required); user-contributed data under CC BY 4.0, imported data under each provider's terms.
 - [Open IDRO Directory API](https://idro.juherr.dev/docs) - Read-only API over CPO and eMSP e-mobility identifiers aggregated from national IDRO registries, with per-source provenance; reuse terms vary by source. Run by the maintainer of this list.
+- [VeriApi.Pro EV charging API](https://veriapi.pro/api/sarj-istasyonu-api) - Commercial REST API for public charging stations in Türkiye: locations, connectors, power and operator tariffs, in JSON or GeoJSON. Stations come mainly from the EPDK licence register, refreshed daily, and a few from an open community database that the documentation does not name; tariffs are updated by hand. API key required; the free plan has a daily limit, with only a small trial of live availability. The data is not openly licensed: under the [terms](https://veriapi.pro/kosullar), offering it to others as a feature of your product needs a paid plan, and republishing it as a data service needs a written agreement. Documentation in Turkish.
 
 ## Contributing
 
