@@ -24,6 +24,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.63.0",
     "@types/node": "^22.20.7",
     "ajv": "^8.20.0",
     "typescript": "^6.0.3",

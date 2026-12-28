@@ -69,6 +69,7 @@ python discovery.py --sources discovery-sources.toml --report <path> [--token T]
 
 mise run site-install # npm ci in site/
 mise run site-check   # astro check + vitest + build against site/fixtures/data + link check
+mise run site-e2e     # Playwright tests against the fixture (browser: see docs/site.md)
 mise run site-build   # build from AEC_DATA_DIR (default ../data, relative to site/)
 mise run site-fixture # regenerate site/fixtures/data/ after an exporter change
 ```

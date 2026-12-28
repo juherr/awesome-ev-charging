@@ -1,0 +1,32 @@
+import { expect, test } from '@playwright/test';
+import { csmsProducts, expectQuery } from './support';
+
+const rows = '#csms-table tbody tr:visible';
+const certifiedOpen = csmsProducts.filter((p) => p.source_available && p.certificates.length);
+
+test('combines filters, and keeps them on reload', async ({ page }) => {
+  await page.goto('csms/');
+  await expect(page.locator(rows)).toHaveCount(csmsProducts.length);
+  await page.getByLabel('Source available').check();
+  await page.getByLabel('OCA certificate').check();
+  await expectQuery(page, '?certified=1&source=1');
+  await page.reload();
+  await expect(page.locator(rows)).toHaveCount(certifiedOpen.length);
+  await expect(page.locator('#csms-count')).toHaveText(`${certifiedOpen.length} of ${csmsProducts.length} products`);
+  await expect(page.getByLabel('Source available')).toBeChecked();
+});
+
+test('follows Back to an older address of the same page', async ({ page }) => {
+  await page.goto('csms/?q=citrineos');
+  const found = await page.locator(rows).count();
+  expect(found).toBeGreaterThan(0);
+  // A details link is a page anchor: it adds a history entry, the filters do not.
+  await page.locator(rows).first().getByRole('link', { name: /^Details of/ }).click();
+  await page.getByLabel('Search products and companies').fill('no such product');
+  await expect(page.getByRole('heading', { name: 'No product matches these filters' })).toBeVisible();
+
+  await page.goBack();
+  await expectQuery(page, '?q=citrineos');
+  await expect(page.getByLabel('Search products and companies')).toHaveValue('citrineos');
+  await expect(page.locator(rows)).toHaveCount(found);
+});
