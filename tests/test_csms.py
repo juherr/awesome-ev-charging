@@ -578,3 +578,8 @@ def test_the_committed_mirror_is_unique_and_safe_in_a_table():
   assert len(numbers) == len(set(numbers))
   # Re-cleaning an escaped value escapes it again, so undo the escape first.
   assert all(csms.clean(v.replace(r"\|", "|")) == v for r in rows for v in r.values())
+
+
+def test_an_unreadable_date_stays_in_its_cell():
+  assert csms.parse_oca_date("soon | later\n") == r"soon \| later"
+  assert csms.parse_oca_date("July 18th 2023") == "2023-07-18"

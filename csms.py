@@ -357,13 +357,13 @@ _MONTHS = {m: i for i, m in enumerate(
 
 
 def parse_oca_date(text):
-  """Convert an OCA date ("July 18th 2023") to ISO, or return it unchanged."""
+  """Convert an OCA date ("July 18th 2023") to ISO, or return it cleaned but unconverted."""
   m = _ORDINAL_DATE_RE.match((text or "").strip())
   if not m:
-    return (text or "").strip()
+    return clean(text)
   month = _MONTHS.get(m.group(1).lower())
   if not month:
-    return text.strip()
+    return clean(text)
   return f"{m.group(3)}-{month:02d}-{int(m.group(2)):02d}"
 
 
