@@ -3,6 +3,92 @@
     {
       "categories": [
         {
+          "main": "Other",
+          "sub": "Maps & route planning"
+        }
+      ],
+      "checked_at": "2026-12-28",
+      "code_license": null,
+      "data_license": null,
+      "deployment": [
+        "hosted"
+      ],
+      "description": "REST API of the US National Laboratory of the Rockies (formerly NREL) over the station database of the Alternative Fuels Data Center: EV charging and other alternative fuel stations in the United States and Canada, with search by place or along a route, and a CSV export of the charging ports. API key required, 1,000 requests per hour by default; the documentation does not state a licence for the data",
+      "docs_url": "https://developer.nlr.gov/docs/transportation/alt-fuel-stations-v1/",
+      "id": "afdc-alternative-fuel-stations-api",
+      "kind": "api",
+      "links": [],
+      "name": "Alternative Fuel Stations API",
+      "pricing": null,
+      "pricing_url": null,
+      "repo": null,
+      "source_model": null,
+      "sources": [
+        "https://developer.nlr.gov/docs/transportation/alt-fuel-stations-v1/",
+        "https://developer.nlr.gov/docs/transportation/alt-fuel-stations-v1/all/",
+        "https://developer.nlr.gov/docs/rate-limits/"
+      ],
+      "status": "active",
+      "url": "https://developer.nlr.gov/docs/transportation/alt-fuel-stations-v1/"
+    },
+    {
+      "categories": [
+        {
+          "main": "Other",
+          "sub": "Maps & route planning"
+        }
+      ],
+      "checked_at": "2026-12-28",
+      "code_license": null,
+      "data_license": "etalab-2.0",
+      "deployment": null,
+      "description": "National reference of public charge points in France, published by the national access point from the data of more than 1,500 site owners and operators. Two CSV files that follow the national IRVE schemas: static data, deduplicated and refreshed every night, and dynamic data on state and availability, refreshed at the pace of each producer. Charging prices are planned with version 3 of the schema, in June 2027. Licence Ouverte 2.0; documentation in French",
+      "docs_url": null,
+      "id": "base-nationale-irve",
+      "kind": "dataset",
+      "links": [],
+      "name": "Base nationale des points de recharge (IRVE)",
+      "pricing": "free",
+      "pricing_url": null,
+      "repo": null,
+      "source_model": null,
+      "sources": [
+        "https://transport.data.gouv.fr/datasets/base-nationale-des-points-de-recharge-pour-vehicules-electriques-en-france-irve"
+      ],
+      "status": "active",
+      "url": "https://transport.data.gouv.fr/datasets/base-nationale-des-points-de-recharge-pour-vehicules-electriques-en-france-irve"
+    },
+    {
+      "categories": [
+        {
+          "main": "Other",
+          "sub": "Maps & route planning"
+        }
+      ],
+      "checked_at": "2026-12-28",
+      "code_license": null,
+      "data_license": "CC-BY-4.0",
+      "deployment": null,
+      "description": "Register of public charging stations in Germany, from the notifications that operators send to the federal network agency; only charge points whose notification is complete are in the list. Dated CSV and XLSX snapshots of static data, under CC BY 4.0 with the credit \"Bundesnetzagentur.de\". Documentation in German",
+      "docs_url": null,
+      "id": "bundesnetzagentur-ladesaeulenregister",
+      "kind": "dataset",
+      "links": [],
+      "name": "Ladesäulenregister (Bundesnetzagentur)",
+      "pricing": "free",
+      "pricing_url": null,
+      "repo": null,
+      "source_model": null,
+      "sources": [
+        "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/start.html",
+        "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/Ladesaeulenkarte/start.html"
+      ],
+      "status": "active",
+      "url": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/start.html"
+    },
+    {
+      "categories": [
+        {
           "main": "OCPI",
           "sub": "Misc"
         }
@@ -69,6 +155,36 @@
       "categories": [
         {
           "main": "Other",
+          "sub": "Maps & route planning"
+        }
+      ],
+      "checked_at": "2026-12-28",
+      "code_license": null,
+      "data_license": null,
+      "deployment": [
+        "hosted"
+      ],
+      "description": "Read-only REST API and MCP server for Romania, with charging stations by place, connector or power, and indicative network tariffs in RON per kWh that leave out other session costs. No live availability. No account or key; 120 requests per minute. Stations come mainly from OpenStreetMap (ODbL) and Open Charge Map (CC BY 4.0), and each answer gives its source and licence. Documentation in Romanian",
+      "docs_url": "https://www.elek.ro/dezvoltatori/",
+      "id": "elek-api",
+      "kind": "api",
+      "links": [],
+      "name": "Elek API",
+      "pricing": "free",
+      "pricing_url": "https://www.elek.ro/dezvoltatori/",
+      "repo": null,
+      "source_model": null,
+      "sources": [
+        "https://www.elek.ro/dezvoltatori/",
+        "https://www.elek.ro/metodologie/"
+      ],
+      "status": "active",
+      "url": "https://www.elek.ro/dezvoltatori/"
+    },
+    {
+      "categories": [
+        {
+          "main": "Other",
           "sub": "Analytics & data"
         }
       ],
@@ -91,6 +207,34 @@
       ],
       "status": "active",
       "url": "https://github.com/ultratechai/ev-grid-tariffs"
+    },
+    {
+      "categories": [
+        {
+          "main": "Other",
+          "sub": "Analytics & data"
+        }
+      ],
+      "checked_at": "2026-12-28",
+      "code_license": null,
+      "data_license": "CC-BY-4.0",
+      "deployment": null,
+      "description": "Charge ports and NACS or CCS1 adapter compatibility of electric cars sold in the United States, by make and model year (159 entries), and the state of the UL 2252 evidence for 15 DC adapters; CSV, queryable with SQL, under CC BY 4.0. An independent snapshot of 21 December 2026, not manufacturer data: no adapter in it is confirmed by exact model in the directory of a testing laboratory",
+      "docs_url": null,
+      "id": "ev-nacs-adapter-compat",
+      "kind": "dataset",
+      "links": [],
+      "name": "US NACS and CCS1 adapter compatibility",
+      "pricing": "free",
+      "pricing_url": null,
+      "repo": null,
+      "source_model": null,
+      "sources": [
+        "https://www.dolthub.com/repositories/okleetools/ev-nacs-adapter-compat-2026",
+        "https://evadaptercheck.com/"
+      ],
+      "status": "active",
+      "url": "https://www.dolthub.com/repositories/okleetools/ev-nacs-adapter-compat-2026"
     },
     {
       "categories": [
@@ -125,6 +269,77 @@
       "categories": [
         {
           "main": "OCPP",
+          "sub": "Message inspection"
+        }
+      ],
+      "checked_at": "2026-12-28",
+      "code_license": null,
+      "data_license": null,
+      "deployment": [
+        "hosted"
+      ],
+      "description": "Free browser tool that reads OCPP 1.6J and 2.0.1 logs: it compares station and server messages, and flags missing replies and rejected cards. Opens your own capture, which stays in the browser, or one of ten sample recordings, described in the guide; it does not connect to a charger. No account. A separate desktop application has paid editions",
+      "docs_url": "https://evsedeck.com/guide",
+      "id": "evsedeck-ocpp-lab",
+      "kind": "tool",
+      "links": [
+        {
+          "text": "guide",
+          "url": "https://evsedeck.com/guide"
+        }
+      ],
+      "name": "EVSEDeck OCPP Lab",
+      "pricing": "free",
+      "pricing_url": "https://evsedeck.com/",
+      "repo": null,
+      "source_model": null,
+      "sources": [
+        "https://evsedeck.com/demo/",
+        "https://evsedeck.com/guide",
+        "https://evsedeck.com/"
+      ],
+      "status": "active",
+      "url": "https://evsedeck.com/demo/"
+    },
+    {
+      "categories": [
+        {
+          "main": "Other",
+          "sub": "Maps & route planning"
+        }
+      ],
+      "checked_at": "2026-12-28",
+      "code_license": null,
+      "data_license": null,
+      "deployment": [
+        "hosted"
+      ],
+      "description": "Commercial read-only REST API for public charging stations in Europe, North America and beyond: location, operator, plugs and power, with prices and live availability where the source reports them, which the coverage page details by country. Merged from many sources, each under its own licence, with a credit to show where one asks for it. API key required; the free plan allows 500 requests a month, and full exports need a paid plan",
+      "docs_url": "https://evstationdata.com/docs",
+      "id": "evstationdata-api",
+      "kind": "api",
+      "links": [
+        {
+          "text": "coverage page",
+          "url": "https://evstationdata.com/coverage"
+        }
+      ],
+      "name": "EVStationData API",
+      "pricing": "freemium",
+      "pricing_url": "https://evstationdata.com/#pricing",
+      "repo": null,
+      "source_model": null,
+      "sources": [
+        "https://evstationdata.com/docs",
+        "https://evstationdata.com/legal"
+      ],
+      "status": "active",
+      "url": "https://evstationdata.com/docs"
+    },
+    {
+      "categories": [
+        {
+          "main": "OCPP",
           "sub": "Testing & conformance"
         }
       ],
@@ -154,6 +369,35 @@
       ],
       "status": "active",
       "url": "https://lab.evtivity.com"
+    },
+    {
+      "categories": [
+        {
+          "main": "OCPP",
+          "sub": "Testing & conformance"
+        }
+      ],
+      "checked_at": "2026-12-28",
+      "code_license": null,
+      "data_license": null,
+      "deployment": [
+        "hosted"
+      ],
+      "description": "Free hosted server that checks a real charge point over OCPP 1.6J or 2.0.1: boot, heartbeat, status and meter messages, encryption and security profile, and an optional short test charge started remotely. Gives a report to share and the raw frames to download, both deleted after 24 hours. No account; a charger has 15 minutes to connect. Not a certification",
+      "docs_url": "https://www.ezdis.net/en/free-ocpp-server/ocpp-test-server",
+      "id": "ezdis-ocpp-test-server",
+      "kind": "tool",
+      "links": [],
+      "name": "EzDIS OCPP test server",
+      "pricing": "free",
+      "pricing_url": "https://www.ezdis.net/en/free-ocpp-server/ocpp-test-server",
+      "repo": null,
+      "source_model": null,
+      "sources": [
+        "https://www.ezdis.net/en/free-ocpp-server/ocpp-test-server"
+      ],
+      "status": "active",
+      "url": "https://www.ezdis.net/en/free-ocpp-server/ocpp-test-server"
     },
     {
       "categories": [
@@ -240,6 +484,39 @@
       ],
       "status": "active",
       "url": "https://livechargemap.com/stats"
+    },
+    {
+      "categories": [
+        {
+          "main": "Other",
+          "sub": "Maps & route planning"
+        }
+      ],
+      "checked_at": "2026-12-28",
+      "code_license": null,
+      "data_license": "CC0-1.0",
+      "deployment": null,
+      "description": "Public charge points in the Netherlands, published by the national road traffic data portal: locations in GeoJSON and OCPI JSON, and the current tariffs in OCPI JSON, without history. No account. CC0 under the terms of use, unless a dataset says otherwise",
+      "docs_url": "https://docs.ndw.nu/algemeen/data-gebruiksvoorwaarden",
+      "id": "ndw-charging-points",
+      "kind": "dataset",
+      "links": [
+        {
+          "text": "terms of use",
+          "url": "https://docs.ndw.nu/algemeen/data-gebruiksvoorwaarden"
+        }
+      ],
+      "name": "NDW charging point data",
+      "pricing": "free",
+      "pricing_url": null,
+      "repo": null,
+      "source_model": null,
+      "sources": [
+        "https://opendata.ndw.nu/",
+        "https://docs.ndw.nu/algemeen/data-gebruiksvoorwaarden"
+      ],
+      "status": "active",
+      "url": "https://opendata.ndw.nu/"
     },
     {
       "categories": [
