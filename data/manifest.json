@@ -21,10 +21,10 @@
     "projects": {
       "file": "projects.json",
       "inputs": {
-        "repos.enriched.csv": "dda5d93c9f9b73116d31b7807ebb7984e83c5d225201d8330a06035b11335088"
+        "repos.enriched.csv": "aa3873bb2513c847a819688b35c29cbb9dea08c461faabdaa54ecca9c09f9bd1"
       },
       "records": 651,
-      "sha256": "68e686951e73b4157a67a14cc76a346f196b593d5ef760a81d03bbe3ee50aa0e"
+      "sha256": "f862460906fa7ecf35a62dbe4af3d8219975860972989e8d9f6ed4dcdf3961e1"
     },
     "resources": {
       "file": "resources.json",

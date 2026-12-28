@@ -66,7 +66,7 @@
         "main": "OCPP",
         "sub": "Testing & conformance"
       },
-      "pushed_at": "2026-12-28T04:26:15Z",
+      "pushed_at": "2026-12-28T21:20:04Z",
       "stars": 1,
       "topics": [
         "csms",
@@ -7658,7 +7658,7 @@
         "main": "OCPP",
         "sub": "Testing & conformance"
       },
-      "pushed_at": "2026-12-28T19:39:40Z",
+      "pushed_at": "2026-12-28T22:59:11Z",
       "stars": 3,
       "topics": [
         "conformance-testing",
@@ -7800,8 +7800,7 @@
       "deprecated": null,
       "description": "A library that implements EXI encoding and decoding for ISO 15118-2, ISO 15118-20, and DIN 70121 V2G protocol messages.",
       "discovered_via": [
-        "manual",
-        "readme"
+        "manual"
       ],
       "dormant": true,
       "forks": 18,
@@ -8241,7 +8240,7 @@
         "main": "OCPP",
         "sub": "Server"
       },
-      "pushed_at": "2026-12-28T18:47:25Z",
+      "pushed_at": "2026-12-28T19:54:48Z",
       "stars": 45,
       "topics": [
         "ampeco",
@@ -9169,7 +9168,7 @@
         "sub": "Home automation"
       },
       "pushed_at": "2026-12-28T08:45:32Z",
-      "stars": 625,
+      "stars": 627,
       "topics": [
         "2008",
         "208",
@@ -9187,7 +9186,7 @@
         "psacc",
         "vauxhall"
       ],
-      "updated_at": "2026-12-24T22:20:23Z",
+      "updated_at": "2026-12-28T22:48:22Z",
       "url": "https://github.com/flobz/psa_car_controller"
     },
     {
@@ -11209,6 +11208,7 @@
       "deprecated": null,
       "description": "A self-hosted EV charging platform supporting OCPP 1.6/2.0.1/2.1, OCPI/OICP roaming, ISO 15118 Plug & Charge, and Eichrecht meter verification.",
       "discovered_via": [
+        "readme",
         "starred-list",
         "topic"
       ],
@@ -11834,7 +11834,7 @@
         "main": "Other",
         "sub": "Home automation"
       },
-      "pushed_at": "2026-12-28T13:50:27Z",
+      "pushed_at": "2026-12-28T21:15:18Z",
       "stars": 11,
       "topics": [
         "emobility",
@@ -12817,7 +12817,7 @@
         "sub": "Server"
       },
       "pushed_at": "2026-12-28T05:29:11Z",
-      "stars": 16,
+      "stars": 17,
       "topics": [
         "bmw",
         "custom-component",
@@ -12829,7 +12829,7 @@
         "ocpp",
         "wallbox"
       ],
-      "updated_at": "2026-11-15T09:52:59Z",
+      "updated_at": "2026-12-28T22:13:26Z",
       "url": "https://github.com/JoaoPedroBelo/bmw-wallbox-ha"
     },
     {
@@ -13276,7 +13276,7 @@
         "main": "Other",
         "sub": "Data models & identifiers"
       },
-      "pushed_at": "2026-12-28T13:08:25Z",
+      "pushed_at": "2026-12-28T22:36:35Z",
       "stars": 4,
       "topics": [
         "afir",
@@ -15415,7 +15415,6 @@
       "deprecated": null,
       "description": "An OCPP 1.6 / 2.0.1 client library in portable C/C++ for microcontrollers and embedded systems, compatible with Espressif, Arduino, NXP, STM and Linux platforms.",
       "discovered_via": [
-        "readme",
         "starred-list",
         "topic"
       ],
@@ -15705,7 +15704,7 @@
         "main": "OCPP",
         "sub": "Server"
       },
-      "pushed_at": "2026-12-28T16:35:04Z",
+      "pushed_at": "2026-12-28T20:53:44Z",
       "stars": 3,
       "topics": [
         "csms",
@@ -17483,7 +17482,7 @@
         "main": "Other",
         "sub": "Developer tools & libraries"
       },
-      "pushed_at": "2026-12-28T15:35:11Z",
+      "pushed_at": "2026-12-28T21:42:11Z",
       "stars": 115,
       "topics": [
         "aveva",
@@ -17670,6 +17669,7 @@
       "deprecated": null,
       "description": "An OCPP proxy server implementing OCPP 1.6 and 2.0.1 protocols, designed as a Home Assistant add-on to enable multiple backend services to access a single EV charger.",
       "discovered_via": [
+        "readme",
         "starred-list",
         "topic"
       ],
@@ -17938,7 +17938,7 @@
         "main": "Eichrecht",
         "sub": "Libraries"
       },
-      "pushed_at": "2026-12-28T17:06:33Z",
+      "pushed_at": "2026-12-28T22:53:33Z",
       "stars": 2,
       "topics": [
         "calibrationlaw",
@@ -18634,7 +18634,7 @@
         "main": "OCPI",
         "sub": "Libraries"
       },
-      "pushed_at": "2026-12-27T09:20:54Z",
+      "pushed_at": "2026-12-28T22:26:22Z",
       "stars": 29,
       "topics": [
         "e-mobility",
@@ -18861,7 +18861,6 @@
       "deprecated": null,
       "description": "Provides CycloneDX and SPDX Software Bill of Materials representations of the OCPP 2.1 Edition 2 specification bundle with SHA-256 hashes for PDFs, schemas, and appendices.",
       "discovered_via": [
-        "readme",
         "starred-list"
       ],
       "dormant": true,
@@ -18932,7 +18931,7 @@
         "main": "OCPP",
         "sub": "Misc"
       },
-      "pushed_at": "2026-12-28T19:12:45Z",
+      "pushed_at": "2026-12-28T22:26:17Z",
       "stars": 5,
       "topics": [],
       "updated_at": "2026-11-12T16:07:29Z",
@@ -18971,7 +18970,7 @@
         "main": "OCPI",
         "sub": "Libraries"
       },
-      "pushed_at": "2026-12-28T19:45:51Z",
+      "pushed_at": "2026-12-28T22:46:49Z",
       "stars": 5,
       "topics": [
         "data-commons",
@@ -19001,6 +19000,7 @@
       "deprecated": null,
       "description": "An open-source OCPP 1.6/2.0.1 platform providing a charging station management server, virtual charger simulator, admin dashboard, and driver application.",
       "discovered_via": [
+        "readme",
         "starred-list",
         "topic"
       ],
@@ -19099,6 +19099,7 @@
       "deprecated": null,
       "description": "Virtual OCPP charger simulator for stress-testing EV charging infrastructure, spawning 1.6j and 2.0.1 chargers with realistic device behavior, 17+ test scenarios, and ISO 15118 Plug & Charge simulation.",
       "discovered_via": [
+        "readme",
         "starred-list",
         "topic"
       ],
@@ -19151,6 +19152,7 @@
       "deprecated": null,
       "description": "An open-source OCPP Central System (1.6j and 2.0.1) with profile-driven charger compatibility, ISO 15118-2 Plug & Charge support, OCPI roaming, and built-in PKI for signing ISO 15118 SECC and contract certificates.",
       "discovered_via": [
+        "readme",
         "starred-list",
         "topic"
       ],
@@ -19201,6 +19203,7 @@
       "deprecated": null,
       "description": "Testing tool that acts as a CSMS to check EV charger firmware against the OCPP 1.6 and 2.0.1 specifications, with PDF, HTML and JSON reports.",
       "discovered_via": [
+        "readme",
         "starred-list",
         "topic"
       ],
@@ -19260,7 +19263,7 @@
         "sub": "Energy management"
       },
       "pushed_at": "2026-12-27T23:33:47Z",
-      "stars": 1690,
+      "stars": 1691,
       "topics": [
         "climatechange",
         "electric-vehicle-charging-station",
@@ -19271,7 +19274,7 @@
         "photovoltaics",
         "time-of-use-tariff"
       ],
-      "updated_at": "2026-12-28T14:24:07Z",
+      "updated_at": "2026-12-28T21:37:51Z",
       "url": "https://github.com/OpenEMS/openems"
     },
     {
@@ -19308,7 +19311,7 @@
         "main": "OCPP",
         "sub": "Misc"
       },
-      "pushed_at": "2026-12-26T20:26:46Z",
+      "pushed_at": "2026-12-28T19:51:57Z",
       "stars": 287,
       "topics": [
         "emoncms",
@@ -20860,7 +20863,7 @@
         "main": "Other",
         "sub": "Home automation"
       },
-      "pushed_at": "2026-12-28T19:16:58Z",
+      "pushed_at": "2026-12-28T20:16:22Z",
       "stars": 79,
       "topics": [
         "addon",
@@ -21128,7 +21131,6 @@
       "deprecated": null,
       "description": "A geospatial analytics dashboard that forecasts EV adoption and identifies charging infrastructure deployment gaps across Indian cities to guide policy and infrastructure planning.",
       "discovered_via": [
-        "readme",
         "starred-list"
       ],
       "dormant": true,
@@ -21629,6 +21631,7 @@
       "deprecated": null,
       "description": "Go library implementing the OCPP-S (SOAP over HTTP) protocol binding for OCPP 1.5 and 1.6, providing client and server implementations with SOAP envelope serialization and WS-Addressing header support.",
       "discovered_via": [
+        "readme",
         "starred-list",
         "topic"
       ],
@@ -21684,7 +21687,7 @@
         "main": "Other",
         "sub": "Analytics & data"
       },
-      "pushed_at": "2026-12-28T12:02:14Z",
+      "pushed_at": "2026-12-28T22:51:58Z",
       "stars": 13,
       "topics": [
         "co2-tracking",
@@ -23412,7 +23415,7 @@
         "main": "OCPP",
         "sub": "Simulator"
       },
-      "pushed_at": "2026-12-28T19:05:51Z",
+      "pushed_at": "2026-12-28T22:57:14Z",
       "stars": 54,
       "topics": [
         "charging-point",
@@ -23729,9 +23732,9 @@
         "sub": "Misc"
       },
       "pushed_at": "2026-11-13T19:44:23Z",
-      "stars": 242,
+      "stars": 243,
       "topics": [],
-      "updated_at": "2026-12-17T15:07:47Z",
+      "updated_at": "2026-12-28T22:39:08Z",
       "url": "https://github.com/SmartEVSE/SmartEVSE-3"
     },
     {
@@ -23767,7 +23770,7 @@
         "main": "OCPP",
         "sub": "Server"
       },
-      "pushed_at": "2026-12-28T19:38:44Z",
+      "pushed_at": "2026-12-28T21:41:23Z",
       "stars": 7,
       "topics": [
         "dnp3",
@@ -24528,7 +24531,6 @@
       "deprecated": null,
       "description": "RISE V2G is an open-source reference implementation of ISO 15118 for Vehicle-to-Grid communication between electric vehicles and charging equipment.",
       "discovered_via": [
-        "readme",
         "starred-list"
       ],
       "dormant": true,
@@ -24645,7 +24647,6 @@
       "description": "A Python library implementing the Open Charge Point Interface (OCPI) protocol with CRUD operations and adapter patterns for integrating with central charging station management systems.",
       "discovered_via": [
         "manual",
-        "readme",
         "starred-list"
       ],
       "dormant": true,
@@ -25091,7 +25092,7 @@
         "main": "OCPP",
         "sub": "Simulator"
       },
-      "pushed_at": "2026-12-28T19:33:39Z",
+      "pushed_at": "2026-12-28T21:41:29Z",
       "stars": 5,
       "topics": [
         "cli",
@@ -26927,7 +26928,6 @@
       "deprecated": null,
       "description": "A Kubernetes Helm chart for deploying EVCC (an open-source EV charging controller) with configurable settings and SQLite database remote backups via Litestream.",
       "discovered_via": [
-        "readme",
         "topic"
       ],
       "dormant": false,
@@ -27376,7 +27376,7 @@
         "main": "OCPP",
         "sub": "Simulator"
       },
-      "pushed_at": "2026-12-28T19:35:41Z",
+      "pushed_at": "2026-12-28T19:49:14Z",
       "stars": 5,
       "topics": [
         "ev-charging",
