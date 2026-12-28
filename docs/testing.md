@@ -50,7 +50,8 @@ patches suffice, with `jsonschema` in memory.
 (`CONTRIBUTING.md`) that a machine can judge. No description of
 `classifications.csv`, once `REPO_OVERRIDES` applies, says that a tool is
 "certified" or "certifies": the fix is an override, since a hand edit of the CSV is
-lost at the next classification. It reads the inputs of `render`, not the published
+lost at the next classification. A few representative rows are also checked for
+the claim they used to carry, and for the facts that must remain. It reads the inputs of `render`, not the published
 README, which follows at the next render. And every GitHub repository that a list
 item links outside the generated block, by its root or by a deep link, is in
 `EXCLUDED_REPOS`: `ingest` reads those links too, and would list the repository a

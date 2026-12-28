@@ -377,6 +377,7 @@ CATEGORY_OVERRIDES = {
   "glurp/dynamicreverseproxy": "OCPP > Misc|Other > Developer tools & libraries",  # routes by the OCPP equipment id
   "wirelane/ocpp-client-simulator": "OCPP > Simulator|Eichrecht > Misc",  # sends signed OCMF meter values
   "bsvkey/ocmf-kit": "Eichrecht > Libraries|OCPP > Libraries",  # maps OCMF to OCPP SignedMeterValue
+  "kwtycoon/kilowatt-tycoon": "OCPP > Simulator|OCPI > Simulator|OpenADR > Misc|Other > Simulators",  # a game, but it ships OCPP and OCPI crates and simulates OpenADR signals
   # Libraries, schemas and demos.
   "llocer/llocer_ocpi_json": "OCPI > Libraries|Other > Data models & identifiers",
   "llocer/llocer_ocpp_json": "OCPP > Libraries|Other > Data models & identifiers",
@@ -387,6 +388,7 @@ CATEGORY_OVERRIDES = {
   "drvelvetfog/x402-charging-agent": "OCPI > Misc|Other > Other protocols",  # ships a mock OCPI 2.2 CPO and settles its CDR
   "chargerdojo/ocpi-conformance-action": "OCPI > Misc|Other > Developer tools & libraries",  # runs OCPI conformance suites in CI
   # Guides and specifications written for a protocol.
+  "codetics-software/electric-mobility": "OCPP > Misc|OCPI > Misc|Other > Specifications & documentation",  # guidance and field reference cards for both protocols
   "javierojan/awesome-ocpp": "OCPP > Misc|OCPI > Misc|Other > Specifications & documentation",
   "openchargingtechnology/whitepapers": "OCPP > Misc|OCPI > Misc|OICP > Misc|iso15118 > Misc|Other > Specifications & documentation",
   "hubject/opcp": "iso15118 > Plug&Charge|Other > Specifications & documentation",
@@ -401,7 +403,11 @@ CATEGORY_OVERRIDES = {
 # the classifier is wrong, pin the right category in CATEGORY_OVERRIDES
 # instead. An entry excuses the named protocol for the named repo only, so a
 # later loss of another protocol by the same repo still blocks the refresh.
-ACCEPTED_PROTOCOL_LOSSES = {}
+ACCEPTED_PROTOCOL_LOSSES = {
+  "openchargingcloud/wwcp_ocpi": {
+    "Eichrecht": "an OCPI library; its README only cites the metrology law as a motivation for its extensions",
+  },
+}
 
 # Manual per-repo field overrides for repos whose GitHub record no longer
 # reflects reality — a curated description, or a project that migrated off
@@ -428,11 +434,6 @@ REPO_OVERRIDES = {
   # Its README archives the 2.0.1 code on a branch outside the build:
   # https://github.com/cxh123-alt/OCPP#readme
   "cxh123-alt/ocpp": {"ocpp_versions": "1.6"},
-  # Its stated certification focus does not establish official recognition;
-  # its README marks newer protocol versions as under development.
-  "openchargingcloud/chargingstationapp": {
-    "description": "An Electron-based virtual OCPP charging station for developer testing, with OCPP 1.6 support and newer protocol versions under development.",
-  },
   "lastproject-esiee/ocppconfigurationserver": {
     "description": "A Spring Boot application providing an OCPP WebSocket server for configuring and managing charge points.",
   },
@@ -454,17 +455,16 @@ REPO_OVERRIDES = {
   "juherr/open-ocpp-tck": {
     "description": "An OCPP test kit that runs a simulated charge point against a CSMS, with OCPP 1.6 and 2.0.1 scenarios traced to the Open Charge Alliance test cases, assertions on the recorded frames and one driver per CSMS.",
   },
-  # Their READMEs state a "testing and certification" focus, which does not
-  # establish official recognition, and mark the protocols as under development.
-  "openchargingcloud/ocpiexplorerdesktopapp": {
-    "description": "An Electron desktop application for testing OCPI implementations, with several protocol versions under development.",
+  # The classifier still writes "compliant" or "compliance" for these three
+  # (#184). Same facts, stated without the claim.
+  "lex/evse-id-generator": {
+    "description": "A web-based utility for generating and validating EVSE identifiers in the formats defined by ISO 15118 and OCPP 2.0.1.",
   },
-  "openchargingcloud/csmsapp": {
-    "description": "An Electron-based OCPP 2.1 Charging Station Management System for developer testing of the protocol, vendor extensions and charging stations.",
+  "openchargingcommunity/openchargingcommunityapi": {
+    "description": "A community API specification for EV charging infrastructure, covering the transparency of meter data under the German calibration law (Eichrecht).",
   },
-  # "Production-ready" is the vendor's own claim, not a verifiable fact.
-  "savekar-ev/ocpp-1.6-charging-point-management-system": {
-    "description": "An OCPP 1.6 Charge Point Management System with a WebSocket server, a REST API and an admin interface for managing EV chargers.",
+  "opencpo/opencpo-tester": {
+    "description": "Testing tool that acts as a CSMS to check EV charger firmware against the OCPP 1.6 and 2.0.1 specifications, with PDF, HTML and JSON reports.",
   },
   # The listing links a repository, and #125 asks for the OCPI package of this
   # monorepo. Only packages/ocpi is publishable; datex2, model-charging and

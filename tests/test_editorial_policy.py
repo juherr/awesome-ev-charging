@@ -60,6 +60,30 @@ def test_an_independent_test_tool_is_not_described_as_a_certification_tool(name)
   assert "certif" not in rendered_descriptions()[name].lower()
 
 
+# Rows whose earlier description overstated the project (#184), each with the
+# claim that must not come back and the facts that must survive its removal.
+@pytest.mark.parametrize("name, claim, facts", [
+  # An unverified "compliant" becomes what the project supports or implements.
+  ("lbbrhzn/ocpp", "complian", ["support", "2.0.1"]),
+  ("EVtivity/evtivity-csms", "complian", ["implement", "2.3.0"]),
+  ("feightree/gocpp", "complian", ["implement", "2.1"]),
+  ("lex/evse-id-generator", "complian", ["ISO 15118"]),
+  # Marketing goes, the product description stays.
+  ("savekar-ev/OCPP-1.6-Charging-Point-Management-System", "production", ["REST API"]),
+  ("ocpp-balanz/balanz", "feature-rich", ["smart charging"]),
+  ("vampirebyte/rabbitmq-web-ocpp", "scalable", ["AMQP"]),
+  # A test tool tests; it does not certify.
+  ("OpenChargingCloud/ChargingStationApp", "certif", ["simulator"]),
+  # Handling certificates is a feature, not a certification claim.
+  ("opencpo/opencpo-core", "certified", ["contract certificates"]),
+])
+def test_a_reworded_description_drops_the_claim_and_keeps_the_facts(name, claim, facts):
+  text = rendered_descriptions()[name].lower()
+  assert claim not in text
+  for fact in facts:
+    assert fact.lower() in text
+
+
 def test_a_hand_listed_repository_is_not_listed_twice():
   """`ingest` reads every GitHub link of the README, so a dataset listed by hand
   also becomes a candidate of the generated listing. It would then appear twice,
