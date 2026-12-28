@@ -507,8 +507,9 @@ could fix is listed as an exact `(file, target)` pair in
   out: it is not published yet
   ([#98](https://github.com/juherr/awesome-ev-charging/issues/98)). If you ran
   `pipeline.py render --export-dir data` before, `data/manifest.json` also has a
-  `projects` entry, which fails the tests without its file. Run
-  `git restore data/manifest.json`, then the CSMS render again.
+  `projects` entry, which fails the tests without its file. Delete your local
+  `data/projects.json`, run `git restore data/manifest.json`, then the CSMS render
+  again.
 - ✅ Don't pass `--refresh` if you want to keep manual edits.
 - ✅ No source, no value — leave curated CSMS cells empty rather than guessing.
 - ✅ An empty cell means *unknown*, never *no*.
