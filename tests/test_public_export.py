@@ -48,6 +48,12 @@ def test_render_without_an_export_dir_attribute_still_works(tmp_path):
     assert (out / "legacy-projects.md").exists()
 
 
+def test_unwanted_and_hand_listed_repositories_are_not_rendered(tmp_path, monkeypatch):
+    monkeypatch.setattr(pipeline, "HAND_LISTED_REPOS", {"Acme/By-Hand"})
+    assert set(export(tmp_path, [row("acme/server"), row("acme/excluded"), row("acme/by-hand")])) \
+        == {"acme/server"}
+
+
 # --- Byte stability ----------------------------------------------------------------
 
 def test_the_same_input_renders_byte_identical_files(tmp_path):

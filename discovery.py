@@ -254,27 +254,29 @@ class Tracked:
 
   `names` maps each tracked repo, case-folded, to its catalogue spelling;
   `rows` holds the classification rows by folded name; `urls` the normalized
-  URLs the catalogue files link.
+  URLs the catalogue files link; `hand_listed` the repos the README lists by hand.
   """
   names: dict
   rows: dict
   urls: frozenset
+  hand_listed: tuple = ()
 
   @property
   def repos(self):
     return set(self.names)
 
 
-def build_tracked(classifications, texts, additional=(), codeberg=()):
+def build_tracked(classifications, texts, additional=(), codeberg=(), hand_listed=()):
   """Tracked sets from a classifications cache and the catalogue Markdown texts."""
   folded = pipeline._fold_case(classifications)
   names = {key: full_name for key, (full_name, _) in folded.items()}
   linked = [n for text in texts for n in pipeline.repo_names_from_text(text)]
-  for name in [*linked, *sorted(additional), *sorted(codeberg)]:
+  for name in [*linked, *sorted(additional), *sorted(codeberg), *sorted(hand_listed)]:
     names.setdefault(name.lower(), name)
   urls = {normalize_url(u) for text in texts for u in _URL_RE.findall(text)}
   urls |= {normalize_url(pipeline.CODEBERG_WEB + name) for name in codeberg}
-  return Tracked(names, {k: row for k, (_, row) in folded.items()}, frozenset(urls))
+  return Tracked(names, {k: row for k, (_, row) in folded.items()}, frozenset(urls),
+                 tuple(sorted(hand_listed, key=str.lower)))
 
 
 def load_tracked(root="."):
@@ -285,7 +287,8 @@ def load_tracked(root="."):
       raise ConfigError(f"{path}: catalogue file not found (run from the repo root)")
   texts = [pathlib.Path(root, name).read_text(encoding="utf-8") for name in CATALOGUE_FILES]
   classifications = pipeline.load_classifications(os.path.join(root, pipeline.CLASSIFICATIONS_PATH))
-  return build_tracked(classifications, texts, pipeline.ADDITIONAL_REPOS, pipeline.CODEBERG_REPOS)
+  return build_tracked(classifications, texts, pipeline.ADDITIONAL_REPOS,
+                       pipeline.CODEBERG_REPOS, pipeline.HAND_LISTED_REPOS)
 
 
 # --- Resolution and statuses --------------------------------------------------
@@ -362,8 +365,10 @@ def _repo_status(group, tracked, source_repos, lookups, related):
   if known:
     return "changed", "", "catalogue", sorted((tracked.names[k] for k in known), key=str.lower)
   # The catalogue may hold an old name the source no longer links: a related
-  # tracked name that resolves to this repository is stale in the catalogue.
-  renamed = [n for n in related if isinstance(lookups.get(n.lower()), dict)
+  # tracked name that resolves to this repository is stale in the catalogue. The
+  # hand-listed names are all looked up, so any rename of theirs is caught too.
+  possible = {n.lower(): n for n in [*tracked.hand_listed, *related]}
+  renamed = [n for _, n in sorted(possible.items()) if isinstance(lookups.get(n.lower()), dict)
              and lookups[n.lower()].get("full_name", "").lower() == canonical]
   if renamed:
     return "changed", "", "catalogue", renamed
@@ -401,6 +406,24 @@ def related_names(results, lookups):
   """
   return sorted({n for r in results if r.kind == "repo" and r.status == "new"
                  for n in r.related if n.lower() not in lookups}, key=str.lower)
+
+
+def check_hand_listed(names, lookups):
+  """`(name, problem)` for each hand-listed repo that no longer resolves as listed.
+
+  Checked whether or not a source links it: nothing else in the pipeline reads
+  these names, so a dead link or a rename would otherwise go unnoticed.
+  """
+  problems = []
+  for name in names:
+    data = lookups.get(name.lower())
+    if data is NOT_FOUND:
+      problems.append((name, "not found"))
+    elif not (isinstance(data, dict) and data.get("full_name")):
+      problems.append((name, "lookup failed"))
+    elif data["full_name"].lower() != name.lower():
+      problems.append((name, f"now {data['full_name']}"))
+  return problems
 
 
 # --- Report -------------------------------------------------------------------
@@ -458,7 +481,10 @@ def _section(title, lines):
   return [f"## {title}", "", *(lines or ["None."]), ""]
 
 
-def render_report(results, source_names, failures):
+HAND_LISTED_SECTION = "Hand-listed repositories to check"
+
+
+def render_report(results, source_names, failures, hand_listed=()):
   """The Markdown review report: deterministic, so identical inputs give identical bytes."""
   by = {s: [r for r in results if r.status == s] for s in STATUSES}
   out = ["# Discovery report", "",
@@ -472,6 +498,7 @@ def render_report(results, source_names, failures):
           for n in sorted(source_names) if n not in failures]
   out.append("")
   out += _section("Failed sources", [f"- `{n}`: {failures[n]}" for n in sorted(failures)])
+  out += _section(HAND_LISTED_SECTION, [f"- {name}: {problem}" for name, problem in hand_listed])
   out += ["## New", "", "### GitHub repositories", ""]
   out += [line for r in by["new"] if r.kind == "repo" for line in _new_repo(r)] or ["None.", ""]
   out += ["### Other URLs", ""]
@@ -494,7 +521,7 @@ def render_report(results, source_names, failures):
 ISSUE_MARKER = "<!-- discovery-report -->"
 ISSUE_BODY_LIMIT = 65536  # GitHub's maximum issue body length, in characters
 # Kept, in this order, when the whole report does not fit in the issue body.
-ISSUE_SECTIONS = ("Summary", "New", "Changed", "Unavailable")
+ISSUE_SECTIONS = ("Summary", HAND_LISTED_SECTION, "New", "Changed", "Unavailable")
 
 
 def _report_sections(report):
@@ -567,13 +594,16 @@ def run(sources, tracked, headers):
   repos, urls = collect_candidates(texts)
   source_repos = _source_repos(sources, headers)
   lookups = {c.key: pipeline.get_repo_data(c.name, headers, missing=NOT_FOUND) for c in repos}
+  lookups.update({n.lower(): pipeline.get_repo_data(n, headers, missing=NOT_FOUND)
+                  for n in tracked.hand_listed if n.lower() not in lookups})
   results = classify(repos, urls, lookups, tracked, source_repos)
   related = related_names(results, lookups)
   if related:
     lookups.update({n.lower(): pipeline.get_repo_data(n, headers, missing=NOT_FOUND)
                     for n in related})
     results = classify(repos, urls, lookups, tracked, source_repos)
-  return render_report(results, [s.name for s in sources], failures), bool(texts)
+  hand_listed = check_hand_listed(tracked.hand_listed, lookups)
+  return render_report(results, [s.name for s in sources], failures, hand_listed), bool(texts)
 
 
 def main(argv=None):

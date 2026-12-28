@@ -50,14 +50,19 @@ STARRED_LISTS = {
   ("mateogreil", "ev-mobility"),
 }
 SELF_REPO = "juherr/awesome-ev-charging"
-EXCLUDED_REPOS = {
-  SELF_REPO,
-  "ocpi/ocpi",     # the OCPI spec itself — already linked in the Specifications section
-  "hubject/oicp",  # the OICP spec itself — already linked in the Specifications section
-  # Datasets proposed for the hand-written Open Data section (#159, #166).
-  # `ingest` would also pick up their README link, and list them twice.
+# Wanted, but listed by hand in the README: `ingest` also reads that link, and
+# would list them a second time. Unlike EXCLUDED_REPOS, `discovery.py` checks that
+# each one still resolves under this name.
+HAND_LISTED_REPOS = {
+  "ocpi/ocpi",     # the OCPI spec itself, in the Specifications section
+  "hubject/oicp",  # the OICP spec itself, in the Specifications section
+  # Datasets of the Open Data section (#159, #166).
   "clardale/laadprijzen-nl",
   "ultratechai/ev-grid-tariffs",
+}
+# This list itself, and the repositories not wanted in the catalogue at all.
+EXCLUDED_REPOS = {
+  SELF_REPO,
   # A fusion-energy company's API portal; matched only because it tags itself
   # `e-mobility`. Unrelated to EV charging protocols.
   "api-evangelist/tae-technologies",
@@ -910,6 +915,11 @@ def build_repo_record(obj, source, matched_topics, starred_by):
   }
 
 
+def unlisted_repos():
+  """Lowercased names the generated listing never holds: unwanted or hand-listed."""
+  return {r.lower() for r in EXCLUDED_REPOS | HAND_LISTED_REPOS}
+
+
 def collect_candidates(headers):
   """Discover candidate repos and their provenance/matched topics.
 
@@ -919,7 +929,7 @@ def collect_candidates(headers):
   """
   # A name in CODEBERG_REPOS is read from Codeberg: a GitHub repo of the same
   # name is the mirror it left behind, and would claim its classification key.
-  excluded = {r.lower() for r in EXCLUDED_REPOS | CODEBERG_REPOS}
+  excluded = unlisted_repos() | {r.lower() for r in CODEBERG_REPOS}
   candidates = {}
 
   def add(full_name, source, topic=None):
@@ -959,7 +969,7 @@ def ingest(args):
   candidates = collect_candidates(headers)
   print(f"\n📥 Building records for {len(candidates)} candidate repositories...")
 
-  dropped = {r.lower() for r in EXCLUDED_REPOS}
+  dropped = unlisted_repos()
   excluded = dropped | {r.lower() for r in CODEBERG_REPOS}  # GitHub mirrors, see collect_candidates
   records = []
   seen = set()
@@ -2465,9 +2475,9 @@ def render(args):
   # partitioning, so _promotion / _inactive / _render_line all see the new values.
   rows = [_apply_overrides(r) for r in rows]
 
-  # Honor EXCLUDED_REPOS here too (not just at ingest), so the published list
-  # never shows an excluded repo even from a stale enriched CSV.
-  excluded = {r.lower() for r in EXCLUDED_REPOS}
+  # Honor EXCLUDED_REPOS and HAND_LISTED_REPOS here too (not just at ingest), so
+  # the published list never shows such a repo even from a stale enriched CSV.
+  excluded = unlisted_repos()
   rows = [r for r in rows if r["full_name"].lower() not in excluded]
 
   # A warning, not a failure: a proposed subcategory is allowed when none fits,

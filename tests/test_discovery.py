@@ -439,6 +439,51 @@ def test_run_keeps_the_configured_source_name_when_its_lookup_fails(http):
     assert "- old/list: discovery source (sources: fork)" in report
 
 
+# --- Hand-listed repositories -------------------------------------------------
+
+def _hand_listed(*names):
+    markdown = "\n".join(f"- [x](https://github.com/{n})" for n in names)
+    return discovery.build_tracked({}, [markdown], hand_listed=names)
+
+
+def test_run_checks_the_hand_listed_repositories_no_source_links(http):
+    http.answers["https://example.org/list.md"] = FakeResponse(200, "Nothing here.")
+    for name, answer in {"old/data": FakeResponse(200, '{"full_name": "new/data"}'),
+                         "Same/Spec": FakeResponse(200, '{"full_name": "same/spec"}'),
+                         "flaky/spec": FakeResponse(500)}.items():
+        http.answers[f"https://api.github.com/repos/{name}"] = answer
+    t = _hand_listed("old/data", "Same/Spec", "flaky/spec", "gone/spec")
+    report, _ = discovery.run([discovery.Source("other", url="https://example.org/list.md")], t, {})
+    assert ("## Hand-listed repositories to check\n\n"
+            "- flaky/spec: lookup failed\n- gone/spec: not found\n- old/data: now new/data\n\n"
+            "## New") in report
+
+
+@pytest.mark.parametrize("link, answer, status, reason", [
+    ("old/data", {"full_name": "new/data"}, "changed", "catalogue"),
+    ("old/data", discovery.NOT_FOUND, "unavailable", "not found (tracked)"),
+    ("old/data", {"full_name": "old/data"}, "existing", ""),
+])
+def test_a_hand_listed_repository_a_source_links_is_not_excluded(link, answer, status, reason):
+    repos, urls = discovery.collect_candidates({"fork": f"https://github.com/{link}"})
+    [result] = discovery.classify(repos, urls, {link: answer}, _hand_listed("old/data"))
+    assert (result.status, result.reason or result.stale) == (status, reason)
+
+
+def test_the_new_name_of_a_hand_listed_repository_is_not_a_new_candidate():
+    """Even when the short name changed too: adding it would list it twice."""
+    repos, urls = discovery.collect_candidates({"fork": "https://github.com/new/dataset"})
+    moved = {"full_name": "new/dataset"}
+    [result] = discovery.classify(repos, urls, {"new/dataset": moved, "old/data": moved},
+                                  _hand_listed("old/data"))
+    assert (result.status, result.stale, result.old) == ("changed", "catalogue", ["old/data"])
+
+
+def test_load_tracked_reads_the_hand_listed_repositories_of_the_pipeline():
+    t = discovery.load_tracked(pathlib.Path(discovery.__file__).parent)
+    assert set(t.hand_listed) == pipeline.HAND_LISTED_REPOS
+
+
 def test_a_new_candidate_carries_metadata_context_and_related_projects(results):
     new = results["acme/ocpp-proxy"]
     assert new.data == NEW_REPO
@@ -492,7 +537,8 @@ def test_report_lists_each_status_with_its_fields(fork_http):
     ]:
         assert line in report
     headings = [l for l in report.splitlines() if l.startswith("## ")]
-    assert headings == ["## Summary", "## Failed sources", "## New", "## Changed",
+    assert headings == ["## Summary", "## Failed sources",
+                        "## Hand-listed repositories to check", "## New", "## Changed",
                         "## Unavailable", "## Excluded", "## Existing"]
 
 

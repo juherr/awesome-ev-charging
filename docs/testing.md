@@ -53,8 +53,10 @@ patches suffice, with `jsonschema` in memory.
 lost at the next classification. It reads the inputs of `render`, not the published
 README, which follows at the next render. And every GitHub repository that a list
 item links outside the generated block, by its root or by a deep link, is in
-`EXCLUDED_REPOS`: `ingest` reads those links too, and would list the repository a
-second time.
+`HAND_LISTED_REPOS`: `ingest` reads those links too, and would list the repository a
+second time. The converse holds too: a name the README no longer lists by hand must
+leave that constant. This compares names only; `discovery.py` does the lookups that
+catch a renamed or deleted repository.
 
 The public JSON export is covered by three test files: `tests/test_public_export.py`
 (`projects.json` from fixture renders), `tests/test_csms_export.py`
