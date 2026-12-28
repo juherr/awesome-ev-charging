@@ -205,6 +205,12 @@ def readme_selection(readme):
   return linked(readme[begin:readme.index(pipeline.README_MARKER_END)])
 
 
+def legacy_section(legacy, title):
+  """The projects linked under the `## <title>` section, empty when it is absent."""
+  section = re.search(rf"^## {title}\b.*?(?=^## |\Z)", legacy, re.M | re.S)
+  return linked(section.group()) if section else set()
+
+
 def tiers(projects):
   by_tier = {"selection": set(), "dormant": set(), "to_refine": set()}
   for project in projects["projects"]:
@@ -213,15 +219,15 @@ def tiers(projects):
 
 
 def consistency_problems(projects, readme, legacy):
-  """Where the export and the two Markdown views disagree on the tiers."""
+  """Where the export and the two Markdown views disagree, block by block."""
   by_tier = tiers(projects)
-  problems = []
-  if by_tier["selection"] != readme_selection(readme):
-    problems.append(("README.md", by_tier["selection"] ^ readme_selection(readme)))
-  rest = by_tier["dormant"] | by_tier["to_refine"]
-  if rest != linked(legacy):
-    problems.append(("legacy-projects.md", rest ^ linked(legacy)))
-  return problems
+  views = [
+    ("README.md", "selection", readme_selection(readme)),
+    ("legacy-projects.md > Dormant", "dormant", legacy_section(legacy, "Dormant")),
+    ("legacy-projects.md > To refine", "to_refine", legacy_section(legacy, "To refine")),
+  ]
+  return [(view, by_tier[tier] ^ listed) for view, tier, listed in views
+          if by_tier[tier] != listed]
 
 
 def test_the_consistency_check_passes_on_a_fresh_render(tmp_path):
@@ -237,7 +243,19 @@ def test_the_consistency_check_catches_a_moved_repo(tmp_path):
   problems = consistency_problems(
     projects, (out / "README.md").read_text(encoding="utf-8"),
     (out / "legacy-projects.md").read_text(encoding="utf-8"))
-  assert problems == [("README.md", {moved}), ("legacy-projects.md", {moved})]
+  assert problems == [("README.md", {moved}), ("legacy-projects.md > To refine", {moved})]
+
+
+def test_the_consistency_check_tells_the_legacy_sections_apart(tmp_path):
+  projects, out = fixture_projects(tmp_path)
+  dormant = next(p for p in projects["projects"] if p["curation"] == "dormant")
+  dormant["curation"] = "to_refine"
+  moved = dormant["full_name"]
+  problems = consistency_problems(
+    projects, (out / "README.md").read_text(encoding="utf-8"),
+    (out / "legacy-projects.md").read_text(encoding="utf-8"))
+  assert problems == [("legacy-projects.md > Dormant", {moved}),
+                      ("legacy-projects.md > To refine", {moved})]
 
 
 def test_committed_projects_json_agrees_with_the_markdown():
