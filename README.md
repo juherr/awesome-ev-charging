@@ -43,6 +43,7 @@ A carefully curated list of specifications, tools, and resources for electric ve
 - [Open Data & Data APIs](#open-data--data-apis)
   - [Open datasets and statistics](#open-datasets-and-statistics)
   - [Data APIs](#data-apis)
+- [Charging services built on open protocols](#charging-services-built-on-open-protocols)
 <!-- END GENERATED TOC -->
 
 💲 after a link marks a commercial entry, paid or freemium: access to the listed use, or to a real part of it, is sold. It says nothing about quality, licence or certification, and an entry without it is not guaranteed to be free: its price may simply be unverified.
@@ -1008,11 +1009,17 @@ Hosted APIs, open or commercial. Reuse follows the terms of each service and of 
 - [VeriApi.Pro EV charging API](https://veriapi.pro/api/sarj-istasyonu-api) 💲 - Commercial REST API for public charging stations in Türkiye: locations, connectors, power and operator tariffs, in JSON or GeoJSON. Stations come mainly from the EPDK licence register, refreshed daily, and a few from an open community database that the documentation does not name; tariffs are updated by hand. API key required; the free plan has a daily limit, with only a small trial of live availability. The data is not openly licensed: under the [terms](https://veriapi.pro/kosullar), offering it to others as a feature of your product needs a paid plan, and republishing it as a data service needs a written agreement. Documentation in Turkish.
 <!-- END GENERATED RESOURCES: api -->
 
+## Charging services built on open protocols
+
+Consumer services that accept chargers of several brands over an open protocol, and that state publicly which versions they support. Other consumer services are [out of scope](CONTRIBUTING.md#scope).
+
+- [Pulsa](https://www.pulsa.eu/) 💲 - Peer-to-peer network where private and business hosts share their charger, and drivers reserve a time slot and pay per session. Hosts set the price and the opening hours. Accepts chargers of several brands over OCPP 1.6J and 2.0.1. Launching in the Netherlands, Belgium and Germany; the operator is Pulsa B.V.
+
 ## Contributing
 
 Contributions are welcome! If you know of a tool or resource that is not on the list, please feel free to add it.
 
-The list targets developers: open-source projects, tools, libraries, protocol implementations, specifications and other public technical resources. Commercial products and paid APIs are welcome when they have a real technical use and public documentation. Consumer charging apps, eMSP subscriptions, payment services and marketing-only product pages are out of scope unless they are open source or offer a meaningful technical resource — see [the scope](CONTRIBUTING.md#scope) and the [editorial policy](CONTRIBUTING.md#editorial-policy) for details.
+The list targets developers: open-source projects, tools, libraries, protocol implementations, specifications and other public technical resources. Commercial products and paid APIs are welcome when they have a real technical use and public documentation. Consumer charging apps, eMSP subscriptions, payment services and marketing-only product pages are out of scope unless they are open source or offer a meaningful technical resource, with one narrow exception for charging services built on open protocols — see [the scope](CONTRIBUTING.md#scope) and the [editorial policy](CONTRIBUTING.md#editorial-policy) for details.
 
 The easiest way to contribute is to [open an issue](https://github.com/juherr/awesome-ev-charging/issues/new/choose) using the "Add a link" template.
 
