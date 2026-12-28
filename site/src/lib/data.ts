@@ -310,6 +310,28 @@ const PAYLOADS: Record<PayloadKey, { file: string; list: string; hint: string }>
   project_facts: { file: 'project-facts.json', list: 'project_facts', hint: RESOURCES_HINT },
 };
 
+/**
+ * The curated facts by project id. The exporter already refuses a fact about a
+ * project that `projects.json` does not list; the same rule holds here, so that a
+ * record the site would drop without a word stops the build instead.
+ */
+function factsByProject(facts: ProjectFacts[], projects: Project[], path: string): Map<string, ProjectFacts> {
+  const listed = new Set(projects.map((p) => p.id));
+  const byId = new Map<string, ProjectFacts>();
+  for (const fact of facts) {
+    const id = fact.project_id;
+    if (byId.has(id)) throw new DataError(`project-facts.json at ${path} holds two records for ${id}.`);
+    if (!listed.has(id)) {
+      throw new DataError(
+        `project-facts.json at ${path} has a record for ${id}, which projects.json does not list. ` +
+          'Rename or remove its row in resources.csv, then run `python pipeline.py resources --export-dir data`.',
+      );
+    }
+    byId.set(id, fact);
+  }
+  return byId;
+}
+
 /** Read and validate the export in `dataDir`; throws a DataError on any problem. */
 export function loadData({ dataDir, schemaDir }: LoadOptions): SiteData {
   const keys = Object.keys(PAYLOADS) as PayloadKey[];
@@ -338,7 +360,7 @@ export function loadData({ dataDir, schemaDir }: LoadOptions): SiteData {
     projects: records.projects as Project[],
     csms: records.csms as CsmsProduct[],
     resources: records.resources as Resource[],
-    facts: new Map((records.project_facts as ProjectFacts[]).map((f) => [f.project_id, f])),
+    facts: factsByProject(records.project_facts, records.projects, paths.project_facts),
     manifest: manifest as Manifest,
   };
 }

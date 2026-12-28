@@ -51,6 +51,12 @@ const filters = [
       </p>
     </header>
 
+    <noscript>
+      <div class="noscript">
+        <p>Filtering needs JavaScript. This page shows every resource, whatever filters its address holds.</p>
+      </div>
+    </noscript>
+
     <form id="filters" class="filters" aria-label="Filters" hidden>
       {
         filters.map((f) => (
@@ -122,6 +128,10 @@ const filters = [
   .intro {
     max-width: 760px;
     padding-bottom: 24px;
+  }
+
+  .noscript {
+    margin-bottom: 20px;
   }
 
   h1 {

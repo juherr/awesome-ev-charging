@@ -19,8 +19,10 @@ Pages:
 | `/specifications/` | `README.md` section `## Specifications` |
 | `/regulations/` | `README.md` section `## Regulation & Standards Bodies` |
 
-The projects directory renders the whole list server-side and works without
-JavaScript; a small script filters, sorts and keeps the URL query parameters
+The projects directory renders the whole list server-side, so browsing works without
+JavaScript. Filtering needs it, and so does a filtered address such as
+`/resources/?pricing=paid`: without it, both directories show their default list and a
+notice says so. A small script filters, sorts and keeps the URL query parameters
 (`q`, `protocol`, `category`, `version`, `language`, `host`, `pricing`, `source`,
 `deployment`, `state`, `sort`) in sync. That logic lives in the pure module
 `site/src/lib/filter.ts`. The resources page works the same way with `kind`, `pricing`,
@@ -29,6 +31,8 @@ JavaScript; a small script filters, sorts and keeps the URL query parameters
 The curated facts, their filters and the rule of the 💲 **Commercial** badge are in
 `site/src/lib/facts.ts`, shared by both pages. The badge is derived from `pricing`, never
 stored. A project without a record is `unknown` in the three filters, which is not `free`.
+A project page shows the licence detected by the host and the curated one side by side,
+each under its own name: neither replaces the other when they disagree.
 
 ## Data flow
 
@@ -45,7 +49,9 @@ site/dist/                              static HTML, deployed to Pages
 The build reads the export from a data directory, `AEC_DATA_DIR`, by default
 `../data` relative to `site/`. At build start it validates every file against
 `data/schema/*.schema.json` and requires `schema_version` major 1; a missing
-or invalid file stops the build with the loader's message.
+or invalid file stops the build with the loader's message. So does a record of
+`project-facts.json` that is repeated or whose project is not in `projects.json`: the row
+of `resources.csv` follows a renamed or removed project.
 
 The editorial pages render `README.md` at build time. Its relative links to
 vendored files (`ocpp/…`, `img/…`, `csms.md`, …) are rewritten to the file on

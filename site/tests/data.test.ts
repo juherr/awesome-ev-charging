@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -73,6 +74,28 @@ describe('loadData', () => {
     const dir = copyFixture();
     rmSync(join(dir, file));
     expect(() => load(dir)).toThrow(/pipeline\.py resources --export-dir/);
+  });
+
+  /** Change the facts, and the manifest with them, so that only the join is at fault. */
+  function editFacts(dir: string, change: (facts: any[]) => void): void {
+    edit(dir, 'project-facts.json', (j) => change(j.project_facts));
+    const bytes = readFileSync(join(dir, 'project-facts.json'));
+    edit(dir, 'manifest.json', (j) => {
+      j.payloads.project_facts.sha256 = createHash('sha256').update(bytes).digest('hex');
+      j.payloads.project_facts.records = JSON.parse(bytes.toString()).project_facts.length;
+    });
+  }
+
+  it('refuses two records of facts for one project', () => {
+    const dir = copyFixture();
+    editFacts(dir, (facts) => facts.push({ ...facts[0], pricing: 'free' }));
+    expect(() => load(dir)).toThrow(/project-facts\.json.*two records for chargebridge\/ocpp-gateway/s);
+  });
+
+  it('refuses facts about a project that projects.json does not list', () => {
+    const dir = copyFixture();
+    editFacts(dir, (facts) => (facts[0].project_id = 'gone/project'));
+    expect(() => load(dir)).toThrow(/gone\/project, which projects\.json does not list.*resources\.csv/s);
   });
 
   it('refuses a check date that does not exist', () => {

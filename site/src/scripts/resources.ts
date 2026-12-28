@@ -11,6 +11,7 @@ import {
   type FilterResource,
   type ResourceState,
 } from '../lib/resources';
+import { builtOptions, fillSelect } from './select';
 
 function byId<T extends HTMLElement>(id: string): T {
   const element = document.getElementById(id);
@@ -21,19 +22,16 @@ function byId<T extends HTMLElement>(id: string): T {
 export function initResources(): void {
   const resources = JSON.parse(byId('resources-data').textContent ?? '[]') as FilterResource[];
   const form = byId<HTMLFormElement>('filters');
-  const selects = RESOURCE_KEYS.map((key) => ({ key, select: byId<HTMLSelectElement>(`f-${key}`) }));
+  const selects = RESOURCE_KEYS.map((key) => {
+    const select = byId<HTMLSelectElement>(`f-${key}`);
+    return { key, select, ...builtOptions(select) };
+  });
   const sections = [...document.querySelectorAll<HTMLElement>('section[data-kind]')];
   const count = byId('results-count');
   const empty = byId('results-empty');
 
   function render(state: ResourceState): void {
-    for (const { key, select } of selects) {
-      const value = state[key] ?? '';
-      // A value from the URL that no resource has stays selectable, so the
-      // control shows what is actually applied.
-      if (![...select.options].some((o) => o.value === value)) select.add(new Option(value, value));
-      select.value = value;
-    }
+    for (const { key, select, any, options } of selects) fillSelect(select, any, options, state[key]);
     const shown = new Set(resources.filter((r) => matchesResource(r, state)).map((r) => r.id));
     for (const section of sections) {
       const cards = [...section.querySelectorAll<HTMLElement>('li[data-id]')];

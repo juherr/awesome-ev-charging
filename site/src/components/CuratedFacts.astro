@@ -34,7 +34,7 @@ const docs = safeHref(f.docs_url);
   </dl>
   <p class="evidence">
     {docs && <><a href={docs}>Documentation</a> · </>}
-    Checked on <span class="mono">{f.checked_at}</span> against{' '}
+    Curated by hand, checked on <span class="mono">{f.checked_at}</span> against{' '}
     {
       f.sources.map((source, i) => (
         <>
