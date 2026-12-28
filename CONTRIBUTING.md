@@ -40,11 +40,6 @@ resource:
 - charging or payment services;
 - marketing-only product websites.
 
-A consumer charging service is eligible only when chargers of several brands
-connect to it over an open protocol, and its public pages state the protocol and
-its versions. It goes in the README section "Charging services built on open
-protocols", not in the CSMS catalogue.
-
 The "Add a link" template accepts a non-GitHub project URL so that public
 technical resources hosted elsewhere — a specification, documentation site, or
 a repository on another forge — can be suggested. It does **not** mean that any
@@ -162,8 +157,7 @@ generated project listing. Where it goes depends on what it is:
   row of [`resources.csv`](resources.csv), described below. That includes a GitHub
   repository whose purpose is the dataset.
 - A specification, a regulation or a standard is written by hand in the matching
-  README section, outside the `GENERATED` markers. So is a consumer charging
-  service that meets the condition of the [scope](#scope).
+  README section, outside the `GENERATED` markers.
 - A CSMS goes to the [CSMS catalogue](#adding-or-correcting-a-csms-entry) instead.
 
 `resources.csv` is edited by hand, and no script writes it. Keep the rows sorted by
