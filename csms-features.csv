@@ -14,6 +14,10 @@ ampeco,Remote Commands,https://developers.ampeco.com/reference/chargepointstartc
 be-energised,Core,https://www.chargepoint.com/en-gb/products/software/be-energised,"""Compatible with all OCPP-compliant charging stations in the European market"""
 be-energised,Payments,https://www.chargepoint.com/en-gb/products/software/be-energised,"""Automated billing processes"" covering sales taxes, multiple currencies and several languages"
 be-energised,White-label,https://www.chargepoint.com/en-gb/products/software/be-energised,"""Your customers see you, not us"" — partners resell it under their own brand"
+charger360-cms,OCPI Roaming,https://riod.energy/technology/charger360/cms,Roaming with partner networks over OCPI
+charger360-cms,Tariffs,https://riod.energy/technology/charger360/cms,"Prices by network, group or bay, with off-peak and fleet rates"
+charger360-cms,Payments,https://riod.energy/technology/charger360/cms,"UPI payments, with a payment record for each session"
+charger360-cms,Reporting,https://riod.energy/technology/charger360/cms,"Utilisation, revenue per connector and session history"
 citrineos,Core,https://github.com/citrineos/citrineos-core,"""Dynamic OCPP 1.6 and 2.0.1 message schema validation, prior to transmission using AJV"""
 citrineos,OCPI Roaming,https://github.com/citrineos/citrineos-core,Ships an ocpi-server application that runs alongside Core
 driivz,Token Management,https://driivz.com/platform/operations-management/,"""Efficiently manage chargers, drivers, hosts, sites, fuel cards, RFID tokens, roaming partners"""
