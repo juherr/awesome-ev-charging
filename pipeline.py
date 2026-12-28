@@ -519,6 +519,19 @@ CLASSIFIER_INSTRUCTIONS = (
   "simulation in Other > Grid simulation; schemas and identifier utilities in "
   "Other > Data models & identifiers. Do not infer V2G power transfer, protocol "
   "versions, certification or maintenance status from a project name.\n"
+  "Description wording:\n"
+  "- Never say or imply that the project is certified or approved, or that "
+  "it or its test cases grant a certification, even when the README claims "
+  'so. Only an official programme certifies: a test tool "tests" or '
+  '"checks". Handling certificates is a feature, not a certification, and '
+  "may be stated.\n"
+  '- State protocol support as "supports" or "implements" with the versions '
+  'the repository documents, never as "compliant", "conformant" or '
+  '"certified". Say so when it marks a version as partial or under '
+  "development.\n"
+  "- Leave out marketing adjectives and unverifiable claims, such as "
+  '"leading", "powerful", "robust", "scalable", "feature-rich" or '
+  '"production-ready".\n'
   "Some repositories have no README; the prompt says so when that happens — "
   "classify from the description and topics alone rather than declining.\n"
   "Do not run any commands or tools — everything you need is below.\n"
@@ -1052,7 +1065,7 @@ def classifier_signature(row, readme):
   contract are as much a part of the prompt as the README, and since a push no
   longer invalidates anything, nothing else would ever re-ask. Editing either
   therefore re-classifies the whole listing, which is the point — that is when
-  every cached answer is genuinely stale. The contract lives in four places
+  every cached answer is genuinely stale. The contract lives in three places
   (see AGENTS.md) that must change together, so hashing the in-repo copy tracks
   it for the backends that read it from an agent file too.
 

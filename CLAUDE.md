@@ -36,7 +36,7 @@ propagate to the child. Prefer `--classifier copilot` in CI, which is what
 `.github/workflows/refresh-metadata.yml` uses.
 
 The role and output contract for that backend live in
-`.claude/agents/repo-classifier.md`. `AGENTS.md` lists the three other places
+`.claude/agents/repo-classifier.md`. `AGENTS.md` lists the two other places
 the same contract is duplicated — change one, change all of them.
 
 ## Repository-specific tool notes

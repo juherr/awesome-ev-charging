@@ -153,6 +153,11 @@ mise run enrich
   workflow re-runs `ingest` and fetches every README afresh, so in CI a repo
   edited since the committed plain run has its stale answer adopted: restamp
   locally when that matters.
+  When the edit affects a few repos rather than a bucket, such as a rule on
+  description wording, first run `enrich` with `--only owner/repo` for each of
+  them, without `--restamp`: they are asked the new prompt and stamped. Then
+  run `enrich --restamp`, which reuses those answers and adopts the others.
+  Add `--max-llm-calls 0` to it to leave new candidates to the next refresh.
   The restamp's own summary must read `failed: 0` too: a re-asked repo whose
   call failed keeps its old bucket, and `enrich` still exits 0 when another
   call succeeded. Re-run the same restamp command, same `--reask-category`
