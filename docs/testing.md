@@ -46,6 +46,16 @@ so `git add` a new file first: an untracked one is neither pinned nor reported.
 manifest and proves each defect listed in its README, and that the local
 patches suffice, with `jsonschema` in memory.
 
+`tests/test_editorial_policy.py` checks the two rules of the editorial policy
+(`CONTRIBUTING.md`) that a machine can judge. No description of
+`classifications.csv`, once `REPO_OVERRIDES` applies, says that a tool is
+"certified" or "certifies": the fix is an override, since a hand edit of the CSV is
+lost at the next classification. It reads the inputs of `render`, not the published
+README, which follows at the next render. And every GitHub repository that a list
+item links outside the generated block, by its root or by a deep link, is in
+`EXCLUDED_REPOS`: `ingest` reads those links too, and would list the repository a
+second time.
+
 The public JSON export is covered by three test files: `tests/test_public_export.py`
 (`projects.json` from fixture renders), `tests/test_csms_export.py`
 (`csms.json`, plus the committed `data/csms.json` and its manifest entry
