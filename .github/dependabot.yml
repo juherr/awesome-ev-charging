@@ -56,3 +56,8 @@ updates:
       - dependency-name: "@types/node"
         update-types:
           - version-update:semver-major
+      # @astrojs/check accepts TypeScript 5 and 6 only (peer dependency). Remove
+      # this once a release of it supports TypeScript 7.
+      - dependency-name: typescript
+        versions:
+          - ">=7"
