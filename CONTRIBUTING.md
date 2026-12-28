@@ -83,6 +83,10 @@ say so in the issue and a maintainer will look.
 - **No implied certification.** Only an official programme certifies or approves,
   such as those of the Open Charge Alliance for OCPP or the EVRoaming Foundation
   for OCPI. An independent tool "tests" or "checks", whatever test cases it follows.
+  A generated description never mentions a certification, because the classifier
+  only reads the README and cannot verify one. A verified CSMS
+  certification is recorded in the [CSMS catalogue](csms.md), from the Open
+  Charge Alliance registry.
 - Say when a tool depends on a proprietary service or needs an account.
 
 ### Say what you mean by "open" and "free"

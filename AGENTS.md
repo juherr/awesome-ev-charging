@@ -185,7 +185,7 @@ if only one is edited:
 | `.agents/skills/` | Any other harness | Harness-neutral copies of the same two |
 
 Change the classifier's role or output shape in one place and you must change
-it in the other three — `parse_classification` parses one format for all of
+it in the other two — `parse_classification` parses one format for all of
 them.
 
 ## Conventions

@@ -1013,6 +1013,30 @@ def test_every_contract_copy_distinguishes_developer_tools_from_certification(co
         assert rule in text
 
 
+def description_rules(copy):
+    """The "Description wording" bullets of a contract copy, line wrapping removed."""
+    _, _, rest = CONTRACT_COPIES[copy]().partition("Description wording:\n")
+    bullets = []
+    for line in rest.splitlines():
+        if line.startswith("- "):
+            bullets.append(line[2:].strip())
+        elif line.startswith("  "):
+            bullets[-1] += " " + line.strip()
+        else:
+            break
+    return bullets
+
+
+@pytest.mark.parametrize("copy", CONTRACT_COPIES)
+def test_every_contract_copy_carries_the_same_description_rules(copy):
+    rules = description_rules(copy)
+    assert rules == description_rules("in-prompt")
+    certification, protocols, marketing = rules
+    assert certification.startswith("Never say or imply that the project is certified")
+    assert '"supports" or "implements"' in protocols and '"compliant"' in protocols
+    assert "marketing adjectives" in marketing
+
+
 def test_navigation_includes_editorial_guides_without_duplicating_project_links(tmp_path):
     readme = tmp_path / "README.md"
     readme.write_text("# List\n\n## Contents\n\n## Regulation & Standards Bodies\n\n"
@@ -1523,7 +1547,7 @@ def test_a_taxonomy_change_invalidates_every_classification():
 
 
 def test_a_contract_change_invalidates_every_classification(monkeypatch):
-    """The role and output contract is duplicated across four places on purpose
+    """The role and output contract is duplicated across three places on purpose
     (see AGENTS.md); hashing the in-repo copy tracks it for every backend."""
     before = pipeline.classifier_signature(repo(description="An OCPP server"), "")
     monkeypatch.setattr(pipeline, "CLASSIFIER_INSTRUCTIONS",

@@ -48,6 +48,17 @@ simulation in Other > Grid simulation; schemas and identifier utilities in
 Other > Data models & identifiers. Do not infer V2G power transfer, protocol
 versions, certification or maintenance status from a project name.
 
+Description wording:
+- Never say or imply that the project is certified or approved, or that it or
+  its test cases grant a certification, even when the README claims so. Only an
+  official programme certifies: a test tool "tests" or "checks". Handling
+  certificates is a feature, not a certification, and may be stated.
+- State protocol support as "supports" or "implements" with the versions the
+  repository documents, never as "compliant", "conformant" or "certified". Say
+  so when it marks a version as partial or under development.
+- Leave out marketing adjectives and unverifiable claims, such as "leading",
+  "powerful", "robust", "scalable", "feature-rich" or "production-ready".
+
 Respond with ONLY this, no preamble and no explanation:
 
 Description: <one factual sentence>
