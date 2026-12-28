@@ -1519,14 +1519,25 @@ def test_a_commit_that_changes_no_classifier_input_reuses_the_cache(tmp_path):
     assert enriched[0]["categories"] == "OCPP > Server"
 
 
-def test_a_reused_entry_records_the_current_pushed_at(tmp_path):
-    """The column stays a truthful record of the repo, even though reuse no
-    longer keys on it."""
+def test_an_unchanged_reused_entry_keeps_its_cache_row(tmp_path):
+    """A code-only push must not add a line to the refresh diff; the current
+    date still reaches the output, which is what decides dormancy."""
+    entry = repo(description="An OCPP server")
+    previous = cached("acme/charger", "OCPP > Server", pushed_at="2020-01-01T00:00:00Z",
+                      description="A server.",
+                      signals=pipeline.classifier_signature(entry, ""))
+    enriched, cache = run_enrich(tmp_path, [entry], lambda row, readme: None, cache=[previous])
+    assert cache["acme/charger"] == previous
+    assert enriched[0]["pushed_at"] == "2026-01-01T00:00:00Z"
+
+
+def test_an_entry_that_gains_its_signature_records_the_current_pushed_at(tmp_path):
     entry = repo(description="An OCPP server")
     _, cache = run_enrich(
         tmp_path, [entry], lambda row, readme: None,
         cache=[cached("acme/charger", "OCPP > Server", pushed_at="2020-01-01T00:00:00Z",
-                      signals=pipeline.classifier_signature(entry, ""))])
+                      description="A server.")])
+    assert cache["acme/charger"]["signals"] == pipeline.classifier_signature(entry, "")
     assert cache["acme/charger"]["pushed_at"] == "2026-01-01T00:00:00Z"
 
 

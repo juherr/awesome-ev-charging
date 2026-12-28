@@ -109,9 +109,8 @@ Its `deferred: N` summary count is the number of rows the real run would
 send to the classifier: an upper bound, since a row with no README,
 description or topics is counted but answered without a call. Add the
 `--restamp` and `--reask-category` arguments you plan to use, so the estimate
-matches the real run. The copies keep the real `classifications.csv` untouched:
-even a cache-only run rewrites the `pushed_at` of the rows it reuses. Tell the
-user the count before a large run, then:
+matches the real run. The copies keep the real `classifications.csv` untouched.
+Tell the user the count before a large run, then:
 
 ```bash
 mise run enrich
