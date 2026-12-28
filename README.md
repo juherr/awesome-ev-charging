@@ -976,7 +976,7 @@ Free access is not open data: a dataset is open when its licence allows reuse an
 
 Files published under an open licence, from a primary source or derived from one.
 
-- [EV charging grid tariffs](https://github.com/ultratechai/ev-grid-tariffs) - Electricity grid fees for EV charging sites from 22 network companies in Finland and the Netherlands (base, power and energy price, minimum billed power, how the peak is measured), with a link to each price list, in CSV and JSON, under CC BY 4.0.
+- [EV charging grid tariffs](https://github.com/ultratechai/ev-grid-tariffs) - Electricity network fees that the operator of an EV charging site pays to the grid company, not the price drivers pay: base, power and energy price, minimum billed power and how the peak is measured, for 22 network companies in Finland and the Netherlands. Excludes VAT, electricity tax and reactive power; a snapshot checked in December 2026, with a link to each price list, in CSV and JSON. Data under CC BY 4.0, code under MIT.
 - [LiveChargeMap open statistics](https://livechargemap.com/stats) - Daily statistics on the share of public charge points reporting live availability status, by country and operator, in JSON and CSV, under CC BY 4.0 with the credit "LiveChargeMap".
 
 ### Data APIs
