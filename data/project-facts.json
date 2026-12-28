@@ -1,0 +1,435 @@
+{
+  "project_facts": [
+    {
+      "checked_at": "2026-12-28",
+      "code_license": "Apache-2.0",
+      "data_license": null,
+      "deployment": [
+        "local"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "abkulakli/ocpp-test-suite",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/abkulakli/ocpp-test-suite#readme",
+        "https://github.com/abkulakli/ocpp-test-suite/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-28",
+      "code_license": "MIT",
+      "data_license": null,
+      "deployment": [
+        "self_hosted"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "apostoldevel/ocpp-cs",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/apostoldevel/ocpp-cs#readme",
+        "https://github.com/apostoldevel/ocpp-cs/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-28",
+      "code_license": "MIT",
+      "data_license": null,
+      "deployment": [
+        "local"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "c-jimenez/open-ocpp-simu",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/c-jimenez/open-ocpp-simu#readme",
+        "https://github.com/c-jimenez/open-ocpp-simu/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-28",
+      "code_license": "MIT",
+      "data_license": null,
+      "deployment": [
+        "local",
+        "self_hosted"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "elton-saraci/ocpp-charge-point-simulator",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/elton-saraci/ocpp-charge-point-simulator#readme",
+        "https://github.com/elton-saraci/ocpp-charge-point-simulator/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-28",
+      "code_license": "MIT",
+      "data_license": null,
+      "deployment": [
+        "local"
+      ],
+      "docs_url": "https://evcorehq.github.io/octane/",
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "evcorehq/octane",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/evcorehq/octane#readme",
+        "https://github.com/evcorehq/octane/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-28",
+      "code_license": "Apache-2.0",
+      "data_license": null,
+      "deployment": null,
+      "docs_url": null,
+      "pricing": null,
+      "pricing_url": null,
+      "project_id": "evtivity/evtivity-ev-tester",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/EVtivity/evtivity-ev-tester#readme",
+        "https://github.com/EVtivity/evtivity-ev-tester/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-28",
+      "code_license": "Apache-2.0",
+      "data_license": null,
+      "deployment": [
+        "local"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "juherr/open-ocpp-tck",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/juherr/open-ocpp-tck#readme",
+        "https://github.com/juherr/open-ocpp-tck/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-28",
+      "code_license": "GPL-3.0-only",
+      "data_license": null,
+      "deployment": [
+        "hosted",
+        "local"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "kwtycoon/kilowatt-tycoon",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/kwtycoon/kilowatt-tycoon#readme",
+        "https://github.com/kwtycoon/kilowatt-tycoon/blob/HEAD/Cargo.toml"
+      ]
+    },
+    {
+      "checked_at": "2026-12-28",
+      "code_license": "MIT",
+      "data_license": null,
+      "deployment": [
+        "local",
+        "self_hosted"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "mobilityhub-vn/ocpp-rs",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/mobilityhub-vn/ocpp-rs#readme",
+        "https://github.com/mobilityhub-vn/ocpp-rs/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-28",
+      "code_license": "Apache-2.0",
+      "data_license": null,
+      "deployment": [
+        "local"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "monta-app/ocpp-emulator",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/monta-app/ocpp-emulator#readme",
+        "https://github.com/monta-app/ocpp-emulator/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-28",
+      "code_license": "Apache-2.0",
+      "data_license": null,
+      "deployment": [
+        "local"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "ocpptools/ocpptools",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/ocpptools/ocpptools#readme",
+        "https://github.com/ocpptools/ocpptools/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-28",
+      "code_license": "Apache-2.0",
+      "data_license": null,
+      "deployment": [
+        "local"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "openchargingcloud/chargingstationapp",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/OpenChargingCloud/ChargingStationApp#readme",
+        "https://github.com/OpenChargingCloud/ChargingStationApp/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-28",
+      "code_license": "Apache-2.0",
+      "data_license": null,
+      "deployment": [
+        "local",
+        "self_hosted"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "opencpo/opencpo-charger-farm",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/opencpo/opencpo-charger-farm#readme",
+        "https://github.com/opencpo/opencpo-charger-farm/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-28",
+      "code_license": "Apache-2.0",
+      "data_license": null,
+      "deployment": [
+        "local"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "opencpo/opencpo-tester",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/opencpo/opencpo-tester#readme",
+        "https://github.com/opencpo/opencpo-tester/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-28",
+      "code_license": "MIT",
+      "data_license": null,
+      "deployment": [
+        "local"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "otfabric/ocpp-interop",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/otfabric/ocpp-interop#readme",
+        "https://github.com/otfabric/ocpp-interop/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-28",
+      "code_license": "AGPL-3.0-only",
+      "data_license": null,
+      "deployment": [
+        "local",
+        "self_hosted"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "plugsecure-inc/ocpp-simulator-lab",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/PlugSecure-Inc/ocpp-simulator-lab#readme",
+        "https://github.com/PlugSecure-Inc/ocpp-simulator-lab/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-28",
+      "code_license": "MIT",
+      "data_license": null,
+      "deployment": [
+        "local"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "rally-finance/ocpi-mock-hub",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/rally-finance/ocpi-mock-hub#readme",
+        "https://github.com/rally-finance/ocpi-mock-hub/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-28",
+      "code_license": "Apache-2.0",
+      "data_license": null,
+      "deployment": [
+        "local"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "relion-charging/everest-dcfc",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/ReliON-Charging/everest-dcfc#readme",
+        "https://github.com/ReliON-Charging/everest-dcfc/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-28",
+      "code_license": "MIT",
+      "data_license": null,
+      "deployment": [
+        "local"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "road-labs/chargestation-one",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/road-labs/chargestation-one#readme",
+        "https://github.com/road-labs/chargestation-one/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-28",
+      "code_license": "Apache-2.0",
+      "data_license": null,
+      "deployment": [
+        "local",
+        "self_hosted"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "sap/e-mobility-charging-stations-simulator",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/SAP/e-mobility-charging-stations-simulator#readme",
+        "https://github.com/SAP/e-mobility-charging-stations-simulator/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-28",
+      "code_license": "BSD-3-Clause",
+      "data_license": null,
+      "deployment": [
+        "local"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "savekar-ev/ocpi-2.2.1-emsp-simulator",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/savekar-ev/OCPI-2.2.1-EMSP-Simulator#readme",
+        "https://github.com/savekar-ev/OCPI-2.2.1-EMSP-Simulator/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-28",
+      "code_license": "Apache-2.0",
+      "data_license": null,
+      "deployment": [
+        "local",
+        "self_hosted"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "shiv3/ocpp-cp-simulator",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/shiv3/ocpp-cp-simulator#readme",
+        "https://github.com/shiv3/ocpp-cp-simulator/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-28",
+      "code_license": "Apache-2.0",
+      "data_license": null,
+      "deployment": [
+        "local"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "solidstudiosh/ocpp-virtual-charge-point",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/solidstudiosh/ocpp-virtual-charge-point#readme",
+        "https://github.com/solidstudiosh/ocpp-virtual-charge-point/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-28",
+      "code_license": "MIT",
+      "data_license": null,
+      "deployment": [
+        "local"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "tzi-app/tzi-octt",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/tzi-app/tzi-OCTT#readme",
+        "https://github.com/tzi-app/tzi-OCTT/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-28",
+      "code_license": "MIT",
+      "data_license": null,
+      "deployment": [
+        "local"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "zhongruoyu/ocppsim",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/ZhongRuoyu/ocppsim#readme",
+        "https://github.com/ZhongRuoyu/ocppsim/blob/HEAD/LICENSE"
+      ]
+    }
+  ],
+  "schema_version": "1.0"
+}

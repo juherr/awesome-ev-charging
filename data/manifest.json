@@ -10,6 +10,14 @@
       "records": 294,
       "sha256": "669141ab53b53571609b2d4294fe6ce860e7644b4ad5a62776950d9bc271976c"
     },
+    "project_facts": {
+      "file": "project-facts.json",
+      "inputs": {
+        "resources.csv": "4eea564db38ae919879861840b49d0c91e000ea5973e4def87e49db5baf07eda"
+      },
+      "records": 25,
+      "sha256": "9f47f145ec02a997ea2e2b627caee1c07f773f20f3bbeccbc9c97f1180acf1c4"
+    },
     "projects": {
       "file": "projects.json",
       "inputs": {
@@ -21,7 +29,7 @@
     "resources": {
       "file": "resources.json",
       "inputs": {
-        "resources.csv": "58b87d9e2da73f0bb442dc11f05dd10e34ea2b4b0e4aafb06ea6b384f2c41b60"
+        "resources.csv": "4eea564db38ae919879861840b49d0c91e000ea5973e4def87e49db5baf07eda"
       },
       "records": 12,
       "sha256": "71fca2989ef38bfae9549e2e5577f0fb011d63e4ad110b9a33f8fed659a2cfbd"
