@@ -1,8 +1,11 @@
 ---
 import type { GetStaticPaths } from 'astro';
+import CommercialBadge from '../../components/CommercialBadge.astro';
+import CuratedFacts from '../../components/CuratedFacts.astro';
 import Base from '../../layouts/Base.astro';
 import { protocolLabel } from '../../lib/counts';
 import { getData, type Project } from '../../lib/data';
+import { licenseLabel } from '../../lib/facts';
 import { CURATION_HELP, CURATION_LABELS, serialiseState, DEFAULT_STATE } from '../../lib/filter';
 import {
   UNKNOWN_MARK,
@@ -24,6 +27,9 @@ interface Props {
 }
 
 const { project: p } = Astro.props;
+const curated = getData().facts.get(p.id);
+// The licence file read by hand wins over the one the host detected.
+const license = curated?.code_license ? licenseLabel(curated.code_license) : p.license;
 
 /** The directory filtered on a protocol (and category), every curation state included. */
 const directory = (protocol: string, category: string | null = null) =>
@@ -58,7 +64,7 @@ facets.push(
   { label: 'OCPP versions', value: list(p.ocpp_versions) },
   { label: 'OCPI versions', value: list(p.ocpi_versions) },
   { label: 'Language', value: p.language ?? 'Unknown' },
-  { label: 'Licence', value: p.license ?? 'Unknown' },
+  { label: 'Licence', value: license ?? 'Unknown' },
   { label: 'Host', value: hostLabel(p.host) },
   { label: 'Curation state', value: CURATION_LABELS[p.curation] },
   // `archived` comes from the host's API: false is a fact, null is unknown.
@@ -100,6 +106,7 @@ const description =
         <header class="head">
           <div class="state">
             <span class={`badge badge-${p.curation}`}>{CURATION_LABELS[p.curation]}</span>
+            <CommercialBadge facts={curated} />
             <span class="state-help">{CURATION_HELP[p.curation]}</span>
           </div>
           <h1 class="mono">{p.full_name}</h1>
@@ -129,6 +136,17 @@ const description =
               ))
             }
           </dl>
+        </section>
+
+        <section aria-labelledby="pricing">
+          <h2 id="pricing">Pricing, source and deployment</h2>
+          {
+            curated ? (
+              <CuratedFacts facts={curated} />
+            ) : (
+              <p class="muted">Unknown: nobody has checked them for this project yet.</p>
+            )
+          }
         </section>
 
         <section aria-labelledby="topics">

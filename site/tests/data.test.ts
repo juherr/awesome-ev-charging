@@ -61,6 +61,26 @@ describe('loadData', () => {
     expect(data.manifest.payloads.projects?.records).toBe(data.projects.length);
   });
 
+  it('loads the resources, and the curated facts by project id', () => {
+    const { resources, facts, projects } = load(FIXTURE);
+    expect(resources.length).toBeGreaterThan(0);
+    expect(facts.get('chargebridge/ocpp-gateway')?.pricing).toBe('paid');
+    const listed = new Set(projects.map((p) => p.id));
+    expect([...facts.keys()].filter((id) => !listed.has(id))).toEqual([]);
+  });
+
+  it.each(['resources.json', 'project-facts.json'])('says how to write %s when it is missing', (file) => {
+    const dir = copyFixture();
+    rmSync(join(dir, file));
+    expect(() => load(dir)).toThrow(/pipeline\.py resources --export-dir/);
+  });
+
+  it('refuses a check date that does not exist', () => {
+    const dir = copyFixture();
+    edit(dir, 'resources.json', (j) => (j.resources[0].checked_at = '2026-02-31'));
+    expect(() => load(dir)).toThrow(/resources\.json.*\/resources\/0\/checked_at/s);
+  });
+
   it('says how to render projects.json when it is missing', () => {
     const dir = copyFixture();
     rmSync(join(dir, 'projects.json'));
@@ -173,6 +193,8 @@ describe('dataVersion', () => {
     expect(dataVersion({ schema_version: '1.0', payloads: {} })).toEqual({
       projects: null,
       csms: null,
+      resources: null,
+      project_facts: null,
     });
   });
 });

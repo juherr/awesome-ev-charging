@@ -21,6 +21,7 @@ import {
   type SortKey,
 } from '../lib/filter';
 import type { Curation } from '../lib/data';
+import { FACT_KEYS } from '../lib/facts';
 
 function byId<T extends HTMLElement>(id: string): T {
   const element = document.getElementById(id);
@@ -69,6 +70,7 @@ export function initProjectsDirectory(): void {
   const version = byId<HTMLSelectElement>('f-version');
   const language = byId<HTMLSelectElement>('f-language');
   const host = byId<HTMLSelectElement>('f-host');
+  const facts = FACT_KEYS.map((key) => ({ key, select: byId<HTMLSelectElement>(`f-${key}`) }));
   const sort = byId<HTMLSelectElement>('f-sort');
   const states = [...form.querySelectorAll<HTMLInputElement>('input[name="state"]')];
   const toggle = byId<HTMLButtonElement>('filters-toggle');
@@ -89,6 +91,7 @@ export function initProjectsDirectory(): void {
   const protocolOpts = fixed(protocol);
   const languageOpts = fixed(language);
   const hostOpts = fixed(host);
+  const factOpts = facts.map(({ key, select }) => ({ key, select, ...fixed(select) }));
 
   let state: FilterState = parseState(window.location.search);
 
@@ -101,6 +104,7 @@ export function initProjectsDirectory(): void {
     fillSelect(version, 'Any version', versionOptions(projects, state.protocol), state.version);
     fillSelect(language, languageOpts.any, languageOpts.options, state.language);
     fillSelect(host, hostOpts.any, hostOpts.options, state.host);
+    for (const { key, select, any, options } of factOpts) fillSelect(select, any, options, state[key]);
     for (const box of states) box.checked = state.states.includes(box.value as Curation);
     sort.value = state.sort;
 
@@ -149,7 +153,8 @@ export function initProjectsDirectory(): void {
   function readForm(changed: EventTarget | null): FilterState {
     const value = (select: HTMLSelectElement) => select.value || null;
     if (changed === protocol) return withProtocol(state, value(protocol));
-    return {
+    const next: FilterState = {
+      ...state,
       q: q.value,
       protocol: state.protocol,
       category: value(category),
@@ -159,6 +164,8 @@ export function initProjectsDirectory(): void {
       states: states.filter((box) => box.checked).map((box) => box.value as Curation),
       sort: sort.value as SortKey,
     };
+    for (const { key, select } of facts) next[key] = value(select);
+    return next;
   }
 
   form.addEventListener('submit', (event) => event.preventDefault());

@@ -8,6 +8,18 @@
  */
 import { protocolLabel, protocolsIn } from './counts';
 import type { Curation, Project } from './data';
+import {
+  FACT_KEYS,
+  UNKNOWN,
+  factLabel,
+  matchesFacts,
+  type FactKey,
+  type FactsState,
+  type FilterFacts,
+  type Option,
+} from './facts';
+
+export { UNKNOWN, type Option };
 
 /** The fields the directory filters and sorts on. */
 export type FilterProject = Pick<
@@ -23,11 +35,12 @@ export type FilterProject = Pick<
   | 'host'
   | 'curation'
   | 'stars'
->;
+> &
+  FilterFacts;
 
 export type SortKey = 'stars' | 'stars-asc' | 'name';
 
-export interface FilterState {
+export interface FilterState extends FactsState {
   /** Free text, matched word by word against name, description and topics. */
   q: string;
   /** A raw `categories[].main` value, e.g. `OCPP` or `iso15118`. */
@@ -44,14 +57,6 @@ export interface FilterState {
   states: Curation[];
   sort: SortKey;
 }
-
-export interface Option {
-  value: string;
-  label: string;
-}
-
-/** The option value standing for a null language or host. */
-export const UNKNOWN = 'unknown';
 
 export const CURATIONS: readonly Curation[] = ['selection', 'dormant', 'to_refine'];
 
@@ -89,6 +94,9 @@ export const DEFAULT_STATE: FilterState = Object.freeze({
   version: null,
   language: null,
   host: null,
+  pricing: null,
+  source: null,
+  deployment: null,
   states: ['selection'],
   sort: 'stars',
 }) as FilterState;
@@ -120,6 +128,9 @@ export function parseState(query: string | URLSearchParams): FilterState {
     version: text('version'),
     language: text('language'),
     host: text('host'),
+    pricing: text('pricing'),
+    source: text('source'),
+    deployment: text('deployment'),
     states: state === null ? [...DEFAULT_STATE.states] : canonicalStates(state.split(',')),
     sort: SORTS.some((s) => s.value === sort) ? (sort as SortKey) : DEFAULT_STATE.sort,
   };
@@ -130,7 +141,7 @@ export function serialiseState(state: FilterState): string {
   const params = new URLSearchParams();
   const q = state.q.trim();
   if (q) params.set('q', q);
-  for (const key of ['protocol', 'category', 'version', 'language', 'host'] as const) {
+  for (const key of ['protocol', 'category', 'version', 'language', 'host', ...FACT_KEYS] as const) {
     const value = state[key];
     if (value) params.set(key, value);
   }
@@ -181,6 +192,7 @@ export function matches(p: FilterProject, state: FilterState): boolean {
   }
   if (state.language !== null && (p.language ?? UNKNOWN) !== state.language) return false;
   if (state.host !== null && (p.host ?? UNKNOWN) !== state.host) return false;
+  if (!matchesFacts(p, state)) return false;
   const terms = words(state.q);
   if (terms.length) {
     const text = haystack(p);
@@ -303,7 +315,7 @@ export function withProtocol(state: FilterState, protocol: string | null): Filte
   return { ...state, protocol, category: null, version: null };
 }
 
-export type FilterKey = 'q' | 'protocol' | 'category' | 'version' | 'language' | 'host' | 'states';
+export type FilterKey = 'q' | 'protocol' | 'category' | 'version' | 'language' | 'host' | FactKey | 'states';
 
 export interface ActiveFilter {
   key: FilterKey;
@@ -322,6 +334,10 @@ export function activeFilters(state: FilterState): ActiveFilter[] {
     chips.push({ key: 'language', label: `Language: ${state.language === UNKNOWN ? 'Unknown' : state.language}` });
   }
   if (state.host) chips.push({ key: 'host', label: HOST_LABELS[state.host] ?? state.host });
+  for (const key of FACT_KEYS) {
+    const value = state[key];
+    if (value) chips.push({ key, label: factLabel(key, value) });
+  }
   const states = canonicalStates(state.states);
   if (!sameStates(states, DEFAULT_STATE.states)) {
     chips.push({ key: 'states', label: states.length ? states.map((s) => CURATION_LABELS[s]).join(', ') : 'No state' });

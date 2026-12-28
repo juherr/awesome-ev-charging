@@ -1,6 +1,8 @@
 ---
+import CommercialBadge from '../../components/CommercialBadge.astro';
 import Base from '../../layouts/Base.astro';
 import { getData } from '../../lib/data';
+import { FACTS, FACT_KEYS, NO_FACTS, factOptions } from '../../lib/facts';
 import {
   CURATIONS,
   CURATION_HELP,
@@ -20,7 +22,11 @@ import { cardMeta } from '../../lib/format';
 import { CONTRIBUTING_URL, REPO_URL } from '../../lib/site';
 import { projectPath, url } from '../../lib/url';
 
-const { projects } = getData();
+const { projects: records, facts } = getData();
+const projects = records.map((p) => {
+  const { pricing, source_model, deployment } = facts.get(p.id) ?? NO_FACTS;
+  return { ...p, pricing, source_model, deployment };
+});
 
 // The page ships the default state (Selection only, most stars first), so it
 // reads correctly without JavaScript; the client script re-applies the
@@ -45,6 +51,9 @@ const filterData: FilterProject[] = projects.map((p) => ({
   host: p.host,
   curation: p.curation,
   stars: p.stars,
+  pricing: p.pricing,
+  source_model: p.source_model,
+  deployment: p.deployment,
 }));
 // Inline JSON: escape `<` so no value can close the script element.
 const json = JSON.stringify(filterData).replace(/</g, '\\u003c');
@@ -148,6 +157,23 @@ const legacyUrl = `${REPO_URL}/blob/main/legacy-projects.md`;
               </select>
             </div>
 
+            {
+              FACT_KEYS.map((key) => (
+                <div class="field">
+                  <label for={`f-${key}`}>{FACTS[key].title}</label>
+                  <select id={`f-${key}`} name={key} aria-describedby="f-facts-help">
+                    <option value="">{FACTS[key].any}</option>
+                    {factOptions(key, projects).map((o) => (
+                      <option value={o.value}>{o.label}</option>
+                    ))}
+                  </select>
+                </div>
+              ))
+            }
+            <p id="f-facts-help" class="help facts-help">
+              Pricing, source model and deployment are checked by hand, so they are still unknown for most projects.
+            </p>
+
             <fieldset class="states">
               <legend>Curation state</legend>
               {
@@ -199,6 +225,7 @@ const legacyUrl = `${REPO_URL}/blob/main/legacy-projects.md`;
                     {p.full_name}
                   </a>
                   <span class={`badge badge-${p.curation}`}>{CURATION_LABELS[p.curation]}</span>
+                  <CommercialBadge facts={p} />
                 </div>
                 <p class="card-desc">{p.description ?? 'Description unknown.'}</p>
                 <p class="card-meta mono">{cardMeta(p)}</p>
@@ -313,6 +340,10 @@ const legacyUrl = `${REPO_URL}/blob/main/legacy-projects.md`;
     font-size: 13px;
     font-weight: 400;
     color: var(--color-muted);
+  }
+
+  .facts-help {
+    margin: -12px 0 0;
   }
 
   .states {

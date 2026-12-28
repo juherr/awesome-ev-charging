@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { NO_FACTS } from '../src/lib/facts';
 import {
   DEFAULT_STATE,
   activeFilters,
@@ -31,6 +32,7 @@ function project(id: string, over: Partial<FilterProject> = {}): FilterProject {
     host: 'github',
     curation: 'selection',
     stars: null,
+    ...NO_FACTS,
     ...over,
   };
 }
@@ -114,7 +116,7 @@ describe('URL parameters', () => {
   it('parses every parameter', () => {
     expect(
       parseState(
-        '?q=server&protocol=OCPP&category=Server&version=ocpp-1.6&language=Java&host=github&state=dormant,selection&sort=name',
+        '?q=server&protocol=OCPP&category=Server&version=ocpp-1.6&language=Java&host=github&pricing=paid&source=closed_source&deployment=hosted&state=dormant,selection&sort=name',
       ),
     ).toEqual({
       q: 'server',
@@ -123,6 +125,9 @@ describe('URL parameters', () => {
       version: 'ocpp-1.6',
       language: 'Java',
       host: 'github',
+      pricing: 'paid',
+      source: 'closed_source',
+      deployment: 'hosted',
       states: ['selection', 'dormant'],
       sort: 'name',
     });
@@ -142,6 +147,9 @@ describe('URL parameters', () => {
       version: 'ocpi-2.2.1',
       language: 'unknown',
       host: 'codeberg',
+      pricing: 'unknown',
+      source: 'open_source',
+      deployment: 'self_hosted',
       states: ['selection', 'to_refine'],
       sort: 'stars-asc',
     };
@@ -295,6 +303,39 @@ describe('language and host', () => {
     ]);
     expect(ids(applyFilters(all, { ...everyState, host: 'codeberg' }))).toEqual(['tandemdrive/ocpi-tariffs']);
     expect(ids(applyFilters(all, { ...everyState, host: 'unknown' }))).toEqual(['homecharge/ha-ocpp']);
+  });
+});
+
+describe('curated facts', () => {
+  const paid = project('acme/paid', { pricing: 'paid', source_model: 'source_available', deployment: ['self_hosted'] });
+  const free = project('acme/free', { pricing: 'free', source_model: 'open_source', deployment: ['self_hosted', 'local'] });
+  const unchecked = project('acme/unchecked');
+  const list = [paid, free, unchecked];
+
+  it('changes nothing until a fact is picked', () => {
+    expect(ids(applyFilters(list, DEFAULT_STATE))).toHaveLength(3);
+  });
+
+  it('keeps unknown apart from free', () => {
+    expect(ids(applyFilters(list, state({ pricing: 'free' })))).toEqual(['acme/free']);
+    expect(ids(applyFilters(list, state({ pricing: 'unknown' })))).toEqual(['acme/unchecked']);
+  });
+
+  it('combines the facts with each other and with the other filters', () => {
+    expect(ids(applyFilters(list, state({ deployment: 'self_hosted' })))).toEqual(['acme/free', 'acme/paid']);
+    expect(ids(applyFilters(list, state({ deployment: 'self_hosted', source: 'source_available' })))).toEqual([
+      'acme/paid',
+    ]);
+    expect(applyFilters(list, state({ pricing: 'paid', q: 'free' }))).toEqual([]);
+  });
+
+  it('shows each one as a removable chip', () => {
+    const s = state({ pricing: 'unknown', deployment: 'local' });
+    expect(activeFilters(s)).toEqual([
+      { key: 'pricing', label: 'Pricing: Unknown' },
+      { key: 'deployment', label: 'Deployment: Runs locally' },
+    ]);
+    expect(withoutFilter(s, 'pricing')).toEqual(state({ deployment: 'local' }));
   });
 });
 

@@ -2,10 +2,11 @@
 import Base from '../layouts/Base.astro';
 import { homeCounts, protocolsIn } from '../lib/counts';
 import { getData } from '../lib/data';
+import { listedResources } from '../lib/resources';
 import { CONTRIBUTING_URL, REPO_URL } from '../lib/site';
 import { url } from '../lib/url';
 
-const { projects, csms } = getData();
+const { projects, csms, resources } = getData();
 const counts = homeCounts(projects, csms);
 const protocols = protocolsIn(projects);
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
@@ -21,7 +22,13 @@ const sections = [
     href: url('projects/'),
     meta: `${counts.selected} selected · ${counts.listed} listed`,
     title: 'Developer Tools',
-    text: 'Servers, simulators, libraries and test suites. Filter by protocol, category, language, host and curation state.',
+    text: 'Servers, simulators, libraries and test suites. Filter by protocol, category, language, host, pricing and curation state.',
+  },
+  {
+    href: url('resources/'),
+    meta: plural(listedResources(resources).length, 'resource'),
+    title: 'Resources',
+    text: 'Hosted test tools, official programmes, datasets and data APIs, with their price, licences and sources.',
   },
   {
     href: url('csms/'),

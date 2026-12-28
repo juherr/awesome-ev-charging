@@ -184,6 +184,14 @@ svg {
   border-color: var(--badge-dormant-border);
 }
 
+/* The price, from the curated facts: not a curation state. */
+.badge-commercial {
+  gap: 4px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border-color: var(--color-ink);
+}
+
 .badge-to_refine {
   background: transparent;
   color: var(--badge-refine-text);

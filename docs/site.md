@@ -13,23 +13,30 @@ Pages:
 | --- | --- |
 | `/` | counts derived from the export |
 | `/projects/` | `projects.json`, filtered and sorted in the browser |
-| `/projects/<owner>/<name>/` | one page per project, `id` lowercased |
+| `/projects/<owner>/<name>/` | one page per project, `id` lowercased, with its record of `project-facts.json` |
+| `/resources/` | `resources.json`: what the README lists outside the project listing, discontinued ones left out |
 | `/csms/` | `csms.json` |
 | `/specifications/` | `README.md` section `## Specifications` |
 | `/regulations/` | `README.md` section `## Regulation & Standards Bodies` |
 
 The projects directory renders the whole list server-side and works without
 JavaScript; a small script filters, sorts and keeps the URL query parameters
-(`q`, `protocol`, `category`, `version`, `language`, `host`, `state`, `sort`)
-in sync. That logic lives in the pure module `site/src/lib/filter.ts`.
+(`q`, `protocol`, `category`, `version`, `language`, `host`, `pricing`, `source`,
+`deployment`, `state`, `sort`) in sync. That logic lives in the pure module
+`site/src/lib/filter.ts`. The resources page works the same way with `kind`, `pricing`,
+`source` and `deployment` (`site/src/lib/resources.ts`).
+
+The curated facts, their filters and the rule of the 💲 **Commercial** badge are in
+`site/src/lib/facts.ts`, shared by both pages. The badge is derived from `pricing`, never
+stored. A project without a record is `unknown` in the three filters, which is not `free`.
 
 ## Data flow
 
 ```text
-classifications.csv, csms*.csv          canonical, curated
-        │  pipeline.py render / csms.py render  --export-dir data
+classifications.csv, resources.csv, csms*.csv          canonical, curated
+        │  pipeline.py render, pipeline.py resources, csms.py render  --export-dir data
         ▼
-data/projects.json, data/csms.json, data/manifest.json
+data/projects.json, resources.json, project-facts.json, csms.json, manifest.json
         │  astro build (validated against data/schema/)
         ▼
 site/dist/                              static HTML, deployed to Pages
@@ -98,9 +105,9 @@ segments (encoded ones included) are resolved.
 
 CI cannot build against `data/` while `projects.json` is missing, and should
 not depend on the live export anyway. `site/fixtures/` holds a small committed
-`repos.enriched.csv` and the `data/` directory that the **real exporter**
-renders from it (`pipeline.py render --export-dir`), with `csms.json` and its
-manifest entry copied from `data/`.
+`repos.enriched.csv` and `resources.csv`, and the `data/` directory that the **real
+exporter** renders from them (`pipeline.py render` and `pipeline.py resources`, both with
+`--export-dir`), with `csms.json` and its manifest entry copied from `data/`.
 
 `tests/test_site_fixture.py` (run by `mise run test`) re-renders the fixture
 and fails when the committed copy differs. After a change to the exporter,
@@ -110,7 +117,7 @@ run `mise run site-fixture` and commit the result.
 
 - `.github/workflows/site.yml` runs `mise run site-install` and
   `mise run site-check` on pull requests and pushes to `main` that touch
-  `site/`, `data/`, `README.md`, `pipeline.py`, `mise.toml` or the workflow.
+  `site/`, `data/`, `README.md`, `pipeline.py`, `resources.py`, `mise.toml` or the workflow.
   It also runs `mise run site-check-data`: a build from `data/` and the link
   check on that build.
 - `.github/workflows/pages.yml` builds from `data/` and deploys on pushes to

@@ -1,0 +1,149 @@
+{
+  "resources": [
+    {
+      "categories": [
+        {
+          "main": "OCPP",
+          "sub": "Testing & conformance"
+        }
+      ],
+      "checked_at": "2026-12-28",
+      "code_license": null,
+      "data_license": null,
+      "deployment": [
+        "hosted"
+      ],
+      "description": "Hosted OCPP test tool with a public API; the free plan is limited",
+      "docs_url": "https://lab.example.com/docs",
+      "id": "acme-charge-lab",
+      "kind": "tool",
+      "links": [
+        {
+          "text": "public API",
+          "url": "https://lab.example.com/api"
+        }
+      ],
+      "name": "Acme Charge Lab",
+      "pricing": "freemium",
+      "pricing_url": "https://lab.example.com/pricing",
+      "repo": null,
+      "source_model": null,
+      "sources": [
+        "https://evidence.example.com/acme-charge-lab"
+      ],
+      "status": "active",
+      "url": "https://lab.example.com"
+    },
+    {
+      "categories": [
+        {
+          "main": "iso15118",
+          "sub": "Testing & conformance"
+        }
+      ],
+      "checked_at": "2026-12-28",
+      "code_license": null,
+      "data_license": null,
+      "deployment": null,
+      "description": "Official programme whose price nobody has checked",
+      "docs_url": null,
+      "id": "acme-programme",
+      "kind": "certification",
+      "links": [],
+      "name": "Acme Conformance Programme",
+      "pricing": null,
+      "pricing_url": null,
+      "repo": null,
+      "source_model": null,
+      "sources": [
+        "https://evidence.example.com/acme-programme"
+      ],
+      "status": "active",
+      "url": "https://programme.example.com"
+    },
+    {
+      "categories": [
+        {
+          "main": "Other",
+          "sub": "Analytics & data"
+        }
+      ],
+      "checked_at": "2026-12-28",
+      "code_license": null,
+      "data_license": "proprietary",
+      "deployment": [
+        "hosted"
+      ],
+      "description": "Paid API that serves proprietary data",
+      "docs_url": null,
+      "id": "acme-tariff-api",
+      "kind": "api",
+      "links": [],
+      "name": "Acme Tariff API",
+      "pricing": "paid",
+      "pricing_url": "https://api.example.com/pricing",
+      "repo": null,
+      "source_model": "closed_source",
+      "sources": [
+        "https://evidence.example.com/acme-tariff-api"
+      ],
+      "status": "active",
+      "url": "https://api.example.com"
+    },
+    {
+      "categories": [
+        {
+          "main": "Other",
+          "sub": "Analytics & data"
+        }
+      ],
+      "checked_at": "2026-12-28",
+      "code_license": null,
+      "data_license": null,
+      "deployment": null,
+      "description": "Discontinued dataset that no page lists",
+      "docs_url": null,
+      "id": "old-dataset",
+      "kind": "dataset",
+      "links": [],
+      "name": "Old Dataset",
+      "pricing": null,
+      "pricing_url": null,
+      "repo": null,
+      "source_model": null,
+      "sources": [
+        "https://evidence.example.com/old-dataset"
+      ],
+      "status": "discontinued",
+      "url": "https://old.example.com"
+    },
+    {
+      "categories": [
+        {
+          "main": "Other",
+          "sub": "Analytics & data"
+        }
+      ],
+      "checked_at": "2026-12-28",
+      "code_license": null,
+      "data_license": "CC0-1.0",
+      "deployment": null,
+      "description": "Free dataset published in a repository",
+      "docs_url": null,
+      "id": "open-charge-dataset",
+      "kind": "dataset",
+      "links": [],
+      "name": "Open Charge Dataset",
+      "pricing": "free",
+      "pricing_url": null,
+      "repo": "open-charge-example/dataset",
+      "source_model": null,
+      "sources": [
+        "https://evidence.example.com/open-charge-dataset"
+      ],
+      "status": "active",
+      "url": "https://github.com/open-charge-example/dataset"
+    }
+  ],
+  "schema_version": "1.0"
+}

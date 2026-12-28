@@ -91,6 +91,42 @@ export interface CsmsProduct {
   sources: string[];
 }
 
+export type Pricing = 'free' | 'freemium' | 'paid';
+export type SourceModel = 'open_source' | 'source_available' | 'closed_source';
+export type Deployment = 'hosted' | 'self_hosted' | 'local';
+export type ResourceKind = 'tool' | 'certification' | 'dataset' | 'api';
+
+/** What resources.csv records about a resource or a project, checked by hand. */
+export interface CuratedFacts {
+  docs_url: string | null;
+  source_model: SourceModel | null;
+  code_license: string | null;
+  data_license: string | null;
+  pricing: Pricing | null;
+  pricing_url: string | null;
+  deployment: Deployment[] | null;
+  sources: string[];
+  checked_at: string;
+}
+
+export interface Resource extends CuratedFacts {
+  id: string;
+  name: string;
+  kind: ResourceKind;
+  status: 'active' | 'discontinued';
+  url: string;
+  repo: string | null;
+  description: string;
+  /** The pages the description links, without their position in it. */
+  links: { text: string; url: string }[];
+  categories: { main: string; sub: string }[];
+}
+
+export interface ProjectFacts extends CuratedFacts {
+  /** The `id` of a project, which may have left the listing since. */
+  project_id: string;
+}
+
 export interface ManifestEntry {
   file: string;
   sha256: string;
@@ -98,22 +134,27 @@ export interface ManifestEntry {
   inputs: Record<string, string>;
 }
 
+export type PayloadKey = 'projects' | 'csms' | 'resources' | 'project_facts';
+
 export interface Manifest {
   schema_version: string;
-  payloads: { projects?: ManifestEntry; csms?: ManifestEntry };
+  payloads: Partial<Record<PayloadKey, ManifestEntry>>;
 }
 
 export interface SiteData {
   dataDir: string;
   projects: Project[];
   csms: CsmsProduct[];
+  resources: Resource[];
+  /** By `project_id`. Most projects have none: nobody has checked them. */
+  facts: Map<string, ProjectFacts>;
   manifest: Manifest;
 }
 
 export interface LoadOptions {
-  /** Directory holding projects.json, csms.json and manifest.json. */
+  /** Directory holding the payloads and manifest.json. */
   dataDir: string;
-  /** Directory holding projects.schema.json and csms.schema.json. */
+  /** Directory holding the schema of each payload. */
   schemaDir: string;
 }
 
@@ -174,6 +215,11 @@ function checkMajor(json: any, label: string, path: string): void {
 
 function validator(schemaDir: string, file: string) {
   const ajv = new Ajv2020({ allErrors: true, strict: true });
+  // The only format the schemas use; Ajv ships none, and its strict mode refuses an unknown one.
+  ajv.addFormat('date', (value: string) => {
+    const day = new Date(`${value}T00:00:00Z`);
+    return !Number.isNaN(day.getTime()) && day.toISOString().startsWith(value);
+  });
   return ajv.compile(readJson(join(schemaDir, file), file));
 }
 
@@ -200,7 +246,7 @@ const isObject = (value: unknown): value is Record<string, unknown> =>
 function checkManifest(
   manifest: any,
   manifestPath: string,
-  payloads: Record<'projects' | 'csms', { file: string; path: string; records: number }>,
+  payloads: Record<PayloadKey, { file: string; path: string; records: number }>,
 ): void {
   const fail = (message: string): never => {
     throw new DataError(`manifest.json at ${manifestPath}: ${message}`);
@@ -247,37 +293,52 @@ function payloadPath(dataDir: string, file: string, label: string, hint = ''): s
   return path;
 }
 
-/** Read and validate the export in `dataDir`; throws a DataError on any problem. */
-export function loadData({ dataDir, schemaDir }: LoadOptions): SiteData {
-  const projectsPath = payloadPath(
-    dataDir,
-    'projects.json',
-    'projects.json',
-    ' It is written by `python pipeline.py render --export-dir data`. ' +
+const RESOURCES_HINT = ' It is written by `python pipeline.py resources --export-dir data`.';
+
+/** Each payload: its file, the key of its record list, and what to do when it is missing. */
+const PAYLOADS: Record<PayloadKey, { file: string; list: string; hint: string }> = {
+  projects: {
+    file: 'projects.json',
+    list: 'projects',
+    hint:
+      ' It is written by `python pipeline.py render --export-dir data`. ' +
       'Build against the fixture with AEC_DATA_DIR=fixtures/data, or point ' +
       'AEC_DATA_DIR at a directory that holds a render of the export.',
-  );
-  const csmsPath = payloadPath(dataDir, 'csms.json', 'csms.json');
+  },
+  csms: { file: 'csms.json', list: 'products', hint: '' },
+  resources: { file: 'resources.json', list: 'resources', hint: RESOURCES_HINT },
+  project_facts: { file: 'project-facts.json', list: 'project_facts', hint: RESOURCES_HINT },
+};
+
+/** Read and validate the export in `dataDir`; throws a DataError on any problem. */
+export function loadData({ dataDir, schemaDir }: LoadOptions): SiteData {
+  const keys = Object.keys(PAYLOADS) as PayloadKey[];
+  const byKey = <T>(make: (key: PayloadKey) => T) =>
+    Object.fromEntries(keys.map((key) => [key, make(key)])) as Record<PayloadKey, T>;
+
+  const paths = byKey((key) => payloadPath(dataDir, PAYLOADS[key].file, PAYLOADS[key].file, PAYLOADS[key].hint));
   const manifestPath = payloadPath(dataDir, 'manifest.json', 'manifest.json');
-
-  const projects = readJson(projectsPath, 'projects.json');
-  const csms = readJson(csmsPath, 'csms.json');
   const manifest = readJson(manifestPath, 'manifest.json');
-
-  checkMajor(projects, 'projects.json', projectsPath);
-  checkMajor(csms, 'csms.json', csmsPath);
   checkMajor(manifest, 'manifest.json', manifestPath);
-  validate(projects, 'projects.json', projectsPath, schemaDir, 'projects.schema.json');
-  validate(csms, 'csms.json', csmsPath, schemaDir, 'csms.schema.json');
-  checkManifest(manifest, manifestPath, {
-    projects: { file: 'projects.json', path: projectsPath, records: projects.projects.length },
-    csms: { file: 'csms.json', path: csmsPath, records: csms.products.length },
+  const records = byKey((key): any[] => {
+    const { file, list } = PAYLOADS[key];
+    const json = readJson(paths[key], file);
+    checkMajor(json, file, paths[key]);
+    validate(json, file, paths[key], schemaDir, file.replace(/\.json$/, '.schema.json'));
+    return json[list];
   });
+  checkManifest(
+    manifest,
+    manifestPath,
+    byKey((key) => ({ file: PAYLOADS[key].file, path: paths[key], records: records[key].length })),
+  );
 
   return {
     dataDir,
-    projects: projects.projects as Project[],
-    csms: csms.products as CsmsProduct[],
+    projects: records.projects as Project[],
+    csms: records.csms as CsmsProduct[],
+    resources: records.resources as Resource[],
+    facts: new Map((records.project_facts as ProjectFacts[]).map((f) => [f.project_id, f])),
     manifest: manifest as Manifest,
   };
 }
@@ -291,7 +352,12 @@ export function getData(): SiteData {
 }
 
 /** The short form of each payload's SHA-256, or null when the manifest has no entry. */
-export function dataVersion(manifest: Manifest): { projects: string | null; csms: string | null } {
-  const short = (entry?: ManifestEntry) => (entry ? entry.sha256.slice(0, 7) : null);
-  return { projects: short(manifest.payloads.projects), csms: short(manifest.payloads.csms) };
+export function dataVersion(manifest: Manifest): Record<PayloadKey, string | null> {
+  const short = (key: PayloadKey) => manifest.payloads[key]?.sha256.slice(0, 7) ?? null;
+  return {
+    projects: short('projects'),
+    csms: short('csms'),
+    resources: short('resources'),
+    project_facts: short('project_facts'),
+  };
 }
