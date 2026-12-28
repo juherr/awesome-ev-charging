@@ -2159,6 +2159,7 @@ def _curation(row):
 
 PUBLIC_SCHEMA_VERSION = "1.0"
 PROJECTS_EXPORT = "projects.json"
+RESOURCES_EXPORT = "resources.json"
 MANIFEST_EXPORT = "manifest.json"
 
 _HOSTS = {"github.com": "github", "codeberg.org": "codeberg"}
@@ -2214,7 +2215,7 @@ def write_manifest(export_dir, key, payload_path, input_paths, record_count):
   """Record one payload in `export_dir/manifest.json`, keeping the other entries.
 
   `manifest.json` is `{"schema_version": "1.0", "payloads": {key: entry}}`, one
-  entry per payload (`projects`, `csms`), so each render refreshes its own
+  entry per payload (`projects`, `csms`, `resources`), so each render refreshes its own
   entry only. An entry is `{"file", "sha256", "records", "inputs"}`: `file` is
   relative to `export_dir`; `inputs` maps each input path, relative to the
   current directory (the repository root when run as documented), to its
@@ -2600,7 +2601,7 @@ def render(args):
 
 
 def render_resources(args):
-  """Inject the resources.csv blocks into the README.
+  """Inject the resources.csv blocks into the README, and export them as JSON.
 
   Apart from `render`, because it needs neither repos.enriched.csv nor the
   network: whoever edits the CSV can refresh the README from a fresh clone.
@@ -2613,7 +2614,14 @@ def render_resources(args):
       content, body, resources.MARKER_BEGIN.format(kind),
       resources.MARKER_END.format(kind), args.readme)
   write_atomic(args.readme, content)
-  print(f"✅ Injected {len(rows)} resources into {args.readme}")
+  print(f"✅ Injected the resources.csv blocks into {args.readme}")
+  export_dir = getattr(args, "export_dir", None)
+  if export_dir:
+    records = sorted(map(resources.public_record, rows), key=lambda record: record["id"])
+    path = os.path.join(export_dir, RESOURCES_EXPORT)
+    write_public_json(path, {"schema_version": PUBLIC_SCHEMA_VERSION, "resources": records})
+    write_manifest(export_dir, "resources", path, [args.infile], len(records))
+    print(f"✅ Wrote {path} ({len(records)} resources)")
 
 
 # --- CLI ---------------------------------------------------------------------
@@ -2673,6 +2681,9 @@ def main():
   p_resources.add_argument("--in", dest="infile", default=resources.RESOURCES_PATH,
                            help="Curated CSV path.")
   p_resources.add_argument("--readme", default=README_PATH, help="README to update.")
+  p_resources.add_argument("--export-dir", help="Also write the public JSON export "
+                           f"({RESOURCES_EXPORT} + {MANIFEST_EXPORT}) to this directory "
+                           "(e.g. data).")
   p_resources.set_defaults(func=render_resources)
 
   p_check = sub.add_parser("check-classifications",

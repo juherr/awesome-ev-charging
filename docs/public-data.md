@@ -13,7 +13,8 @@ value is already resolved in the committed files.
 | --- | --- | --- |
 | `data/projects.json` | The project listing: every repository the pipeline renders, in all three curation blocks | [`projects.schema.json`](../data/schema/projects.schema.json) |
 | [`data/csms.json`](../data/csms.json) | The CSMS catalogue: OCA-certified and curated products | [`csms.schema.json`](../data/schema/csms.schema.json) |
-| [`data/manifest.json`](../data/manifest.json) | Checksums, record counts and input checksums of the two payloads | — |
+| [`data/resources.json`](../data/resources.json) | Resources outside the project listing: hosted test tools, official programmes, datasets and data APIs | [`resources.schema.json`](../data/schema/resources.schema.json) |
+| [`data/manifest.json`](../data/manifest.json) | Checksums, record counts and input checksums of the payloads | — |
 
 `data/projects.json` is rendered from `repos.enriched.csv`, which only `enrich`
 produces and which is not committed. The monthly refresh workflow regenerates it.
@@ -26,10 +27,11 @@ canonical inputs and re-render.
 ```bash
 python pipeline.py render --readme README.md --export-dir data   # projects.json
 python csms.py render --export-dir data                          # csms.json
+python pipeline.py resources --export-dir data                   # resources.json
 ```
 
 Each command writes its payload and refreshes its own entry in
-`data/manifest.json`, leaving the other entry as it was. The inputs are:
+`data/manifest.json`, leaving the other entries as they were. The inputs are:
 
 - `projects.json`: `repos.enriched.csv` (the output of `ingest` and `enrich`,
   with `classifications.csv` as the classifier's committed cache), plus the
@@ -37,6 +39,8 @@ Each command writes its payload and refreshes its own entry in
 - `csms.json`: `csms-certificates.csv` (the OCA registry mirror), `csms.csv`
   and `csms-features.csv` (curated), with the rules in `csms.py`. It reads
   nothing from GitHub, so it can be reproduced offline from those three files.
+- `resources.json`: `resources.csv` alone, curated by hand. The monthly refresh does
+  not touch it, and the tests check it against a fresh export.
 
 The monthly refresh (`.github/workflows/refresh-metadata.yml`) runs both
 renders and commits `data/` in the same pull request as the Markdown. The test
@@ -73,6 +77,9 @@ it. It never means the property is absent. In particular:
 - `deprecated` in `projects.json` is `true` or `null`, never `false`: a
   description without deprecation wording does not show the project is
   maintained.
+- `source_model`, `code_license`, `data_license`, `pricing` and `deployment` in
+  `resources.json` are `null` when nobody verified them. A `null` `pricing` is not
+  `free`.
 - `dormant` in `projects.json` is `null` when no last commit could be read
   (an empty Codeberg repository, a default branch that answered 404) and the
   repository is not archived.
@@ -171,6 +178,37 @@ appear in both.
 
 Both use the controlled vocabulary of `FEATURE_VOCAB` in `csms.py`.
 
+## `resources.json`
+
+```json
+{"schema_version": "1.0", "resources": [ … ]}
+```
+
+One record per resource, sorted by `id`. A resource has no star count and no activity
+date: none exists for it, so none is invented.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id` | string | The curated slug. It survives a rename of the resource |
+| `name`, `url` | string | The title and the canonical link |
+| `kind` | `tool`, `certification`, `dataset` or `api` | What it is. `certification` is an official programme, or the official page that explains one |
+| `status` | `active` or `discontinued` | A discontinued resource is no longer in `README.md` |
+| `docs_url` | string or null | The public technical documentation |
+| `repo` | string or null | `owner/repo`, when the resource is a GitHub repository, usually a dataset. That repository is not in `projects.json` |
+| `description` | string | Plain text |
+| `links` | array | The `{text, url}` links of the description, in order. `text` appears in it as written |
+| `categories` | non-empty array | `{main, sub}` facets, with the labels of `projects.json` |
+| `source_model` | `open_source`, `source_available`, `closed_source` or null | Whether the code is published, and under which kind of licence |
+| `code_license`, `data_license` | string or null | An SPDX identifier, or `proprietary` when the terms restrict reuse |
+| `pricing` | `free`, `freemium`, `paid` or null | The price of the listed use. `paid` includes quote-only offers and offers with only a trial |
+| `pricing_url` | string or null | The page that states it |
+| `deployment` | non-empty array or null | `hosted`, `self_hosted`, `local` |
+| `sources` | non-empty array | The pages the facts come from |
+| `checked_at` | string | The day they were last checked, `YYYY-MM-DD` |
+
+`source_model`, `pricing` and the two licences are independent: a free API can serve
+proprietary data, and a paid service can run open-source code.
+
 ## Determinism
 
 The same inputs produce byte-identical files:
@@ -233,6 +271,7 @@ bump `schema_version`: they change data, not the format.
 
 - `projects.json`: the id is the lowercased `full_name`, so it changes when a
   repository is renamed or transferred.
+- `resources.json`: the id is curated and does not change.
 - `csms.json`: a product with no curated row carries an id derived from its
   company and product name. When a curated row is later added to
   `csms.csv` for that product, its id **switches to the row's `slug`**, and the

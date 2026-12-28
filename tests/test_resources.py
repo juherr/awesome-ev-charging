@@ -4,15 +4,19 @@ No network: the committed files and fixture rows are the only inputs.
 """
 
 import csv
+import json
 import pathlib
 import types
 
 import pytest
+from jsonschema import Draft202012Validator
 
 import pipeline
 import resources
 
-README = pathlib.Path(pipeline.__file__).parent / "README.md"
+ROOT = pathlib.Path(pipeline.__file__).parent
+README = ROOT / "README.md"
+SCHEMA = json.loads((ROOT / "data/schema/resources.schema.json").read_text(encoding="utf-8"))
 
 TREE = {"OCPP": ["Simulator"], "Other": ["Analytics & data"]}
 
@@ -43,6 +47,33 @@ def test_the_readme_blocks_are_a_fresh_render_of_the_committed_csv(tmp_path):
   pipeline.render_resources(types.SimpleNamespace(
     infile=resources.RESOURCES_PATH, readme=str(copy)))
   assert copy.read_bytes() == README.read_bytes(), "run `mise run resources`"
+
+
+def test_the_committed_export_is_a_fresh_render_of_the_committed_csv(tmp_path, monkeypatch):
+  monkeypatch.chdir(ROOT)  # the manifest records input paths relative to it
+  (tmp_path / "README.md").write_bytes(README.read_bytes())
+  pipeline.render_resources(types.SimpleNamespace(
+    infile="resources.csv", readme=str(tmp_path / "README.md"), export_dir=str(tmp_path)))
+  stale = "run `mise run resources`"
+  assert (ROOT / "data/resources.json").read_bytes() \
+    == (tmp_path / "resources.json").read_bytes(), stale
+  committed, fresh = (json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+                      for directory in (ROOT / "data", tmp_path))
+  assert committed["payloads"]["resources"] == fresh["payloads"]["resources"], stale
+
+
+def test_the_committed_export_validates():
+  Draft202012Validator.check_schema(SCHEMA)
+  payload = json.loads((ROOT / "data/resources.json").read_text(encoding="utf-8"))
+  assert payload["resources"]
+  assert [e.message for e in Draft202012Validator(SCHEMA).iter_errors(payload)] == []
+
+
+def test_the_schema_and_the_csv_share_their_vocabulary():
+  fields = SCHEMA["$defs"]["resource"]["properties"]
+  for field, allowed in resources.VOCABULARY.items():
+    enum = fields[field].get("enum") or fields[field]["items"]["enum"]
+    assert [value for value in enum if value is not None] == allowed
 
 
 def test_the_repositories_of_the_csv_stay_out_of_the_project_listing():
@@ -186,3 +217,21 @@ def test_an_atomic_write_keeps_the_permissions_of_the_file(tmp_path):
   pipeline.write_atomic(str(path), "new")
   assert path.read_text(encoding="utf-8") == "new"
   assert path.stat().st_mode & 0o777 == 0o644
+
+
+# --- Public export ------------------------------------------------------------
+
+def test_an_empty_cell_is_exported_as_null():
+  record = resources.public_record(resource())
+  unknown = {field for field, value in record.items() if value is None}
+  assert unknown == {"docs_url", "repo", "source_model", "code_license", "data_license",
+                     "pricing", "pricing_url", "deployment"}
+  assert record["categories"] == [{"main": "OCPP", "sub": "Simulator"}]
+
+
+def test_the_exported_description_is_plain_text_and_keeps_its_links():
+  record = resources.public_record(resource(
+    description="A lab with [a guide](https://a.example/g) and [an API](https://a.example/api)."))
+  assert record["description"] == "A lab with a guide and an API."
+  assert record["links"] == [{"text": "a guide", "url": "https://a.example/g"},
+                             {"text": "an API", "url": "https://a.example/api"}]

@@ -17,6 +17,14 @@
       },
       "records": 651,
       "sha256": "68e686951e73b4157a67a14cc76a346f196b593d5ef760a81d03bbe3ee50aa0e"
+    },
+    "resources": {
+      "file": "resources.json",
+      "inputs": {
+        "resources.csv": "58b87d9e2da73f0bb442dc11f05dd10e34ea2b4b0e4aafb06ea6b384f2c41b60"
+      },
+      "records": 12,
+      "sha256": "71fca2989ef38bfae9549e2e5577f0fb011d63e4ad110b9a33f8fed659a2cfbd"
     }
   },
   "schema_version": "1.0"
