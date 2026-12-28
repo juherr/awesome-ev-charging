@@ -23,9 +23,10 @@ practitioners** of EV charging. It lists:
 - specifications, standards and technical documentation;
 - other public technical resources useful to developers.
 
-**Not everything has to be open source.** Commercial technical products are
-curated selectively when they are useful to a technical audience — a
-conformance test tool with public documentation, for example. Reference
+**Not everything has to be open source.** Commercial products, proprietary
+services and paid APIs are eligible under the same criteria as open-source
+projects (see the [editorial policy](#editorial-policy)): a conformance test tool
+with public documentation, for example. Reference
 catalogues stay in scope too: the CSMS catalogue in [`csms.md`](csms.md) lists
 commercial platforms on purpose (see
 [Adding or correcting a CSMS entry](#adding-or-correcting-a-csms-entry)). The
@@ -52,6 +53,75 @@ commercial product website will be listed.
 | Public API documentation for a charging platform | A product page with no technical content |
 | A commercial CSMS documented in the CSMS catalogue | A vendor's marketing brochure |
 
+## Editorial policy
+
+These rules apply in the same way to open-source projects, to commercial
+products and to the maintainer's own projects.
+
+### What a listing needs
+
+- **A concrete technical use** for people who build, operate, integrate or test
+  charging systems.
+- **Public documentation** that lets a reader judge the resource before signing
+  up or paying: a README, a reference, an API description.
+- **Verifiable facts.** Protocol versions, features and coverage come from a
+  primary source: the project's documentation, code or specification. A claim
+  nobody can check is left out.
+- **Clear terms.** A paid plan, a required account, a quota, a regional limit or
+  a restriction on reuse is part of the description when it affects the listed
+  use.
+- **Something new.** When a similar resource is already listed, say what differs.
+  One product gets one entry, not one per page or feature.
+
+Nothing here is a reason to hesitate: if you do not know a licence or a price,
+say so in the issue and a maintainer will look.
+
+### How descriptions are written
+
+- Factual and neutral, one or two sentences. No "leading", "powerful" or
+  "production-ready".
+- **No implied certification.** Only an official programme certifies or approves,
+  such as those of the Open Charge Alliance for OCPP or the EVRoaming Foundation
+  for OCPI. An independent tool "tests" or "checks", whatever test cases it follows.
+- Say when a tool depends on a proprietary service or needs an account.
+
+### Say what you mean by "open" and "free"
+
+These terms are independent of each other. An open-source project can have a paid
+hosted edition, and a free API can serve proprietary data.
+
+| Term | Meaning here |
+| --- | --- |
+| Open source | The code is under an [OSI-approved licence](https://opensource.org/licenses) |
+| Source-available | The code is publicly accessible, whatever its licence, as in the CSMS catalogue. Open source is a subset |
+| Closed source | The code is not published |
+| Open data | The data is under a licence that allows reuse and redistribution, such as CC0 or CC BY |
+| Proprietary data | The terms restrict reuse or redistribution, even when access is free |
+| Free access | The listed use costs nothing. A time-limited trial does not count |
+| Commercial offering | Access to the listed use, or to a real part of it, is sold: paid, freemium or on quote |
+
+The licence of the code and the licence of the data are two facts: state both for
+a dataset with a repository. For an API or a dataset, also state the source of the
+data, its coverage and how often it is updated. Distinguish the price a driver
+pays to charge from the network fee a site operator pays. When a fact is unknown,
+leave it out or say that it is unknown; never turn it into a "no".
+
+### Declare your interest
+
+Proposing your own product is welcome. Say so in the issue or the pull request: "I
+maintain this", "I work for the vendor", "submitted for a client". It does not
+count against the entry. Automated and AI-assisted contributions are welcome too,
+under the same rules, and should say so.
+
+Listing is free and cannot be bought. It is not an endorsement.
+
+### Keeping entries current
+
+An entry can be corrected, moved or removed when its documentation disappears, the
+service closes, its terms change, or its description no longer holds. The absence
+of recent commits alone does not make a finished or hosted resource obsolete. Open
+an issue if you spot one.
+
 ## 1. The easy way — open an issue
 
 If you just want to suggest a tool or report a wrong description/category, open an
@@ -59,7 +129,8 @@ issue with the **"Add a link"** template:
 
 👉 <https://github.com/juherr/awesome-ev-charging/issues/new/choose>
 
-The template asks for three things:
+The template asks for three things, and has a few optional questions (your link to
+the project, access, licences) that speed up the review:
 
 - **Link** — the GitHub (or project) URL.
 - **Description** — a short, factual one-liner.
@@ -72,6 +143,26 @@ path if you don't want to set up the tooling.
 
 If you're comfortable running the pipeline, you can prepare the change yourself
 and open a pull request.
+
+### Resources without a GitHub repository
+
+A hosted tool, a documentation site, a dataset or an API has no row in the
+generated listing. Add it by hand to the README section it belongs to, outside the
+`GENERATED` markers, and open a pull request:
+
+- **Inspection and developer tests** for a hosted test tool. "Certification and
+  interoperability" is reserved for official programmes.
+- **Open datasets and statistics** for data under an open licence, including a
+  GitHub repository whose purpose is the dataset.
+- **Data APIs** for a hosted API, open or commercial.
+- The matching section for a specification, a regulation or a standard.
+- A CSMS goes to the [CSMS catalogue](#adding-or-correcting-a-csms-entry) instead.
+
+If the entry links a GitHub repository, or a file or release inside one, also add
+that repository to `EXCLUDED_REPOS` in `pipeline.py`. `ingest` reads every GitHub
+link of the README and would otherwise list it a second time;
+`tests/test_editorial_policy.py` checks it. Run `npx markdownlint-cli2` before you
+push; the pull request checks run `awesome-lint`.
 
 ### Where the data lives
 
@@ -164,6 +255,13 @@ hand-edited cells — never use it when you want to keep manual edits.
 6. Commit `classifications.csv`, `README.md` and `legacy-projects.md`: a
    project in the Dormant or To refine group is rendered there, not in the
    README.
+
+To make a correction permanent, put it in `REPO_OVERRIDES` in `pipeline.py`
+instead, e.g. `"owner/repo": {"description": "…"}` with the key in lower case and a
+comment giving the reason and the source. It is applied at render time and survives
+every re-classification. Use it for a factual error, a marketing claim or an
+implied certification: an edit of `classifications.csv` only lasts until the
+project changes its README, as explained below.
 
 The `signals` fingerprint hashes the whole classifier prompt: the repo's GitHub
 description, its topics and the first 4,000 characters of its README
@@ -402,14 +500,22 @@ could fix is listed as an exact `(file, target)` pair in
 
 - ✅ Never edit between the `GENERATED` markers in `README.md`, `csms.md` or
   `csms-features.md`.
-- ✅ Only commit `classifications.csv`, `csms.csv` and `csms-features.csv` (plus
-  the generated `README.md`, `legacy-projects.md`, `csms-certificates.csv`,
-  `csms.md` and `csms-features.md`).
+- ✅ Of the data files, only commit `classifications.csv`, `csms.csv` and
+  `csms-features.csv` (plus the generated `README.md`, `legacy-projects.md`,
+  `csms-certificates.csv`, `csms.md` and `csms-features.md`). A CSMS change also
+  commits `data/csms.json` and `data/manifest.json`. Leave `data/projects.json`
+  out: it is not published yet
+  ([#98](https://github.com/juherr/awesome-ev-charging/issues/98)). If you ran
+  `pipeline.py render --export-dir data` before, `data/manifest.json` also has a
+  `projects` entry, which fails the tests without its file. Delete your local
+  `data/projects.json`, run `git restore data/manifest.json`, then the CSMS render
+  again.
 - ✅ Don't pass `--refresh` if you want to keep manual edits.
 - ✅ No source, no value — leave curated CSMS cells empty rather than guessing.
 - ✅ An empty cell means *unknown*, never *no*.
 
-Hand-authored prose sections of the README (intro, `## Specifications`,
-`## Contributing`) are the only parts you may edit directly, along with the
-prose around the tables in `csms.md` and `csms-features.md`, and all of
+Everything in the README outside the `GENERATED` markers is hand-authored and may
+be edited directly: `## Specifications`, `## Testing & Conformance`,
+`## Open Data & Data APIs` and the other prose sections. So may the prose around
+the tables in `csms.md` and `csms-features.md`, and all of
 `docs/csms-methodology.md`.
