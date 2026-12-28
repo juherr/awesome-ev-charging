@@ -68,7 +68,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up mise (Node)
-        uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
 
       - name: Install the site's dependencies
         run: mise run site-install
@@ -82,7 +82,7 @@ jobs:
         run: mise exec -- node scripts/check-links.mjs dist
 
       - name: Upload the Pages artifact
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: site/dist/
 
