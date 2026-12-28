@@ -421,6 +421,55 @@ def fetch_certificates(product_type):
   return rows
 
 
+def certificate_changes(previous, rows):
+  """What happened to the certificates `previous` already listed.
+
+  Returns `(changed, removed)`: `changed` holds an `(old, new)` pair for each
+  certificate number whose company or participant link differs, `removed` the old
+  rows whose number is gone. New certificates are the routine case and are left
+  out. The row-count guard of `cmd_fetch` cannot see either: a transfer keeps the
+  count, and new certificates hide a removal.
+  """
+  current = {r["certificate_no"]: r for r in rows}
+  changed, removed = [], []
+  for old in sorted(previous, key=lambda r: r["certificate_no"]):
+    new = current.get(old["certificate_no"])
+    if new is None:
+      removed.append(old)
+    elif any(old[k] != new[k] for k in ("company", "company_link")):
+      changed.append((old, new))
+  return changed, removed
+
+
+def certificate_report(changed, removed):
+  """`certificate_changes` as Markdown, for the refresh PR."""
+  lines = ["# OCA certificate changes", ""]
+  if not changed and not removed:
+    return "\n".join(lines + ["No existing certificate changed company or link, "
+                              "and none was removed.", ""])
+
+  def moved(old, new):
+    return old or "—" if old == new else f"{old or '—'} → {new or '—'}"
+
+  if changed:
+    lines += ["Existing certificates whose company or participant link changed. Check that",
+              "the new link belongs to the new company.", "",
+              "| Certificate | Product | Company | Participant link |",
+              "| --- | --- | --- | --- |"]
+    lines += [f"| {new['certificate_no']} | {new['product_designation']} "
+              f"| {moved(old['company'], new['company'])} "
+              f"| {moved(old['company_link'], new['company_link'])} |"
+              for old, new in changed]
+    lines.append("")
+  if removed:
+    lines += ["Certificates no longer in the registry.", "",
+              "| Certificate | Product | Company |", "| --- | --- | --- |"]
+    lines += [f"| {old['certificate_no']} | {old['product_designation']} | {old['company']} |"
+              for old in removed]
+    lines.append("")
+  return "\n".join(lines)
+
+
 def cmd_fetch(args):
   """Mirror the OCA certificate registry into a CSV."""
   rows = fetch_certificates(args.product_type)
@@ -429,7 +478,8 @@ def cmd_fetch(args):
 
   # Guard before writing, not after: a scrape of an undocumented endpoint that
   # comes back short must not reach the file, let alone the render that follows.
-  previous = len(read_csv(args.out, quiet=True))
+  mirrored = read_csv(args.out, quiet=True)
+  previous = len(mirrored)
   if len(rows) < args.min_rows:
     raise SystemExit(f"Only {len(rows)} certificates fetched (expected at least "
                      f"{args.min_rows}) — refusing to overwrite {args.out}.")
@@ -442,6 +492,16 @@ def cmd_fetch(args):
   writer.writeheader()
   writer.writerows(rows)
   write_atomic(args.out, buffer.getvalue())
+
+  # Informational: the registry does transfer certificates between companies.
+  changed, removed = certificate_changes(mirrored, rows)
+  for old, new in changed:
+    print(f"⚠️  {new['certificate_no']}: {old['company']} ({old['company_link'] or 'no link'}) "
+          f"-> {new['company']} ({new['company_link'] or 'no link'})")
+  for old in removed:
+    print(f"⚠️  {old['certificate_no']} ({old['company']}) is no longer in the registry")
+  if args.report:
+    write_atomic(args.report, certificate_report(changed, removed))
 
   unresolved = unresolved_tokens(rows)
   if unresolved:
@@ -1096,6 +1156,9 @@ def main():
                        help="Refuse to write fewer rows than this (default: 250).")
   p_fetch.add_argument("--allow-shrink", action="store_true",
                        help="Allow the mirror to contain fewer rows than before.")
+  p_fetch.add_argument("--report",
+                       help="Also write a Markdown report of the existing certificates "
+                            "that changed company or link, or were removed.")
   p_fetch.set_defaults(func=cmd_fetch)
 
   p_render = sub.add_parser("render", help="Render the CSMS directory and feature annex.")

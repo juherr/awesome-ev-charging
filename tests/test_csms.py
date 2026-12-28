@@ -482,3 +482,54 @@ def test_committed_markdown_matches_a_fresh_render(monkeypatch):
   assert annex == committed_body(csms.FEATURES_MD_PATH, csms.FEATURES_MARKER_BEGIN,
                                  csms.FEATURES_MARKER_END), \
     "csms-features.md is stale — re-run `python csms.py render`"
+
+
+# --- Certificate changes between two mirrors ---------------------------------
+
+def mirrored(number, company="KEVIT", link="https://oca.example/kevit/"):
+  return dict.fromkeys(csms.CERT_FIELDS, "") | {
+    "certificate_no": number, "company": company, "company_link": link,
+    "product_designation": "KEVIT CSMS"}
+
+
+def fetch(tmp_path, monkeypatch, before, after):
+  """Run `csms.py fetch` over a committed mirror; return the report."""
+  out, report = tmp_path / "certs.csv", tmp_path / "report.md"
+  with open(out, "w", newline="", encoding="utf-8") as f:
+    writer = csv.DictWriter(f, csms.CERT_FIELDS)
+    writer.writeheader()
+    writer.writerows(before)
+  monkeypatch.setattr(csms, "fetch_certificates", lambda product_type: list(after))
+  monkeypatch.setattr("sys.argv", ["csms.py", "fetch", "--out", str(out),
+                                   "--min-rows", "1", "--report", str(report)])
+  csms.main()
+  return report.read_text(encoding="utf-8")
+
+
+def test_a_transferred_certificate_is_reported(tmp_path, monkeypatch, capsys):
+  moved = mirrored("OCA.1", "SK Electlink", "https://oca.example/ai-rider/")
+  report = fetch(tmp_path, monkeypatch, [mirrored("OCA.1"), mirrored("OCA.2")],
+                 [moved, mirrored("OCA.2")])
+  assert ("| OCA.1 | KEVIT CSMS | KEVIT → SK Electlink "
+          "| https://oca.example/kevit/ → https://oca.example/ai-rider/ |") in report
+  assert "OCA.2" not in report
+  assert "OCA.1: KEVIT" in capsys.readouterr().out
+
+
+def test_a_link_change_alone_is_reported(tmp_path, monkeypatch):
+  report = fetch(tmp_path, monkeypatch, [mirrored("OCA.1")], [mirrored("OCA.1", link="")])
+  assert "| OCA.1 | KEVIT CSMS | KEVIT | https://oca.example/kevit/ → — |" in report
+
+
+def test_a_removal_hidden_by_a_new_certificate_is_reported(tmp_path, monkeypatch):
+  """The row count is unchanged, so the shrink guard lets it through."""
+  report = fetch(tmp_path, monkeypatch, [mirrored("OCA.1")], [mirrored("OCA.2")])
+  assert "no longer in the registry" in report
+  assert "| OCA.1 | KEVIT CSMS | KEVIT |" in report
+
+
+def test_new_certificates_alone_report_no_change(tmp_path, monkeypatch):
+  report = fetch(tmp_path, monkeypatch, [mirrored("OCA.1")],
+                 [mirrored("OCA.1"), mirrored("OCA.2")])
+  assert "No existing certificate changed company or link" in report
+  assert "|" not in report
