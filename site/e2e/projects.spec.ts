@@ -26,9 +26,8 @@ test('searches, sorts and shows the other curation states', async ({ page }) => 
   await page.getByLabel('Dormant').check();
   await page.getByLabel('Sort by').selectOption('name');
   await expectQuery(page, '?q=ocpp-&state=selection,dormant&sort=name');
-  const shown = await shownProjects(page);
-  expect(shown).toContain('old-org/ocpp-sim');
-  expect(shown).toEqual([...shown].sort());
+  // By name, the dormant ones among the others.
+  await expect.poll(() => shownProjects(page)).toEqual(['chargebridge/ocpp-gateway', 'emptyrepo/ocpp-notes', 'old-org/ocpp-sim']);
 });
 
 test('reads a filtered address, and keeps it on reload', async ({ page }) => {

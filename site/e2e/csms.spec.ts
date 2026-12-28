@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { csmsProducts, expectQuery } from './support';
+import { csmsProducts, expectQuery, shownProducts } from './support';
 
 const rows = '#csms-table tbody tr:visible';
 const certifiedOpen = csmsProducts.filter((p) => p.source_available && p.certificates.length);
@@ -11,9 +11,12 @@ test('combines filters, and keeps them on reload', async ({ page }) => {
   await page.getByLabel('OCA certificate').check();
   await expectQuery(page, '?certified=1&source=1');
   await page.reload();
-  await expect(page.locator(rows)).toHaveCount(certifiedOpen.length);
-  await expect(page.locator('#csms-count')).toHaveText(`${certifiedOpen.length} of ${csmsProducts.length} products`);
+  await expectQuery(page, '?certified=1&source=1');
+  await expect(page.getByLabel('OCA certificate')).toBeChecked();
   await expect(page.getByLabel('Source available')).toBeChecked();
+  // Sorted on both sides: the page's order is not what this test is about.
+  await expect.poll(async () => (await shownProducts(page)).sort()).toEqual(certifiedOpen.map((p) => p.id).sort());
+  await expect(page.locator('#csms-count')).toHaveText(`${certifiedOpen.length} of ${csmsProducts.length} products`);
 });
 
 test('follows Back to an older address of the same page', async ({ page }) => {

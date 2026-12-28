@@ -14,6 +14,13 @@ export function shownProjects(page: Page) {
     .evaluateAll((cards) => cards.map((card) => (card as HTMLElement).dataset.id));
 }
 
+/** The ids of the CSMS products on screen, from the link to their details. */
+export function shownProducts(page: Page) {
+  return page
+    .locator('#csms-table tbody tr:visible .details-link')
+    .evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).hash.slice(1)));
+}
+
 /**
  * The CSMS products of the fixture. It is a copy of the live export, so the tests
  * count from it: a figure typed here would go stale at the next refresh.
