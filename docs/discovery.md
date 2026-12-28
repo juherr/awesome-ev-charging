@@ -146,7 +146,8 @@ Other URLs are `existing` when their normalized form is in the catalogue,
 ## Hand-listed repositories
 
 `HAND_LISTED_REPOS` in `pipeline.py` names the repositories a hand-authored
-section of `README.md` lists. `ingest` skips them, so nothing else would notice
+section of `README.md` lists, and includes every `repo` of `resources.csv`
+(correct those in that file). `ingest` skips them, so nothing else would notice
 that one moved. Each run looks them all up, even when no source links them, and
 reports a name that:
 

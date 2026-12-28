@@ -26,6 +26,8 @@ from urllib.parse import urlparse
 
 import requests
 
+import resources
+
 # --- Cache -------------------------------------------------------------------
 
 CACHE_DIR = "cache_github"
@@ -50,16 +52,14 @@ STARRED_LISTS = {
   ("mateogreil", "ev-mobility"),
 }
 SELF_REPO = "juherr/awesome-ev-charging"
-# Wanted, but listed by hand in the README: `ingest` also reads that link, and
+# Wanted, but listed elsewhere in the README: `ingest` also reads that link, and
 # would list them a second time. Unlike EXCLUDED_REPOS, `discovery.py` checks that
-# each one still resolves under this name.
+# each one still resolves under this name. The repositories of resources.csv
+# (datasets) join by themselves.
 HAND_LISTED_REPOS = {
   "ocpi/ocpi",     # the OCPI spec itself, in the Specifications section
   "hubject/oicp",  # the OICP spec itself, in the Specifications section
-  # Datasets of the Open Data section (#159, #166).
-  "clardale/laadprijzen-nl",
-  "ultratechai/ev-grid-tariffs",
-}
+} | resources.listed_repos()
 # This list itself, and the repositories not wanted in the catalogue at all.
 EXCLUDED_REPOS = {
   SELF_REPO,
@@ -2584,6 +2584,24 @@ def render(args):
   print(f"   selection: {len(selection)} (promoted {promoted}) — dormant: {len(dormant)} — to refine: {len(refine)}")
 
 
+def render_resources(args):
+  """Inject the resources.csv blocks into the README.
+
+  Apart from `render`, because it needs neither repos.enriched.csv nor the
+  network: whoever edits the CSV can refresh the README from a fresh clone.
+  """
+  rows = resources.load(CATEGORY_TREE, args.infile)
+  with open(args.readme, "r", encoding="utf-8") as f:
+    content = f.read()
+  for kind, body in resources.render_blocks(rows).items():
+    content = _replace_between_markers(
+      content, body, resources.MARKER_BEGIN.format(kind),
+      resources.MARKER_END.format(kind), args.readme)
+  with open(args.readme, "w", encoding="utf-8") as f:
+    f.write(content)
+  print(f"✅ Injected {len(rows)} resources into {args.readme}")
+
+
 # --- CLI ---------------------------------------------------------------------
 
 def main():
@@ -2635,6 +2653,13 @@ def main():
   p_render.add_argument("--export-dir", help="Also write the public JSON export "
                         f"({PROJECTS_EXPORT} + {MANIFEST_EXPORT}) to this directory (e.g. data).")
   p_render.set_defaults(func=render)
+
+  p_resources = sub.add_parser("resources", help="Validate resources.csv and inject its "
+                               "blocks into the README (offline).")
+  p_resources.add_argument("--in", dest="infile", default=resources.RESOURCES_PATH,
+                           help="Curated CSV path.")
+  p_resources.add_argument("--readme", default=README_PATH, help="README to update.")
+  p_resources.set_defaults(func=render_resources)
 
   p_check = sub.add_parser("check-classifications",
                            help="CI guard: fail if a repo lost the category it had, "

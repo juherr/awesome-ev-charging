@@ -59,6 +59,11 @@ second time. The converse holds too: a name the README no longer lists by hand m
 leave that constant. This compares names only; `discovery.py` does the lookups that
 catch a renamed or deleted repository.
 
+`tests/test_resources.py` covers `resources.py`: what a row of `resources.csv` may
+hold, the conflicts between rows, and the README blocks. It loads the committed file
+and fails when the committed README is not a fresh render of it: run
+`mise run resources`.
+
 The public JSON export is covered by three test files: `tests/test_public_export.py`
 (`projects.json` from fixture renders), `tests/test_csms_export.py`
 (`csms.json`, plus the committed `data/csms.json` and its manifest entry
