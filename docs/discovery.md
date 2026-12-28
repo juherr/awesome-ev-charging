@@ -150,10 +150,23 @@ section of `README.md` lists. `ingest` skips them, so nothing else would notice
 that one moved. Each run looks them all up, even when no source links them, and
 reports a name that:
 
-- resolves to another one (`now <owner/name>`): GitHub redirects the old link,
-  but `ingest` could find the new name and list the repository a second time;
+- resolves to another one (`now <owner/name>`): GitHub redirects the old link
+  only until another repository takes the old name. `ingest` skips the new name
+  too, so the repository is not listed twice in the meantime;
 - is gone or private (`not found`);
 - could not be checked in this run (`lookup failed`).
+
+`now <owner/name>` is where the name redirected when the run looked it up, not
+proof of identity: the repository may have moved again since, and its name may
+belong to another project. Before editing the README and `HAND_LISTED_REPOS`,
+above all from an older report:
+
+1. Open the current README link and note where it redirects now. If that is not
+   the reported name, use the current one or re-run the report.
+2. Check that the destination is still the listed project: its owner, its
+   description and content, and its history.
+3. If in doubt, leave the entry as it is and look for an announcement of the
+   move by the project.
 
 A change of case alone is not reported. A hand-listed repository that a source
 links also gets a status by the rules above, like any other tracked one.
@@ -220,7 +233,7 @@ the bot pings no one and links no other issue. The job's token holds
 | `unavailable`, `not found` or `lookup failed` | Nothing to add; re-run later for `lookup failed` |
 | `excluded` | Nothing to do: the earlier decision stands |
 | `existing` | Nothing to do |
-| Hand-listed, `now <owner/name>` | Update the README link and `HAND_LISTED_REPOS` to the new name |
+| Hand-listed, `now <owner/name>` | [Check the destination again](#hand-listed-repositories), then update the README link and `HAND_LISTED_REPOS` to its current name |
 | Hand-listed, `not found` | Replace or remove the README entry, and update `HAND_LISTED_REPOS` |
 | Hand-listed, `lookup failed` | Nothing to do now; check again at the next run |
 | Failed source | Check the entry of `discovery-sources.toml`; remove a source that is gone for good |

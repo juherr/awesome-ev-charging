@@ -958,6 +958,24 @@ def collect_candidates(headers):
   return candidates
 
 
+def hand_listed_current_names(headers):
+  """Lowercased names the HAND_LISTED_REPOS resolve to now, renames followed.
+
+  `ingest` skips them too: a renamed repository found under its new name would
+  otherwise be listed twice until the README and the constant are updated. One
+  that cannot be resolved is skipped under its listed name only, with a warning.
+  """
+  current = set()
+  for name in sorted(HAND_LISTED_REPOS):
+    obj = get_repo_data(name, headers)
+    if obj:
+      current.add(obj["full_name"].lower())
+    else:
+      print(f"::warning::{name} is listed by hand but could not be resolved; "
+            "if it was renamed, its new name may be listed twice.")
+  return current
+
+
 def ingest(args):
   headers = auth_headers(args.token)
 
@@ -969,7 +987,7 @@ def ingest(args):
   candidates = collect_candidates(headers)
   print(f"\n📥 Building records for {len(candidates)} candidate repositories...")
 
-  dropped = unlisted_repos()
+  dropped = unlisted_repos() | hand_listed_current_names(headers)
   excluded = dropped | {r.lower() for r in CODEBERG_REPOS}  # GitHub mirrors, see collect_candidates
   records = []
   seen = set()
