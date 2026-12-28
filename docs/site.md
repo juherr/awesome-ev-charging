@@ -129,6 +129,20 @@ real deploy follows the merge of the refresh PR opened by the scheduled run of
 and deployment → Source: **GitHub Actions**. The `github-pages` environment
 is created on the first deploy.
 
+## Dependency updates
+
+`.github/dependabot.yml` tracks the npm dependencies in `site/`: once a week,
+one pull request groups the minor and patch updates, and each major update
+gets its own. `site.yml` checks them like any other change to `site/`. Major
+updates of `@types/node` are ignored, because the types follow the Node major
+pinned in `mise.toml`: raise both together.
+
+An alert on `svgo` or its dependencies (`css-select`, `css-what`, `domutils`)
+does not concern the published pages. Astro loads `svgo` only when
+`svgoOptimizer()` is configured, which `site/astro.config.mjs` does not do.
+Wait for a release of `svgo` or Astro that fixes it, rather than take the
+Astro downgrade that `npm audit fix --force` proposes.
+
 ## A domain of its own
 
 Giving this repository its own domain (rather than inheriting the user

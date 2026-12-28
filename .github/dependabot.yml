@@ -34,3 +34,25 @@ updates:
         update-types:
           - minor
           - patch
+
+  # npm package of the static site (site/package.json and its lockfile). The
+  # site workflow builds and tests every one of these pull requests.
+  - package-ecosystem: npm
+    directory: /site
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+    labels:
+      - dependencies
+      - javascript
+    groups:
+      npm-minor:
+        update-types:
+          - minor
+          - patch
+    ignore:
+      # The types follow the Node major pinned in mise.toml, not the latest one.
+      - dependency-name: "@types/node"
+        update-types:
+          - version-update:semver-major
