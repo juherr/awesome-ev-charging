@@ -375,8 +375,12 @@ def clean(text):
 # --- Stage 1: fetch ----------------------------------------------------------
 
 def fetch_certificates(product_type):
-  """Return every OCA certificate of a product type, normalised and deduplicated."""
-  rows, seen, page, pages = [], set(), 1, 1
+  """Return every OCA certificate of a product type, normalised.
+
+  Every value goes through `clean`, so it is safe in a table cell. A number
+  listed twice is returned twice: `unique_certificates` decides.
+  """
+  rows, page, pages = [], 1, 1
 
   while page <= pages:
     payload = {
@@ -398,9 +402,8 @@ def fetch_certificates(product_type):
     for item in body.get("items") or []:
       certificate = item.get("certificate") or {}
       number = clean(certificate.get("text"))
-      if not number or number in seen:
+      if not number:
         continue
-      seen.add(number)
       rows.append({
         "certificate_no": number,
         "company": clean((item.get("company") or {}).get("text")),
@@ -421,6 +424,21 @@ def fetch_certificates(product_type):
   return rows
 
 
+def unique_certificates(rows):
+  """`(unique, conflicts)`: one row per certificate number, the first one listed.
+
+  A verbatim repeat (a page boundary that moved during the sweep) is dropped.
+  Rows that share a number and differ are a registry problem: `conflicts` holds
+  a `(kept, ignored)` pair for each, so that the choice is reported, not silent.
+  """
+  kept, conflicts = {}, []
+  for row in rows:
+    first = kept.setdefault(row["certificate_no"], row)
+    if row != first and (first, row) not in conflicts:
+      conflicts.append((first, row))
+  return list(kept.values()), conflicts
+
+
 def certificate_changes(previous, rows):
   """What happened to the certificates `previous` already listed.
 
@@ -428,7 +446,8 @@ def certificate_changes(previous, rows):
   certificate number whose company or participant link differs, `removed` the old
   rows whose number is gone. New certificates are the routine case and are left
   out. The row-count guard of `cmd_fetch` cannot see either: a transfer keeps the
-  count, and new certificates hide a removal.
+  count, and new certificates hide a removal. Both lists hold one row per number
+  (`unique_certificates`).
   """
   current = {r["certificate_no"]: r for r in rows}
   changed, removed = [], []
@@ -441,10 +460,13 @@ def certificate_changes(previous, rows):
   return changed, removed
 
 
-def certificate_report(changed, removed):
-  """`certificate_changes` as Markdown, for the refresh PR."""
+def certificate_report(changed, removed, conflicts=()):
+  """`certificate_changes` and the conflicting duplicates as Markdown, for the refresh PR.
+
+  Cells are not escaped here: both mirrors hold values `clean` already escaped.
+  """
   lines = ["# OCA certificate changes", ""]
-  if not changed and not removed:
+  if not changed and not removed and not conflicts:
     return "\n".join(lines + ["No existing certificate changed company or link, "
                               "and none was removed.", ""])
 
@@ -467,18 +489,27 @@ def certificate_report(changed, removed):
     lines += [f"| {old['certificate_no']} | {old['product_designation']} | {old['company']} |"
               for old in removed]
     lines.append("")
+  if conflicts:
+    lines += ["Numbers the registry lists more than once with different values. The mirror",
+              "keeps the first row.", "",
+              "| Certificate | Field | Kept | Ignored |", "| --- | --- | --- | --- |"]
+    lines += [f"| {kept['certificate_no']} | {field} | {kept[field] or '—'} "
+              f"| {ignored[field] or '—'} |"
+              for kept, ignored in conflicts for field in CERT_FIELDS
+              if kept[field] != ignored[field]]
+    lines.append("")
   return "\n".join(lines)
 
 
 def cmd_fetch(args):
   """Mirror the OCA certificate registry into a CSV."""
-  rows = fetch_certificates(args.product_type)
+  rows, conflicts = unique_certificates(fetch_certificates(args.product_type))
   rows.sort(key=lambda r: (r["company"].lower(), r["product_designation"].lower(),
                            r["certificate_no"]))
 
   # Guard before writing, not after: a scrape of an undocumented endpoint that
   # comes back short must not reach the file, let alone the render that follows.
-  mirrored = read_csv(args.out, quiet=True)
+  mirrored, _ = unique_certificates(read_csv(args.out, quiet=True))
   previous = len(mirrored)
   if len(rows) < args.min_rows:
     raise SystemExit(f"Only {len(rows)} certificates fetched (expected at least "
@@ -500,8 +531,11 @@ def cmd_fetch(args):
           f"-> {new['company']} ({new['company_link'] or 'no link'})")
   for old in removed:
     print(f"⚠️  {old['certificate_no']} ({old['company']}) is no longer in the registry")
+  for kept, _ in conflicts:
+    print(f"⚠️  {kept['certificate_no']} is listed more than once with different values "
+          f"— keeping the first row")
   if args.report:
-    write_atomic(args.report, certificate_report(changed, removed))
+    write_atomic(args.report, certificate_report(changed, removed, conflicts))
 
   unresolved = unresolved_tokens(rows)
   if unresolved:

@@ -533,3 +533,48 @@ def test_new_certificates_alone_report_no_change(tmp_path, monkeypatch):
                  [mirrored("OCA.1"), mirrored("OCA.2")])
   assert "No existing certificate changed company or link" in report
   assert "|" not in report
+
+
+def test_conflicting_duplicates_are_reported_and_the_first_is_kept(tmp_path, monkeypatch, capsys):
+  report = fetch(tmp_path, monkeypatch, [mirrored("OCA.1")],
+                 [mirrored("OCA.1"), mirrored("OCA.1", "Other Co")])
+  assert "| OCA.1 | company | KEVIT | Other Co |" in report
+  assert "changed." not in report
+  assert "OCA.1 is listed more than once" in capsys.readouterr().out
+  assert [r["company"] for r in csms.read_csv(str(tmp_path / "certs.csv"))] == ["KEVIT"]
+
+
+def test_a_verbatim_repeat_is_dropped_without_a_report(tmp_path, monkeypatch):
+  report = fetch(tmp_path, monkeypatch, [mirrored("OCA.1")],
+                 [mirrored("OCA.1"), mirrored("OCA.1")])
+  assert "No existing certificate changed" in report
+  assert len(csms.read_csv(str(tmp_path / "certs.csv"))) == 1
+
+
+def oca_item(company, link, product):
+  return {"certificate": {"text": "OCA.1", "file": {"url": ""}}, "company": {"text": company},
+          "company_link": link, "product_designation": product,
+          "date_of_registration": "", "product_type": "CSMS"}
+
+
+def test_registry_values_with_special_characters_stay_in_their_cells(tmp_path, monkeypatch):
+  """Both mirrors: the first fetch writes the escaped values the second one reads back."""
+  out, report = tmp_path / "certs.csv", tmp_path / "report.md"
+  for item in (oca_item("A|B\nCo", "https://oca.example/a|b", "C|SMS"),
+               oca_item("D|E", "https://oca.example/d|e", "C|SMS")):
+    monkeypatch.setattr(csms, "post_json_cached",
+                        lambda url, payload, item=item: {"pages": 1, "items": [item]})
+    monkeypatch.setattr("sys.argv", ["csms.py", "fetch", "--out", str(out),
+                                     "--min-rows", "1", "--report", str(report)])
+    csms.main()
+  line = next(l for l in report.read_text(encoding="utf-8").splitlines() if "OCA.1" in l)
+  assert line == (r"| OCA.1 | C\|SMS | A\|B Co → D\|E "
+                  r"| https://oca.example/a\|b → https://oca.example/d\|e |")
+
+
+def test_the_committed_mirror_is_unique_and_safe_in_a_table():
+  rows = csms.read_csv(csms.CERTS_PATH)
+  numbers = [r["certificate_no"] for r in rows]
+  assert len(numbers) == len(set(numbers))
+  # Re-cleaning an escaped value escapes it again, so undo the escape first.
+  assert all(csms.clean(v.replace(r"\|", "|")) == v for r in rows for v in r.values())

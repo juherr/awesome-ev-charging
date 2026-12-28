@@ -4,8 +4,8 @@ What each file of the pytest suite in `tests/` covers. `AGENTS.md` keeps the
 commands and one line per file.
 
 `tests/test_csms.py` covers `csms.py`: the controlled feature vocabulary,
-certificate derivation, the report of certificates that changed company, link or
-left the registry, product/company identity, merge precedence, table rendering, the curated-CSV
+certificate derivation, the report of certificates that changed company, link, left
+the registry or are listed twice, product/company identity, merge precedence, table rendering, the curated-CSV
 validations and render determinism. It needs no network — the one GitHub call
 `merge` can make is monkeypatched — and it also validates the committed CSVs, so
 a bad curated row fails there as well as at render time. `tests/test_pipeline.py`
