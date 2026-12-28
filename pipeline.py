@@ -356,6 +356,13 @@ CATEGORY_OVERRIDES = {
   # Protocol categories the 2026-11 re-classification dropped (second batch)
   # although each repo speaks, or is written specifically for, the protocol.
   # Servers and charger-side tooling.
+  # Both blocked the 2026-12 refresh: a README edit made the classifier drop the
+  # protocol. FTW embeds an OCPP 1.6J and 2.0.1 central system:
+  # https://github.com/srcfl/ftw/blob/main/docs/ocpp.md
+  "srcfl/ftw": "OCPP > Server|Other > Energy management",
+  # The CSMS it runs has SECC certificates signed and relays the OCSP answers a
+  # station hands to the EV: https://github.com/OpenChargingCloud/CSMS#readme
+  "openchargingcloud/csmscli": "OCPP > Server|OCPI > Server|iso15118 > Misc|Other > Charging management system",
   "ekkehard-lutz/wallbox-manager": "OCPP > Server|Other > Home automation",  # serves OCPP 2.1 to the station
   "electroop-engineering/electroop-ev-charging-platform": "OCPP > Server|OCPI > Server|iso15118 > Plug&Charge|Other > Charging management system",  # product info, no code
   "hupe1980/emob": "OCPP > Server|OCPI > Server|OICP > Server|iso15118 > Plug&Charge|Eichrecht > Libraries|Other > Charging management system",  # the re-run wrote "ISO 15118"
