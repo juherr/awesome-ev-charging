@@ -197,10 +197,16 @@ def load(category_tree, path=RESOURCES_PATH):
   return rows
 
 
+def marker(row):
+  """What follows the link of an entry: the mark is about the entry, so it stays out
+  of the description, whose last sentence may be about something else."""
+  return f" {COMMERCIAL_MARK}" if is_commercial(row) else ""
+
+
 def render_line(row):
-  """One awesome-lint-clean item: `- [name](url) - Description (💲).`"""
-  mark = f" ({COMMERCIAL_MARK})" if is_commercial(row) else ""
-  return f"- [{row['name']}]({row['url']}) - {row['description'].rstrip('.')}{mark}."
+  """One awesome-lint-clean item: `- [name](url) 💲 - Description.`"""
+  return (f"- [{row['name']}]({row['url']}){marker(row)} - "
+          f"{row['description'].rstrip('.')}.")
 
 
 def render_blocks(rows):
@@ -238,6 +244,19 @@ def _facts(row):
 def project_facts(rows):
   """`{lowercased repo: row}` of the `project` rows."""
   return {row["repo"].lower(): row for row in rows if row["kind"] == PROJECT}
+
+
+def project_prices(path=RESOURCES_PATH):
+  """`{lowercased repo: pricing}` of the `project` rows, for the project render.
+
+  Read without `load`, like `listed_repos`: the monthly refresh renders the listing,
+  and a mistake in a curated row must not stop it. A price that is not in the
+  vocabulary is skipped here, so it marks nothing. `pipeline.py resources` and the
+  tests are what refuse the row.
+  """
+  return {row["repo"].strip().lower(): row["pricing"] for row in _read(path)[1]
+          if row.get("kind") == PROJECT and row.get("repo")
+          and row.get("pricing") in VOCABULARY["pricing"]}
 
 
 def public_facts(row):

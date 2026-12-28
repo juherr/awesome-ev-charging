@@ -223,7 +223,8 @@ holds the description with its links in place.
 
 One record per project with curated facts, sorted by `project_id`. Join it to
 `projects.json` on `project_id` = `id`. Most projects have no record: nobody has verified
-those facts. A record may outlive its project, when the repository leaves the listing.
+those facts. Every `project_id` is in the `projects.json` of the same commit: the export and
+the tests refuse a record that joins nothing.
 
 The fields are `docs_url`, `source_model`, `code_license`, `data_license`, `pricing`,
 `pricing_url`, `deployment`, `sources` and `checked_at`, as in `resources.json`.

@@ -62,9 +62,12 @@ catch a renamed or deleted repository.
 
 `tests/test_resources.py` covers `resources.py`: what a row of `resources.csv` may
 hold, the conflicts between rows, the README blocks, the commercial marker, and the two
-exports with their schemas. It loads the committed file and fails when the committed README, export or
-manifest entry is not a fresh render of it: run
-`mise run resources`.
+exports with their schemas. It loads the committed file and fails when the committed README blocks,
+exports or manifest entries are not a fresh render of it: run `mise run resources`. It
+also fails when a `project` row names a repository that `data/projects.json` does not
+list. It does not compare the 💲 of the generated project listing, which only
+`pipeline.py render` writes, from the git-ignored `repos.enriched.csv`: that one follows a
+price change at the next refresh.
 
 The public JSON export is covered by three test files: `tests/test_public_export.py`
 (`projects.json` from fixture renders), `tests/test_csms_export.py`

@@ -2388,14 +2388,15 @@ def projects_payload(rows):
 
 def _render_line(row, main=None, show_language=True):
   """Render one project as an awesome-lint-clean list item:
-  `- [owner/name](url) - Description (metadata).`
+  `- [owner/name](url) - Description (metadata).`, with 💲 after the link of a
+  commercial project.
 
   The link is plain (not bold), the separator is a real ` - ` hyphen, and the
   star count / protocol versions / language / status badges are folded into a
   parenthetical at the end of the description so the item still ends with a
   period (both requirements of remark-lint:awesome-list-item).
   """
-  link = f"[{row['full_name']}]({row['html_url']})"
+  link = f"[{row['full_name']}]({row['html_url']}){resources.marker(row)}"
   meta = []
   versions = {"OCPP": row.get("ocpp_versions"), "OCPI": row.get("ocpi_versions")}.get(main)
   if versions:
@@ -2404,8 +2405,6 @@ def _render_line(row, main=None, show_language=True):
     meta.append(row["language"])
   if row.get("stars"):
     meta.append(f"⭐ {row['stars']}")
-  if resources.is_commercial(row):
-    meta.append(resources.COMMERCIAL_MARK)
   if _is_deprecated(row):
     meta.append("🚫 deprecated")
   if row.get("dormant") == "true":  # last-update date (only shown in the legacy file)
@@ -2586,9 +2585,9 @@ def render(args):
 
   # The curated price, for the commercial marker. Only that: the other facts are
   # published apart, in project-facts.json, which needs no enriched CSV.
-  facts = resources.project_facts(resources.load(CATEGORY_TREE))
+  prices = resources.project_prices()
   for row in rows:
-    row["pricing"] = facts.get(row["full_name"].lower(), {}).get("pricing", "")
+    row["pricing"] = prices.get(row["full_name"].lower(), "")
 
   # Honor EXCLUDED_REPOS and HAND_LISTED_REPOS here too (not just at ingest), so
   # the published list never shows such a repo even from a stale enriched CSV.
@@ -2689,13 +2688,12 @@ def render_resources(args):
     facts = resources.project_facts(rows)
     projects_path = os.path.join(export_dir, PROJECTS_EXPORT)
     if os.path.exists(projects_path):
-      # A warning: a repository can leave the listing at a refresh, and a row
-      # can land before the refresh that lists its repository.
       with open(projects_path, "r", encoding="utf-8") as f:
         known = {project["id"] for project in json.load(f)["projects"]}
-      for project_id in sorted(set(facts) - known):
-        print(f"::warning::resources.csv has facts about {project_id}, "
-              f"which {projects_path} does not list.")
+      if orphans := sorted(set(facts) - known):
+        raise SystemExit(f"❌ {args.infile} has facts about {', '.join(orphans)}, which "
+                         f"{projects_path} does not list. Correct the repo, or remove the row "
+                         "until a refresh lists the repository.")
     entries = {}
     for key, name, records in [
         ("resources", RESOURCES_EXPORT,

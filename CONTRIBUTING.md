@@ -196,8 +196,13 @@ file: a public repository is not evidence of an open-source licence.
 
 **The 💲 marker** is derived from `pricing` (`freemium` or `paid`), so never type it in a
 description. It is about the listed resource, not its vendor: free software with a paid
-hosted edition is not marked. A price added to a `project` row reaches the listing at
-its next render.
+hosted edition is not marked. `mise run resources` updates the marker of the
+README blocks. A price added to a `project` row reaches the generated listing at its next
+render, usually the monthly refresh.
+
+The repository of a `project` row must be in `data/projects.json`, or the export and the
+tests fail. Add the row after the refresh that lists the repository. When a refresh renames
+or drops it, correct or remove the row in the same pull request.
 
 **Interim categories.** `CATEGORY_TREE` has no testing label for OCPI yet, so ChargerDojo
 and the EVRoaming Test Tool are filed under `OCPI > Misc`. Their purpose shows in `kind`
