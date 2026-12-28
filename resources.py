@@ -187,7 +187,8 @@ def public_record(row):
   """One record of the public export. An empty cell becomes null: unknown.
 
   The description is plain text there. Its inline links move to `links`, so a
-  consumer needs no Markdown parser and loses no URL.
+  consumer needs no Markdown parser and loses no URL. Their position in the text is
+  dropped on purpose: `links` is a list to show beside it, not a way to rebuild it.
   """
   return {
     "id": row["id"],

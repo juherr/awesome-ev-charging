@@ -9,7 +9,7 @@ import pathlib
 import types
 
 import pytest
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator, FormatChecker
 
 import pipeline
 import resources
@@ -66,7 +66,10 @@ def test_the_committed_export_validates():
   Draft202012Validator.check_schema(SCHEMA)
   payload = json.loads((ROOT / "data/resources.json").read_text(encoding="utf-8"))
   assert payload["resources"]
-  assert [e.message for e in Draft202012Validator(SCHEMA).iter_errors(payload)] == []
+  validator = Draft202012Validator(SCHEMA, format_checker=FormatChecker())
+  assert [e.message for e in validator.iter_errors(payload)] == []
+  payload["resources"][0]["checked_at"] = "2026-02-31"  # the right shape, and no such day
+  assert [e.validator for e in validator.iter_errors(payload)] == ["format"]
 
 
 def test_the_schema_and_the_csv_share_their_vocabulary():
@@ -219,6 +222,63 @@ def test_an_atomic_write_keeps_the_permissions_of_the_file(tmp_path):
   assert path.stat().st_mode & 0o777 == 0o644
 
 
+def _export(tmp_path):
+  """A README and an export directory that already holds another render."""
+  data = tmp_path / "data"
+  data.mkdir()
+  readme = tmp_path / "README.md"
+  readme.write_bytes(README.read_bytes())
+  args = types.SimpleNamespace(infile=write(tmp_path / "r.csv", resource()),
+                               readme=str(readme), export_dir=str(data))
+  (data / "resources.json").write_text("previous", encoding="utf-8")
+  (data / "manifest.json").write_text('{"payloads": {}}', encoding="utf-8")
+  return args, [readme, data / "resources.json", data / "manifest.json"]
+
+
+@pytest.mark.parametrize("failing", ["README.md", "resources.json", "manifest.json"])
+def test_a_failed_write_leaves_every_output_as_it_was(tmp_path, monkeypatch, failing):
+  args, outputs = _export(tmp_path)
+  before = [path.read_bytes() for path in outputs]
+  replace = pipeline.os.replace
+
+  def refuse(source, target):
+    if source.endswith(".tmp") and target.endswith(failing):
+      raise OSError("disk full")
+    replace(source, target)
+
+  monkeypatch.setattr(pipeline.os, "replace", refuse)
+  with pytest.raises(OSError, match="disk full"):
+    pipeline.render_resources(args)
+  assert [path.read_bytes() for path in outputs] == before
+  assert not [*tmp_path.rglob("*.tmp"), *tmp_path.rglob("*.bak")]
+
+
+def test_a_failed_first_write_leaves_no_new_file(tmp_path, monkeypatch):
+  args, [readme, payload, manifest] = _export(tmp_path)
+  payload.unlink()
+  before = readme.read_bytes()
+  replace = pipeline.os.replace
+
+  def refuse(source, target):
+    if target.endswith("manifest.json"):
+      raise OSError("disk full")
+    replace(source, target)
+
+  monkeypatch.setattr(pipeline.os, "replace", refuse)
+  with pytest.raises(OSError, match="disk full"):
+    pipeline.render_resources(args)
+  assert readme.read_bytes() == before and not payload.exists()
+
+
+def test_an_unreadable_manifest_stops_before_any_write(tmp_path):
+  args, [readme, payload, manifest] = _export(tmp_path)
+  manifest.write_text("{", encoding="utf-8")
+  before = readme.read_bytes()
+  with pytest.raises(json.JSONDecodeError):
+    pipeline.render_resources(args)
+  assert readme.read_bytes() == before and payload.read_text(encoding="utf-8") == "previous"
+
+
 # --- Public export ------------------------------------------------------------
 
 def test_an_empty_cell_is_exported_as_null():
@@ -235,3 +295,12 @@ def test_the_exported_description_is_plain_text_and_keeps_its_links():
   assert record["description"] == "A lab with a guide and an API."
   assert record["links"] == [{"text": "a guide", "url": "https://a.example/g"},
                              {"text": "an API", "url": "https://a.example/api"}]
+
+
+def test_a_repeated_link_label_is_exported_once_per_link_and_without_its_position():
+  """The contract: `links` lists the links and does not say where they stand."""
+  record = resources.public_record(resource(
+    description="Docs exist: [docs](https://a.example/1) and [docs](https://a.example/2), docs."))
+  assert record["description"] == "Docs exist: docs and docs, docs."
+  assert record["links"] == [{"text": "docs", "url": "https://a.example/1"},
+                             {"text": "docs", "url": "https://a.example/2"}]

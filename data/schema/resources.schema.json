@@ -37,7 +37,7 @@
         "repo": {"type": ["string", "null"], "pattern": "^[^/]+/[^/]+$"},
         "description": {"$ref": "#/$defs/text"},
         "links": {
-          "description": "The inline links of the description, in order.",
+          "description": "The inline links of the description, in order and without their position: a list to show beside it.",
           "type": "array",
           "items": {
             "type": "object",
@@ -74,7 +74,7 @@
           "items": {"enum": ["hosted", "self_hosted", "local"]}
         },
         "sources": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/url"}},
-        "checked_at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}
+        "checked_at": {"type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}
       }
     }
   }

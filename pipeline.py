@@ -2180,19 +2180,51 @@ def write_atomic(path, text):
   what makes it atomic. On failure the temporary file is removed. A file that
   is replaced keeps its permissions, which mkstemp would narrow to the owner.
   """
-  directory = os.path.dirname(path) or "."
-  fd, tmp = tempfile.mkstemp(dir=directory, prefix=os.path.basename(path) + ".",
-                             suffix=".tmp")
+  write_all_atomic({path: text})
+
+
+def write_all_atomic(texts):
+  """Write `{path: text}`, each file as in `write_atomic`, all of them or none.
+
+  Every file is written in full next to its destination before the first one is
+  replaced. If a replacement fails, those already made are undone. Only a process
+  killed between two replacements can leave outputs that disagree.
+  """
+  staged = {}
+  replaced = {}
   try:
-    with os.fdopen(fd, "w", newline="", encoding="utf-8") as f:
-      f.write(text)
-    if os.path.exists(path):
-      shutil.copymode(path, tmp)
-    os.replace(tmp, path)
+    for path, text in texts.items():
+      fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path) or ".",
+                                 prefix=os.path.basename(path) + ".", suffix=".tmp")
+      staged[path] = tmp
+      with os.fdopen(fd, "w", newline="", encoding="utf-8") as f:
+        f.write(text)
+      if os.path.exists(path):
+        shutil.copymode(path, tmp)
+    if len(staged) > 1:
+      for path in staged:
+        replaced[path] = [False, None]
+        if os.path.exists(path):
+          fd, backup = tempfile.mkstemp(dir=os.path.dirname(path) or ".",
+                                        prefix=os.path.basename(path) + ".", suffix=".bak")
+          os.close(fd)
+          replaced[path][1] = backup
+          shutil.copy2(path, backup)
+    for path, tmp in staged.items():
+      os.replace(tmp, path)
+      if path in replaced:
+        replaced[path][0] = True
   except BaseException:
-    if os.path.exists(tmp):
-      os.unlink(tmp)
+    for path, (done, backup) in replaced.items():
+      if done and backup:
+        os.replace(backup, path)
+      elif done:
+        os.unlink(path)
     raise
+  finally:
+    for tmp in [*staged.values(), *(backup for _, backup in replaced.values() if backup)]:
+      if os.path.exists(tmp):
+        os.unlink(tmp)
 
 
 def write_public_json(path, obj):
@@ -2222,19 +2254,31 @@ def write_manifest(export_dir, key, payload_path, input_paths, record_count):
   SHA-256. No timestamp and no git revision, so the manifest is as
   byte-stable as the payloads it describes.
   """
+  with open(payload_path, "r", encoding="utf-8", newline="") as f:
+    text = f.read()
+  write_public_json(os.path.join(export_dir, MANIFEST_EXPORT), updated_manifest(
+    export_dir, {key: (payload_path, text, input_paths, record_count)}))
+
+
+def updated_manifest(export_dir, entries):
+  """The manifest of `export_dir` once `entries` are refreshed, without writing it.
+
+  `entries` is `{key: (payload_path, payload_text, input_paths, record_count)}`. The
+  payload comes as text, so that it can be described before it is written.
+  """
   manifest_path = os.path.join(export_dir, MANIFEST_EXPORT)
   payloads = {}
   if os.path.exists(manifest_path):
     with open(manifest_path, "r", encoding="utf-8") as f:
       payloads = json.load(f).get("payloads") or {}
-  payloads[key] = {
-    "file": _relative(payload_path, export_dir),
-    "sha256": _sha256(payload_path),
-    "records": record_count,
-    "inputs": {_relative(p): _sha256(p) for p in input_paths},
-  }
-  write_public_json(manifest_path, {"schema_version": PUBLIC_SCHEMA_VERSION,
-                                    "payloads": payloads})
+  for key, (payload_path, text, input_paths, record_count) in entries.items():
+    payloads[key] = {
+      "file": _relative(payload_path, export_dir),
+      "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+      "records": record_count,
+      "inputs": {_relative(p): _sha256(p) for p in input_paths},
+    }
+  return {"schema_version": PUBLIC_SCHEMA_VERSION, "payloads": payloads}
 
 
 def _text_or_none(value):
@@ -2613,14 +2657,20 @@ def render_resources(args):
     content = _replace_between_markers(
       content, body, resources.MARKER_BEGIN.format(kind),
       resources.MARKER_END.format(kind), args.readme)
-  write_atomic(args.readme, content)
-  print(f"✅ Injected the resources.csv blocks into {args.readme}")
+  outputs = {args.readme: content}
   export_dir = getattr(args, "export_dir", None)
   if export_dir:
     records = sorted(map(resources.public_record, rows), key=lambda record: record["id"])
     path = os.path.join(export_dir, RESOURCES_EXPORT)
-    write_public_json(path, {"schema_version": PUBLIC_SCHEMA_VERSION, "resources": records})
-    write_manifest(export_dir, "resources", path, [args.infile], len(records))
+    outputs[path] = dump_public_json({"schema_version": PUBLIC_SCHEMA_VERSION,
+                                      "resources": records})
+    outputs[os.path.join(export_dir, MANIFEST_EXPORT)] = dump_public_json(updated_manifest(
+      export_dir, {"resources": (path, outputs[path], [args.infile], len(records))}))
+    os.makedirs(export_dir, exist_ok=True)
+  # Together, so that a failed export cannot leave the README ahead of data/.
+  write_all_atomic(outputs)
+  print(f"✅ Injected the resources.csv blocks into {args.readme}")
+  if export_dir:
     print(f"✅ Wrote {path} ({len(records)} resources)")
 
 

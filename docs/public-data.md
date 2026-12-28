@@ -196,7 +196,7 @@ date: none exists for it, so none is invented.
 | `docs_url` | string or null | The public technical documentation |
 | `repo` | string or null | `owner/repo`, when the resource is a GitHub repository, usually a dataset. That repository is not in `projects.json` |
 | `description` | string | Plain text |
-| `links` | array | The `{text, url}` links of the description, in order. `text` appears in it as written |
+| `links` | array | The `{text, url}` links of the description, in order, and without their position (see below) |
 | `categories` | non-empty array | `{main, sub}` facets, with the labels of `projects.json` |
 | `source_model` | `open_source`, `source_available`, `closed_source` or null | Whether the code is published, and under which kind of licence |
 | `code_license`, `data_license` | string or null | An SPDX identifier, or `proprietary` when the terms restrict reuse |
@@ -208,6 +208,11 @@ date: none exists for it, so none is invented.
 
 `source_model`, `pricing` and the two licences are independent: a free API can serve
 proprietary data, and a paid service can run open-source code.
+
+**`links` is deliberately lossy.** It says which pages the description links, not
+where: a `text` can occur more than once in the description. Show the links beside the
+text rather than searching for each `text` to turn it back into a link. `README.md`
+holds the description with its links in place.
 
 ## Determinism
 
@@ -234,21 +239,22 @@ A diff of `data/` between two commits therefore shows only real changes.
       "records": 285,
       "inputs": {"csms-certificates.csv": "…", "csms-features.csv": "…", "csms.csv": "…"}
     },
-    "projects": {"file": "projects.json", "sha256": "…", "records": "…", "inputs": {"repos.enriched.csv": "…"}}
+    "projects": {"file": "projects.json", "sha256": "…", "records": "…", "inputs": {"repos.enriched.csv": "…"}},
+    "resources": {"file": "resources.json", "sha256": "…", "records": "…", "inputs": {"resources.csv": "…"}}
   }
 }
 ```
 
 - `file` is relative to `data/`; `sha256` and `records` describe that payload.
 - `inputs` maps each input path, relative to the repository root, to its
-  SHA-256. The CSMS inputs are committed, so a consumer can check them. The
+  SHA-256. The CSMS and resources inputs are committed, so a consumer can check them. The
   projects input, `repos.enriched.csv`, is git-ignored: its checksum is
   provenance only and cannot be verified from the repository.
 - There is no timestamp. The commit that changed the file dates it.
 
 ## Versioning
 
-`schema_version` follows `MAJOR.MINOR`, and both payloads and the manifest
+`schema_version` follows `MAJOR.MINOR`, and every payload and the manifest
 share it.
 
 - A new optional field is a **minor** bump (`1.1`).
@@ -258,7 +264,9 @@ share it.
 The schema files live next to the data and change in the same commit. The
 schemas are strict (`additionalProperties: false`, `schema_version` pinned to
 one value), so validate a payload against the schema from the **same commit**
-as the data, not a copy cached earlier. In your own code, ignore fields you do
+as the data, not a copy cached earlier. `checked_at` in `resources.json` uses
+`format: date`, which most validators check only when asked: pass a `FormatChecker` to
+Python's `jsonschema`, or add `ajv-formats` to Ajv. In your own code, ignore fields you do
 not know, so a minor bump does not break you.
 
 To pin a version, read the files from a tag or a commit SHA rather than
