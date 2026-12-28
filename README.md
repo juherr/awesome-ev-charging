@@ -429,7 +429,7 @@ Message inspection groups contain OCPP DebugKit, CheckOCPP, dsV2Gshark and trace
 
 ### Certification and interoperability
 
-This section only lists the programmes run by the organisations that govern the protocols. An independent test tool, free or commercial, belongs to the previous section: its report is not a certification.
+This section only lists official certification and conformance programmes, run by the organisation that maintains the protocol or by a recognised industry association. An independent test tool, free or commercial, belongs to the previous section: its report is not a certification.
 
 - [OCA testing and certification FAQ](https://openchargealliance.org/faq/) - Explains OCTT and the official OCPP certification process through designated laboratories; passing developer tests or running OCTT independently does not grant certification.
 - [CharIN conformance testing](https://www.charin.global/technology/charin-conformance-testing/) - Describes the association's conformance program and its defined scope, distinct from community ISO 15118 test utilities.

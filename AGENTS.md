@@ -94,8 +94,10 @@ file below; what each covers in detail is in
 - `tests/test_markdown_links.py` — every relative or own-repo link resolves to a
   tracked path, case-sensitively; `VENDORED_LINK_EXCEPTIONS` takes exact
   `(file, target)` pairs, never a skipped file.
-- `tests/test_editorial_policy.py` — no listed description claims a
-  certification, and no hand-listed repository is also a generated entry.
+- `tests/test_editorial_policy.py` — no description of `classifications.csv`,
+  once `REPO_OVERRIDES` applies, claims a certification (the published README
+  follows at the next render), and every hand-listed repository is excluded
+  from the generated listing.
 - `tests/test_site_fixture.py` — `site/fixtures/data/` is a fresh render of
   `site/fixtures/repos.enriched.csv`; fix with `mise run site-fixture`.
 

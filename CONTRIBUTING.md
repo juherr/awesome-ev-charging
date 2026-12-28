@@ -158,11 +158,11 @@ generated listing. Add it by hand to the README section it belongs to, outside t
 - The matching section for a specification, a regulation or a standard.
 - A CSMS goes to the [CSMS catalogue](#adding-or-correcting-a-csms-entry) instead.
 
-If the entry links the root of a GitHub repository, also add that repository to
-`EXCLUDED_REPOS` in `pipeline.py`. `ingest` reads every GitHub link of the README
-and would otherwise list it a second time; `tests/test_editorial_policy.py` checks
-it. Run `npx markdownlint-cli2` before you push; the pull request checks run
-`awesome-lint`.
+If the entry links a GitHub repository, or a file or release inside one, also add
+that repository to `EXCLUDED_REPOS` in `pipeline.py`. `ingest` reads every GitHub
+link of the README and would otherwise list it a second time;
+`tests/test_editorial_policy.py` checks it. Run `npx markdownlint-cli2` before you
+push; the pull request checks run `awesome-lint`.
 
 ### Where the data lives
 
@@ -505,7 +505,10 @@ could fix is listed as an exact `(file, target)` pair in
   `csms-certificates.csv`, `csms.md` and `csms-features.md`). A CSMS change also
   commits `data/csms.json` and `data/manifest.json`. Leave `data/projects.json`
   out: it is not published yet
-  ([#98](https://github.com/juherr/awesome-ev-charging/issues/98)).
+  ([#98](https://github.com/juherr/awesome-ev-charging/issues/98)). If you ran
+  `pipeline.py render --export-dir data` before, `data/manifest.json` also has a
+  `projects` entry, which fails the tests without its file. Run
+  `git restore data/manifest.json`, then the CSMS render again.
 - ✅ Don't pass `--refresh` if you want to keep manual edits.
 - ✅ No source, no value — leave curated CSMS cells empty rather than guessing.
 - ✅ An empty cell means *unknown*, never *no*.

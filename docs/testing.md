@@ -50,9 +50,11 @@ patches suffice, with `jsonschema` in memory.
 (`CONTRIBUTING.md`) that a machine can judge. No description of
 `classifications.csv`, once `REPO_OVERRIDES` applies, says that a tool is
 "certified" or "certifies": the fix is an override, since a hand edit of the CSV is
-lost at the next classification. And every GitHub repository that is a list item
-outside the generated block is in `EXCLUDED_REPOS`: `ingest` reads those links too,
-and would list the repository a second time.
+lost at the next classification. It reads the inputs of `render`, not the published
+README, which follows at the next render. And every GitHub repository that a list
+item links outside the generated block, by its root or by a deep link, is in
+`EXCLUDED_REPOS`: `ingest` reads those links too, and would list the repository a
+second time.
 
 The public JSON export is covered by three test files: `tests/test_public_export.py`
 (`projects.json` from fixture renders), `tests/test_csms_export.py`

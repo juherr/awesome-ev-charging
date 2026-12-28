@@ -439,11 +439,6 @@ REPO_OVERRIDES = {
   "dipakjad1993/chargetruth-os": {
     "description": "Offline-first Progressive Web App for EV drivers that plans charging routes, scores charger reliability, and verifies plug compatibility.",
   },
-  # The listing links a repository, and #125 asks for the OCPI package of this
-  # monorepo. Only packages/ocpi is publishable; datex2, model-charging and
-  # charging are `private: true` workspace packages. Sources:
-  # https://github.com/OpenConditions/openconditions/tree/main/packages/ocpi#readme
-  # and each packages/*/package.json.
   # Independent test tools: only an official programme certifies (see the
   # editorial policy in CONTRIBUTING.md). The generated description turned
   # "traces to the OCA's certification material" into "OCA-certified test
@@ -464,6 +459,11 @@ REPO_OVERRIDES = {
   "savekar-ev/ocpp-1.6-charging-point-management-system": {
     "description": "An OCPP 1.6 Charge Point Management System with a WebSocket server, a REST API and an admin interface for managing EV chargers.",
   },
+  # The listing links a repository, and #125 asks for the OCPI package of this
+  # monorepo. Only packages/ocpi is publishable; datex2, model-charging and
+  # charging are `private: true` workspace packages. Sources:
+  # https://github.com/OpenConditions/openconditions/tree/main/packages/ocpi#readme
+  # and each packages/*/package.json.
   "openconditions/openconditions": {
     "html_url": "https://github.com/OpenConditions/openconditions/tree/main/packages/ocpi",
     "description": "TypeScript OCPI wire types, decoders and normalizers for locations, EVSEs, connectors and tariffs, including captured NDW, Via Lietuva and OCPDB dialects and Digitraffic adapters; the monorepo's DATEX II and charging-model packages are internal workspace packages.",

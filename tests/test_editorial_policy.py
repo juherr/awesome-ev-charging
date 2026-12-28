@@ -18,9 +18,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # a description may say what a tool prepares for, or that it handles PKI.
 CERTIFICATION_CLAIM = re.compile(r"\bcertif(?:ied|ies|ying)\b", re.IGNORECASE)
 
-# A list item whose title links the root of a GitHub repository.
-REPO_ITEM = re.compile(
-  r"^\s*- \[[^\]]+\]\(https://github\.com/([\w.-]+/[\w.-]+?)(?:\.git)?/?\)", re.MULTILINE)
+# The URL a list item's title links, when it is on GitHub.
+GITHUB_ITEM = re.compile(r"^\s*- \[[^\]]+\]\((https://github\.com/[^)\s]+)", re.MULTILINE)
 
 
 def rendered_descriptions():
@@ -33,10 +32,14 @@ def rendered_descriptions():
 
 
 def hand_listed_repos(markdown):
-  """Repositories that are list items outside the generated project block."""
+  """Repositories a list item links outside the generated project block.
+
+  A deep link counts for its repository: the names come from the function
+  `ingest` uses, so both identify a repository in the same way.
+  """
   before, _, rest = markdown.partition(pipeline.README_MARKER_BEGIN)
   _, _, after = rest.partition(pipeline.README_MARKER_END)
-  return REPO_ITEM.findall(before + after)
+  return pipeline.repo_names_from_text("\n".join(GITHUB_ITEM.findall(before + after)))
 
 
 def test_no_listed_project_claims_a_certification():
@@ -68,7 +71,7 @@ def test_a_hand_listed_repository_is_not_listed_twice():
   assert missing == [], "add each of these to EXCLUDED_REPOS in pipeline.py"
 
 
-def test_hand_listed_repos_ignores_the_generated_block_and_deep_links():
+def test_hand_listed_repos_reads_deep_links_and_ignores_the_generated_block():
   markdown = "\n".join([
     "- [Dataset](https://github.com/acme/dataset) - By hand.",
     "- [Release](https://github.com/acme/spec/releases/download/1/spec.pdf) - A file.",
@@ -77,5 +80,7 @@ def test_hand_listed_repos_ignores_the_generated_block_and_deep_links():
     pipeline.README_MARKER_END,
     "Prose about [another tool](https://github.com/acme/prose).",
     "- [API](https://github.com/acme/api/) - By hand, after the block.",
+    "- [Clone](https://github.com/acme/clone.git) - By hand, clone URL.",
   ])
-  assert hand_listed_repos(markdown) == ["acme/dataset", "acme/api"]
+  assert hand_listed_repos(markdown) == [
+    "acme/dataset", "acme/spec", "acme/api", "acme/clone"]
