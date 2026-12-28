@@ -2184,47 +2184,61 @@ def write_atomic(path, text):
 
 
 def write_all_atomic(texts):
-  """Write `{path: text}`, each file as in `write_atomic`, all of them or none.
+  """Write `{path: text}`, each file as in `write_atomic`, and undo all on failure.
 
-  Every file is written in full next to its destination before the first one is
-  replaced. If a replacement fails, those already made are undone. Only a process
-  killed between two replacements can leave outputs that disagree.
+  Each file is replaced atomically; the set is not. Every file is written in full
+  next to its destination before the first one is replaced, and if a replacement
+  fails, those already made are rolled back. That is best effort: a reader can see
+  some files replaced and not others, and so can whoever finds the directory after
+  the process was killed or after a rollback that failed too. The previous content
+  is then still in the `.bak` file next to each file that was not restored, and
+  the error names those a failed rollback left.
   """
   staged = {}
-  replaced = {}
+  backups = {}
+  committed = False
   try:
     for path, text in texts.items():
-      fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path) or ".",
-                                 prefix=os.path.basename(path) + ".", suffix=".tmp")
-      staged[path] = tmp
+      fd, staged[path] = _sibling(path, ".tmp")
       with os.fdopen(fd, "w", newline="", encoding="utf-8") as f:
         f.write(text)
       if os.path.exists(path):
-        shutil.copymode(path, tmp)
+        shutil.copymode(path, staged[path])
     if len(staged) > 1:
-      for path in staged:
-        replaced[path] = [False, None]
-        if os.path.exists(path):
-          fd, backup = tempfile.mkstemp(dir=os.path.dirname(path) or ".",
-                                        prefix=os.path.basename(path) + ".", suffix=".bak")
-          os.close(fd)
-          replaced[path][1] = backup
-          shutil.copy2(path, backup)
+      for path in filter(os.path.exists, staged):
+        fd, backups[path] = _sibling(path, ".bak")
+        os.close(fd)
+        shutil.copy2(path, backups[path])
     for path, tmp in staged.items():
       os.replace(tmp, path)
-      if path in replaced:
-        replaced[path][0] = True
-  except BaseException:
-    for path, (done, backup) in replaced.items():
-      if done and backup:
-        os.replace(backup, path)
-      elif done:
-        os.unlink(path)
+    committed = True
+  except BaseException as error:
+    for path, tmp in staged.items():
+      if os.path.exists(tmp):
+        continue  # never replaced
+      try:
+        if path in backups:
+          os.replace(backups[path], path)
+        else:
+          os.unlink(path)
+      except OSError as failure:  # go on: the other files can still be restored
+        kept = f"; its previous content is in {backups[path]}" if path in backups else ""
+        error.add_note(f"{path} was not restored ({failure}){kept}")
     raise
   finally:
-    for tmp in [*staged.values(), *(backup for _, backup in replaced.values() if backup)]:
-      if os.path.exists(tmp):
+    for path, tmp in staged.items():
+      unreplaced = os.path.exists(tmp)
+      if unreplaced:
         os.unlink(tmp)
+      # The backup of a replaced file goes only once every file is in place.
+      if (committed or unreplaced) and path in backups:
+        os.unlink(backups[path])
+
+
+def _sibling(path, suffix):
+  """An open descriptor and the path of a new unique file next to `path`."""
+  return tempfile.mkstemp(dir=os.path.dirname(path) or ".",
+                          prefix=os.path.basename(path) + ".", suffix=suffix)
 
 
 def write_public_json(path, obj):
@@ -2667,7 +2681,7 @@ def render_resources(args):
     outputs[os.path.join(export_dir, MANIFEST_EXPORT)] = dump_public_json(updated_manifest(
       export_dir, {"resources": (path, outputs[path], [args.infile], len(records))}))
     os.makedirs(export_dir, exist_ok=True)
-  # Together, so that a failed export cannot leave the README ahead of data/.
+  # Together, so that a failed export does not leave the README ahead of data/.
   write_all_atomic(outputs)
   print(f"✅ Injected the resources.csv blocks into {args.readme}")
   if export_dir:

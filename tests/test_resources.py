@@ -270,6 +270,27 @@ def test_a_failed_first_write_leaves_no_new_file(tmp_path, monkeypatch):
   assert readme.read_bytes() == before and not payload.exists()
 
 
+def test_a_failed_rollback_keeps_the_backup_and_restores_the_other_files(tmp_path, monkeypatch):
+  args, [readme, payload, manifest] = _export(tmp_path)
+  before = [path.read_bytes() for path in (readme, payload, manifest)]
+  replace = pipeline.os.replace
+
+  def refuse(source, target):
+    # The manifest cannot be written, then the README cannot be restored.
+    if target.endswith("manifest.json") or source.endswith(".bak") and target.endswith("README.md"):
+      raise OSError("disk full")
+    replace(source, target)
+
+  monkeypatch.setattr(pipeline.os, "replace", refuse)
+  with pytest.raises(OSError, match="disk full") as error:
+    pipeline.render_resources(args)
+  [backup] = tmp_path.rglob("*.bak")
+  assert [path.read_bytes() for path in (backup, payload, manifest)] == before
+  [note] = error.value.__notes__
+  assert str(readme) in note and str(backup) in note
+  assert not [*tmp_path.rglob("*.tmp")]
+
+
 def test_an_unreadable_manifest_stops_before_any_write(tmp_path):
   args, [readme, payload, manifest] = _export(tmp_path)
   manifest.write_text("{", encoding="utf-8")
