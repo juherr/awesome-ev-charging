@@ -47,6 +47,16 @@ export cannot be re-rendered from committed files, so the suite validates
 entry records its SHA-256 and record count, and checks that its curation blocks
 agree with `README.md` and `legacy-projects.md`.
 
+**Provenance limit of `projects.json`.** These checks prove that the committed
+file is valid, unaltered since its render and consistent with the Markdown on
+which repository sits in which block. They do not prove that its other fields
+(descriptions, protocol versions, categories, stars, ...) match the latest
+enrichment: `repos.enriched.csv` is not committed, so the repository alone
+cannot reproduce them. Those fields rely on the refresh workflow, which renders
+the JSON and the Markdown from one enrichment and runs the classification guard
+before it opens its pull request, and on the exporter's tests, which render
+fixtures.
+
 ## Unknown is never "no"
 
 `null`, an empty list, or a missing entry means **unknown**: nobody verified
