@@ -977,6 +977,8 @@ Free access is not open data: a dataset is open when its licence allows reuse an
 Files published under an open licence, from a primary source or derived from one.
 
 - [LiveChargeMap open statistics](https://livechargemap.com/stats) - Daily statistics on the share of public charge points reporting live availability status, by country and operator, in JSON and CSV, under CC BY 4.0 with the credit "LiveChargeMap".
+- [Laadprijzen NL](https://github.com/clardale/laadprijzen-nl) - Daily history since December 2026 of the ad hoc charging price per kWh by operator in the Netherlands, excluding VAT, derived from the open NDW tariff files; CSV, CC0. Gives the median and quartiles over charge points with a simple per-kWh tariff: time-based, parking and other complex tariffs are excluded, and so are operators with fewer than 300 qualifying points. NDW itself only publishes the current tariffs.
+- [Laadindex NL](https://laadindex.clardale.com/open-data) - Share of public charge points in the Netherlands reported in a fault state, by operator and place, derived from the open NDW status feed; CSV and JSON for the latest day, with a [daily history by operator](https://huggingface.co/datasets/clardale/laadpalen-storing-nederland) updated weekly, CC0. Faults are what operators report, not proof of a broken charger. For three operators that report faults in batches, points in fault all day without a status change are counted separately.
 
 ### Data APIs
 
