@@ -13,7 +13,7 @@
     "projects": {
       "file": "projects.json",
       "inputs": {
-        "site/fixtures/repos.enriched.csv": "5c3d1f4097247327c4256da06db4ef4b041b3c2c4fa03c831fa67d9991cea3ff"
+        "site/fixtures/repos.enriched.csv": "a2167281346ae4b691dbbfa72a2b33d9b95f47e15825fd34074b2e4ec7f3b00e"
       },
       "records": 23,
       "sha256": "b4354d66ef928af9771ad1cc829237907bfe39647e7126b949d00af8f84241bf"

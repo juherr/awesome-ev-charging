@@ -309,8 +309,8 @@ model never sees them.
    repo outside the Selection is rendered there, not in the README.
 
 Whether a repo lands in the **Selection** block or the collapsed **To refine**
-block is decided by a promotion score (the star lists / contributor status), not
-by manual ordering.
+block is decided by a promotion score (the maintainers' star lists), not by manual
+ordering. Contributing to this list does not promote your own projects.
 
 #### Remove a project
 

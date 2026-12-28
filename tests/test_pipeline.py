@@ -910,8 +910,8 @@ def _file_ids(path):
 
 
 @pytest.mark.parametrize("extra", [
-    {"by_contributor": "true"},                      # README Selection
-    {"by_contributor": "true", "dormant": "true"},   # legacy, Dormant block
+    {"starred_by": "juherr"},                        # README Selection
+    {"starred_by": "juherr", "dormant": "true"},     # legacy, Dormant block
     {},                                              # legacy, To refine block
 ])
 def test_render_aborts_before_writing_when_two_groups_share_an_anchor(tmp_path, extra):
@@ -943,9 +943,9 @@ def test_legacy_ids_are_prefixed_by_block_and_unique_within_each_file(tmp_path):
         repo(f"acme/{n}", categories=categories, html_url=f"https://example.com/{n}",
              description="A tool.", **extra)
         for n, (categories, extra) in enumerate([
-            ("iso15118 > EXI codecs", {"by_contributor": "true"}),
-            ("iso15118 > EXI codecs", {"by_contributor": "true", "dormant": "true"}),
-            ("OCPP > Libraries", {"by_contributor": "true", "dormant": "true",
+            ("iso15118 > EXI codecs", {"starred_by": "juherr"}),
+            ("iso15118 > EXI codecs", {"starred_by": "juherr", "dormant": "true"}),
+            ("OCPP > Libraries", {"starred_by": "juherr", "dormant": "true",
                                   "language": "C#"}),
             ("iso15118 > EXI codecs", {}),
             ("Other > Grid simulation", {}),
@@ -2124,7 +2124,7 @@ def test_a_codeberg_record_is_built_without_the_github_token(tmp_path, monkeypat
 def test_a_github_record_carries_its_last_update():
     record = pipeline.build_repo_record(
         {"full_name": "acme/charger", "pushed_at": "2026-01-01T00:00:00Z",
-         "updated_at": "2026-02-01T00:00:00Z"}, "topic", set(), set(), set())
+         "updated_at": "2026-02-01T00:00:00Z"}, "topic", set(), set())
     assert record["pushed_at"] == "2026-01-01T00:00:00Z"
     assert record["updated_at"] == "2026-02-01T00:00:00Z"
     assert "updated_at" in pipeline.CSV_FIELDS
@@ -2134,10 +2134,10 @@ def test_a_github_record_carries_its_last_update():
 def test_a_record_without_a_push_date_is_not_dormant_unless_archived():
     assert pipeline.days_since_push("") is None
     assert pipeline.days_since_push(None) is None
-    active = pipeline.build_repo_record({"full_name": "a/b"}, "topic", set(), set(), set())
+    active = pipeline.build_repo_record({"full_name": "a/b"}, "topic", set(), set())
     assert (active["pushed_at"], active["days_since_push"], active["dormant"]) == ("", "", "false")
     archived = pipeline.build_repo_record(
-        {"full_name": "a/b", "archived": True}, "topic", set(), set(), set())
+        {"full_name": "a/b", "archived": True}, "topic", set(), set())
     assert archived["dormant"] == "true"
 
 
@@ -2169,7 +2169,6 @@ def test_ingest_keeps_the_previous_csv_when_a_codeberg_repo_is_unreadable(tmp_pa
     monkeypatch.setattr(pipeline, "CACHE_DIR", str(tmp_path))
     monkeypatch.setattr(pipeline, "STARRED_USERS", set())
     monkeypatch.setattr(pipeline, "CODEBERG_REPOS", {"acme/bridge"})
-    monkeypatch.setattr(pipeline, "get_contributors", lambda repo, headers: set())
     monkeypatch.setattr(pipeline, "collect_candidates", lambda headers: {})
     monkeypatch.setattr(pipeline.requests, "get", lambda *a, **k: FakeResponse(503))
     out = tmp_path / "repos.csv"
@@ -2185,6 +2184,20 @@ def test_a_codeberg_repo_is_promoted_to_the_selection():
     assert pipeline._promotion(repo(source="codeberg")) == 1
     assert pipeline._promotion(repo(source="manual")) == -1
     assert pipeline._promotion(repo(source="codeberg", starred_by="juherr|mateogreil")) == 2
+
+
+@pytest.mark.parametrize("starred_by, curation", [
+    ("juherr|mateogreil", "selection"),
+    ("juherr", "selection"),
+    ("mateogreil", "selection"),
+    ("", "to_refine"),
+])
+def test_contributing_to_this_list_does_not_promote_a_repository(starred_by, curation):
+    """A merged pull request says nothing about its author's other projects, so
+    only the star lists decide, even for a CSV that still has the old column."""
+    row = repo(starred_by=starred_by, source="topic", by_contributor="true")
+    assert pipeline._curation(row) == curation
+    assert "by_contributor" not in pipeline.CSV_FIELDS
 
 
 @pytest.mark.parametrize("routes, expected", [

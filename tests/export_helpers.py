@@ -42,7 +42,6 @@ def row(full_name, **fields):
     is_fork="false",
     starred_by="juherr|mateogreil",
     promoted="2",
-    by_contributor="false",
     source="starred-list+topic",
     categories="OCPP > Server",
     ocpp_versions="1.6,2.0.1",
