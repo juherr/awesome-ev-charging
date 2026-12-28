@@ -33,7 +33,25 @@ VOCABULARY = {
 }
 MULTIPLE = {"deployment"}  # `|`-separated, like `categories` and `sources`
 URL_FIELDS = ["url", "docs_url", "pricing_url"]
-PROPRIETARY = "proprietary"  # the one licence value that is not an SPDX id
+
+# A closed subset of https://spdx.org/licenses/, so that a mistyped or invented
+# identifier is refused offline. Add one here when a resource needs it, after
+# checking its spelling and its "OSI Approved" column on that page.
+OSI_LICENSES = {
+  "0BSD", "AGPL-3.0-only", "AGPL-3.0-or-later", "Apache-2.0", "BSD-2-Clause",
+  "BSD-3-Clause", "BSL-1.0", "EPL-2.0", "EUPL-1.2", "GPL-2.0-only",
+  "GPL-2.0-or-later", "GPL-3.0-only", "GPL-3.0-or-later", "ISC", "LGPL-2.1-only",
+  "LGPL-2.1-or-later", "LGPL-3.0-only", "LGPL-3.0-or-later", "MIT", "MPL-2.0",
+  "Unlicense",
+}
+OTHER_LICENSES = {
+  "BUSL-1.1", "CC-BY-4.0", "CC-BY-NC-4.0", "CC-BY-SA-4.0", "CC0-1.0",
+  "DL-DE-BY-2.0", "DL-DE-ZERO-2.0", "Elastic-2.0", "ODC-By-1.0", "ODbL-1.0",
+  "OGL-UK-3.0", "PDDL-1.0", "SSPL-1.0", "etalab-2.0",
+}
+# Not a licence but a sentinel: the terms were read, and they restrict reuse.
+PROPRIETARY = "proprietary"
+LICENSES = OSI_LICENSES | OTHER_LICENSES | {PROPRIETARY}
 
 # The README block of each kind: `<!-- BEGIN GENERATED RESOURCES: tool -->`.
 MARKER_BEGIN = "<!-- BEGIN GENERATED RESOURCES: {} -->"
@@ -41,8 +59,12 @@ MARKER_END = "<!-- END GENERATED RESOURCES: {} -->"
 
 _ID = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 _REPO = re.compile(r"[\w.-]+/[\w.-]+")
-_SPDX = re.compile(r"[A-Za-z0-9][A-Za-z0-9.+-]*")
-_URL = re.compile(r"https?://[^\s|]+")
+# Without the characters that would end a Markdown link or open an HTML tag: a URL
+# that needs one carries it percent-encoded.
+_URL = re.compile(r"https?://[^\s|()<>\[\]\\\"`]+")
+_LINK = re.compile(r"\[([^\[\]]+)\]\((" + _URL.pattern + r")\)")
+_MARKUP = re.compile(r"[\[\]<>`\\\r\n]")
+_GITHUB = re.compile(r"https?://(?:www\.)?github\.com/([^/#?]+/[^/#?]+)", re.IGNORECASE)
 
 
 def split(value):
@@ -75,6 +97,11 @@ def _row_problems(row, category_tree):
     problems.append(f"id: {row['id']!r} is not a lowercase slug")
   if row["repo"] and not _REPO.fullmatch(row["repo"]):
     problems.append(f"repo: {row['repo']!r} is not owner/repo")
+  # `repo` says that the entry *is* the repository. A hosted service and the code
+  # behind it are two entries, so the code goes in `sources` instead.
+  linked = _GITHUB.match(row["url"])
+  if (linked[1].lower() if linked else "") != row["repo"].lower():
+    problems.append("repo: must name the GitHub repository that url links, and only that one")
   if row["repo"] and row["kind"] == "tool":
     problems.append("a tool with a repository belongs to the generated project listing")
   for label in split(row["categories"]):
@@ -84,11 +111,18 @@ def _row_problems(row, category_tree):
   urls = [(field, row[field]) for field in URL_FIELDS if row[field]]
   urls += [("sources", source) for source in split(row["sources"])]
   problems += [f"{field}: {url!r} is not a URL" for field, url in urls if not _URL.fullmatch(url)]
-  problems += [f"{field}: {row[field]!r} is neither an SPDX id nor {PROPRIETARY!r}"
+  # Both land in the README as Markdown. Only a description may hold links.
+  for field, text in (("name", row["name"]),
+                      ("description", _LINK.sub(r"\1", row["description"]))):
+    if _MARKUP.search(text):
+      problems.append(f"{field}: holds a line break, a broken link or one of [ ] < > ` \\")
+  problems += [f"{field}: {row[field]!r} is not in LICENSES (resources.py)"
                for field in ("code_license", "data_license")
-               if row[field] and not _SPDX.fullmatch(row[field])]
-  if row["source_model"] == "open_source" and row["code_license"] in ("", PROPRIETARY):
-    problems.append("source_model: open_source needs the code_license that makes it so")
+               if row[field] and row[field] not in LICENSES]
+  if row["source_model"] == "open_source" and row["code_license"] not in OSI_LICENSES:
+    problems.append("source_model: open_source needs an OSI-approved code_license")
+  if row["source_model"] == "source_available" and row["code_license"] in OSI_LICENSES:
+    problems.append(f"source_model: {row['code_license']} is OSI-approved, so open_source")
   if row["pricing"] in ("freemium", "paid") and not row["pricing_url"]:
     problems.append(f"pricing: {row['pricing']} needs a pricing_url")
   if row["checked_at"]:

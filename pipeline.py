@@ -2176,7 +2176,8 @@ def write_atomic(path, text):
   the next reader. The temporary file is unique per call — a fixed name would
   let two writers aimed at the same path corrupt each other's — and lives in
   the destination directory so the replace stays on one filesystem, which is
-  what makes it atomic. On failure the temporary file is removed.
+  what makes it atomic. On failure the temporary file is removed. A file that
+  is replaced keeps its permissions, which mkstemp would narrow to the owner.
   """
   directory = os.path.dirname(path) or "."
   fd, tmp = tempfile.mkstemp(dir=directory, prefix=os.path.basename(path) + ".",
@@ -2184,6 +2185,8 @@ def write_atomic(path, text):
   try:
     with os.fdopen(fd, "w", newline="", encoding="utf-8") as f:
       f.write(text)
+    if os.path.exists(path):
+      shutil.copymode(path, tmp)
     os.replace(tmp, path)
   except BaseException:
     if os.path.exists(tmp):
@@ -2440,6 +2443,10 @@ def _replace_between_markers(content, body, begin_marker, end_marker, path):
   validate every one of them before touching any: `path` is only used to name
   the offending file in the error.
   """
+  if content.count(begin_marker) > 1 or content.count(end_marker) > 1:
+    # Only the first pair would be refreshed, and the other would go stale unseen.
+    raise SystemExit(f"Injection markers repeated in {path}: "
+                     f"expected one {begin_marker!r} … {end_marker!r}")
   begin = content.find(begin_marker)
   end = content.find(end_marker)
   if begin == -1 or end == -1 or end < begin:
@@ -2605,8 +2612,7 @@ def render_resources(args):
     content = _replace_between_markers(
       content, body, resources.MARKER_BEGIN.format(kind),
       resources.MARKER_END.format(kind), args.readme)
-  with open(args.readme, "w", encoding="utf-8") as f:
-    f.write(content)
+  write_atomic(args.readme, content)
   print(f"✅ Injected {len(rows)} resources into {args.readme}")
 
 

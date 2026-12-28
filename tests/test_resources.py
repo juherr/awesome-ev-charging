@@ -51,6 +51,16 @@ def test_the_repositories_of_the_csv_stay_out_of_the_project_listing():
   assert repos <= pipeline.HAND_LISTED_REPOS
 
 
+def test_a_hosted_api_and_the_code_behind_it_are_two_entries():
+  """The API is a resource, its open-source server a project: `sources` links the
+  repository as evidence, and must not take it out of the project listing."""
+  rows = {row["id"]: row for row in resources.load(pipeline.CATEGORY_TREE)}
+  for resource_id, repo in {"open-charge-map-api": "openchargemap/ocm-system",
+                            "open-idro-directory-api": "juherr/open-idro-directory"}.items():
+    assert f"https://github.com/{repo}" in resources.split(rows[resource_id]["sources"])
+    assert repo not in pipeline.unlisted_repos()
+
+
 # --- Validation ---------------------------------------------------------------
 
 def test_empty_optional_cells_are_accepted_as_unknown(tmp_path):
@@ -82,10 +92,28 @@ def test_source_model_pricing_and_data_license_are_independent(tmp_path):
   ({"url": "acme.example"}, "not a URL"),
   ({"sources": "https://a.example|the vendor"}, "sources: 'the vendor'"),
   ({"data_license": "CC BY 4.0"}, "data_license"),
+  # Plausible, and not on the SPDX list.
+  ({"data_license": "CC-BY-4"}, "data_license: 'CC-BY-4' is not in LICENSES"),
+  ({"code_license": "Apache-2"}, "code_license: 'Apache-2' is not in LICENSES"),
+  ({"code_license": "Proprietary"}, "code_license: 'Proprietary' is not in LICENSES"),
   ({"pricing": "paid"}, "paid needs a pricing_url"),
-  ({"source_model": "open_source"}, "needs the code_license"),
+  ({"source_model": "open_source"}, "needs an OSI-approved code_license"),
+  ({"source_model": "open_source", "code_license": "proprietary"}, "needs an OSI-approved"),
+  ({"source_model": "open_source", "code_license": "BUSL-1.1"}, "needs an OSI-approved"),
+  ({"source_model": "source_available", "code_license": "MIT"}, "so open_source"),
+  # Each would break the link, or inject markup, in the README line.
+  ({"name": "Acme] Lab"}, "name: holds"),
+  ({"name": "Acme <b>"}, "name: holds"),
+  ({"url": "https://acme.example/a)b"}, "url: "),
+  ({"url": "https://acme.example/<b>"}, "url: "),
+  ({"description": "One line.\n- [Other](https://o.example) - Another."}, "description: holds"),
+  ({"description": "An [unclosed](https://o.example link."}, "description: holds"),
+  ({"description": "A [script](javascript:alert) link."}, "description: holds"),
+  ({"description": "Text <!-- END GENERATED RESOURCES: tool -->"}, "description: holds"),
+  ({"url": "https://github.com/acme/data", "kind": "dataset"}, "repo: must name"),
+  ({"repo": "acme/api", "kind": "api"}, "repo: must name"),
   ({"repo": "https://github.com/acme/lab", "kind": "dataset"}, "not owner/repo"),
-  ({"repo": "acme/lab"}, "belongs to the generated project listing"),
+  ({"repo": "acme/lab", "url": "https://github.com/acme/lab"}, "belongs to the generated project listing"),
 ])
 def test_a_row_that_breaks_the_contract_is_refused(tmp_path, fields, problem):
   with pytest.raises(SystemExit) as error:
@@ -96,8 +124,9 @@ def test_a_row_that_breaks_the_contract_is_refused(tmp_path, fields, problem):
 @pytest.mark.parametrize("rows, problem", [
   ([resource("a"), resource("a", url="https://other.example")], "same id"),
   ([resource("a"), resource("b", url="https://A.example/")], "same url"),
-  ([resource("a", kind="dataset", repo="acme/data"),
-    resource("b", kind="dataset", repo="Acme/Data")], "same repo"),
+  ([resource("a", kind="dataset", repo="acme/data", url="https://github.com/acme/data"),
+    resource("b", kind="dataset", repo="Acme/Data",
+             url="https://github.com/Acme/Data/tree/main")], "same repo"),
   ([resource("b"), resource("a")], "not sorted by id"),
 ])
 def test_rows_that_conflict_are_refused(tmp_path, rows, problem):
@@ -137,3 +166,23 @@ def test_a_missing_block_leaves_the_readme_untouched(tmp_path):
     pipeline.render_resources(types.SimpleNamespace(
       infile=resources.RESOURCES_PATH, readme=str(readme)))
   assert readme.read_text(encoding="utf-8") == "# List\n"
+
+
+@pytest.mark.parametrize("extra", [resources.MARKER_BEGIN, resources.MARKER_END])
+def test_a_repeated_marker_leaves_the_readme_untouched(tmp_path, extra):
+  readme = tmp_path / "README.md"
+  before = README.read_text(encoding="utf-8") + extra.format("tool") + "\n"
+  readme.write_text(before, encoding="utf-8")
+  with pytest.raises(SystemExit, match="markers repeated"):
+    pipeline.render_resources(types.SimpleNamespace(
+      infile=resources.RESOURCES_PATH, readme=str(readme)))
+  assert readme.read_text(encoding="utf-8") == before
+
+
+def test_an_atomic_write_keeps_the_permissions_of_the_file(tmp_path):
+  path = tmp_path / "README.md"
+  path.write_text("old", encoding="utf-8")
+  path.chmod(0o644)
+  pipeline.write_atomic(str(path), "new")
+  assert path.read_text(encoding="utf-8") == "new"
+  assert path.stat().st_mode & 0o777 == 0o644

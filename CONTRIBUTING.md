@@ -169,12 +169,12 @@ the file and refreshes the README blocks, offline and without a token.
 | `id` | A lowercase slug that never changes, even when the name does |
 | `name`, `url` | The title and the link of the README entry |
 | `docs_url` | The public technical documentation |
-| `repo` | `owner/repo`, for a dataset that lives in a GitHub repository. The generated listing then skips it |
-| `kind` | The README section: `tool` (Inspection and developer tests), `certification` (official programmes only), `dataset` (under an open licence) or `api` |
+| `repo` | `owner/repo`, only when `url` links that GitHub repository: the entry *is* the repository, usually a dataset, and the generated listing skips it |
+| `kind` | The README section: `tool` (Inspection and developer tests), `certification` (an official programme, or the official page that explains one), `dataset` (under an open licence) or `api` |
 | `categories` | `Main > Sub` labels of `CATEGORY_TREE`, separated by `\|` |
 | `description` | The README text, written as the [editorial policy](#how-descriptions-are-written) asks. Inline Markdown links are allowed |
 | `source_model` | `open_source`, `source_available` (public code without an OSI-approved licence) or `closed_source` |
-| `code_license`, `data_license` | An SPDX identifier, or `proprietary` when the terms restrict reuse |
+| `code_license`, `data_license` | An SPDX identifier from the lists in `resources.py`, or `proprietary` when the terms restrict reuse. Add a missing identifier there, after checking it on [spdx.org](https://spdx.org/licenses/) |
 | `pricing`, `pricing_url` | `free`, `freemium` (a lasting free plan, and a paid one) or `paid` (quote-only and trial-only included), for the listed use, and the page that says so |
 | `deployment` | `hosted`, `self_hosted`, `local`; several are separated by `\|` |
 | `status` | `active` or `discontinued`. A discontinued row leaves the README and stays in the file |
@@ -182,6 +182,14 @@ the file and refreshes the README blocks, offline and without a token.
 
 `source_model`, `pricing` and the two licences are separate facts: never deduce one
 from another. **An empty cell means unknown**, so leave it empty rather than guess.
+
+A hosted service and the code behind it are two entries. The Open Charge Map API is a
+row here, and its server, `openchargemap/ocm-system`, stays a project of the generated
+listing. Such a row leaves `repo` empty and cites the repository in `sources`.
+
+**Interim categories.** `CATEGORY_TREE` has no testing label for OCPI yet, so ChargerDojo
+and the EVRoaming Test Tool are filed under `OCPI > Misc`. Their purpose shows in `kind`
+and in the README section, not in `categories`.
 
 If an entry written by hand links a GitHub repository, or a file or release inside
 one, also add that repository to `HAND_LISTED_REPOS` in `pipeline.py`. `ingest` reads every GitHub
