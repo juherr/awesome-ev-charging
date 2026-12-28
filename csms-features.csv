@@ -40,6 +40,24 @@ evtivity,Load Management,https://evtivity.com/docs/csms/load-management,Distribu
 evtivity,Reporting,https://evtivity.com/docs/csms/reports,"Financial, energy and sustainability reports"
 evtivity,White-label,https://evtivity.com/docs/guides/white-labeling,"Rebrand the CSMS and driver portal with logo, colours, domain, content and notifications"
 evtivity,Remote Commands,https://evtivity.com/docs/csms/stations#ocpp-commands,"Send OCPP commands such as Reset, UnlockConnector, ChangeAvailability and TriggerMessage"
+ezdis,Load Management,https://www.ezdis.net/en/manual/1.0/guides/ev-chargers,Site power limit shared across several chargers
+ezdis,Smart Charging,https://www.ezdis.net/en/manual/1.0/guides/ev-chargers,Charging schedules and current limits per charger
+ezdis,Remote Commands,https://www.ezdis.net/en/manual/1.0/guides/ev-chargers,"Start, stop, restart and unlock from the platform"
+ezdis,Reservation,https://www.ezdis.net/en/manual/1.0/guides/ev-chargers,A connector is reserved for an RFID card
+ezdis,Firmware Management,https://www.ezdis.net/en/free-ocpp-server,Charger firmware updated remotely
+ezdis,OCPI Roaming,https://www.ezdis.net/en/free-ocpp-server,"OCPI 2.2.1 and 2.3.0 in the CPO role, to publish chargers, prices and availability"
+ezdis,Tariffs,https://www.ezdis.net/en/manual/1.0/guides/ev-chargers,"Prices per kWh, by time of day or customer group, with fixed and occupancy fees"
+ezdis,Payments,https://www.ezdis.net/en/manual/1.0/guides/ev-chargers,"QR-code payment through the operator's own payment account, and prepaid RFID credit"
+ezdis,Token Management,https://www.ezdis.net/en/manual/1.0/guides/ev-chargers,"RFID cards assigned, suspended, expired and reactivated"
+ezdis,Reporting,https://www.ezdis.net/en/manual/1.0/guides/ev-chargers,Period settlements and Excel export
+freeocpp,Smart Charging,https://freeocpp.com/en/docs/shared-power-limit/,Shared limit applied by sending each charger a charging profile
+freeocpp,Load Management,https://freeocpp.com/en/docs/shared-power-limit/,"A group of chargers shares one limit in kW or amps, split evenly across active sessions"
+freeocpp,Remote Commands,https://freeocpp.com/en/,"Remote start and stop, reset, unlock and configuration"
+freeocpp,Firmware Management,https://freeocpp.com/en/,Firmware update among the remote commands
+freeocpp,Reservation,https://freeocpp.com/en/,Reservations among the remote commands
+freeocpp,Tariffs,https://freeocpp.com/en/,"Tariffs per kWh, session or time, with validity dates"
+freeocpp,Token Management,https://freeocpp.com/en/docs/rfid-authorization/,"RFID access list, with card groups through parentIdTag"
+freeocpp,Reporting,https://freeocpp.com/en/,"Session history and cost reports per card, exported as Excel or CSV"
 gfo-omni,Plug & Charge,https://greenfinops.io/solutions/ocpp,"ISO 15118 Plug & Charge built in, on compatible OCPP 2.0.1 and 2.1 chargers"
 gfo-omni,OCPI Roaming,https://greenfinops.io/solutions/ocpp,OCPI listed as built in for roaming
 gfo-omni,Load Management,https://greenfinops.io/solutions/ocpp,Module splits power between chargers within the limits of the grid connection
@@ -53,6 +71,11 @@ monta,Tariffs,https://developer.monta.com/reference/get-all-tariffs-1,Tariff CRU
 monta,Payments,https://developer.monta.com/reference/get-wallets-1,"Wallets, wallet transactions and invoices"
 monta,Reporting,https://developer.monta.com/reference/get-insights-charges-charger-report-1,Charge point and driver insight reports with cost breakdowns
 monta,Multi-tenancy,https://developer.monta.com/reference/get-teams-1,Teams and team members as separate tenants
+phy-charge,Load Management,https://phy.energy/charge,"Site supply shared between chargers every 15 seconds, with pauses when a site battery runs low"
+phy-charge,Remote Commands,https://phy.energy/charge,Reboot a charger or set its current limit remotely
+phy-charge,OCPI Roaming,https://phy.energy/charge,Roaming over OCPI 2.3.0
+phy-charge,Tariffs,https://phy.energy/charge,"Time-of-use prices, per session, per minute or per kWh"
+phy-charge,Payments,https://phy.energy/charge,"Ad-hoc payment by QR code with card, Apple Pay, Google Pay or instant EFT"
 steve,Core,https://github.com/steve-community/steve,"""Electric charge points using the following OCPP versions are supported: OCPP1.2S, OCPP1.2J, OCPP1.5S, OCPP1.5J, OCPP1.6S, OCPP1.6J"""
 steve,Advanced Security,https://github.com/steve-community/steve,"""A complete implementation of OCPP 1.6 Security Whitepaper Edition 3"", security profiles 0-3"
 steve,Firmware Management,https://github.com/steve-community/steve,"""Signed Firmware Updates: Cryptographically signed firmware updates with certificate validation"""

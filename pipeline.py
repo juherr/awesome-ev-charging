@@ -88,6 +88,21 @@ EXCLUDED_REPOS = {
   # Tokenises charging sites as securities on Hedera. OCPP is only a box in its
   # architecture notes; the code implements no charging protocol.
   "jimmyjoseph-web3/ChargeFrog-Hedera",
+  # The parts of the EVCore engines (#181): one Go module per layer and protocol
+  # version, all tagged `ocpp` or `ocpi`. The usable projects of the organisation
+  # stay listed, and the README of evcorehq/ocpp links the parts of its engine.
+  "evcorehq/ocpp16", "evcorehq/ocpp201", "evcorehq/ocpp21",
+  "evcorehq/ocpp16j", "evcorehq/ocpp201j", "evcorehq/ocpp21j",
+  "evcorehq/ocpp16messages", "evcorehq/ocpp201messages", "evcorehq/ocpp21messages",
+  "evcorehq/ocpp16types", "evcorehq/ocpp201types", "evcorehq/ocpp21types",
+  "evcorehq/ocppapi", "evcorehq/ocppcore", "evcorehq/ocppgateway",
+  "evcorehq/ocppqueue", "evcorehq/ocppsecurity", "evcorehq/ocppsession",
+  "evcorehq/ocppws",
+  # Its OCPI engine is in development: some of these hold no code yet.
+  "evcorehq/ocpi", "evcorehq/ocpi211types", "evcorehq/ocpicontract",
+  "evcorehq/ocpigateway", "evcorehq/ocpisdk",
+  "evcorehq/.github",         # the organisation profile
+  "evcorehq/reference-csms",  # archived, moved to evcorehq/tcsms
 }
 README_PATH = "README.md"  # the curated list; its GitHub links seed a 4th ingest source
 # `render --readme` replaces the text between these HTML comment markers in README:
