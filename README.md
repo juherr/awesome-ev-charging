@@ -415,7 +415,7 @@ A simulator plays one side of the exchange, a test tool judges the other side, a
 
 | Purpose                                                   | Where to look                                                                           |
 | --------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| Simulate a charge point, a CSMS or a roaming partner      | Simulator groups of OCPP, OCPI and ISO 15118                                            |
+| Simulate a charge point, a CSMS or a roaming partner      | Simulator groups of OCPP, OCPI and ISO 15118; hosted tools are below                    |
 | Inspect, decode or validate messages                      | Message inspection groups of OCPP and ISO 15118                                         |
 | Run functional, conformance or interoperability scenarios | Testing & conformance groups, and Inspection and developer tests below for hosted tools |
 | Test security                                             | Security testing group of ISO 15118, and Security, metering and data models below       |
@@ -432,6 +432,7 @@ Message inspection groups contain OCPP DebugKit, CheckOCPP, dsV2Gshark and trace
 <!-- BEGIN GENERATED RESOURCES: tool -->
 - [ChargerDojo](https://docs.chargerdojo.com/guide/coverage) 💲 - Commercial OCPI testing service with public documentation. Runs conformance suites and simulated charging sessions against CPO and eMSP endpoints (OCPI 2.1.1, 2.2.1, 2.3.0), roaming hubs and payment terminal platforms (2.2.1, 2.3.0), with a [GitHub Action](https://github.com/marketplace/actions/chargerdojo-ocpi-conformance) and an [MCP server](https://docs.chargerdojo.com/guide/connect-a-coding-agent). The sandbox is free with an account; testing your own endpoint needs a paid plan. A passing report is not a certification.
 - [EVtivity Lab](https://lab.evtivity.com) - Free hosted tool that tests a real charge point over OCPP-J 1.6, 2.0.1 and 2.1: the charger connects by WebSocket, guided steps cover the actions at the charger, and the run ends in a PDF report. No account; the service is closed source, and [each test case is documented](https://evtivity.com/docs/conformance/charging-station-ocpp21). Not an OCA certification.
+- [Rey](https://rey.learnevcharging.com) - Free browser-based virtual charge point for OCPP 1.6, 2.0.1 and 2.1, to test a CSMS or learn the protocol. It connects to a built-in demo CSMS or to your own, checks every message against the official JSON schemas, simulates Plug & Charge with your own certificates and runs a suite of CSMS tests, described in its [handbook](https://rey.learnevcharging.com/handbook). No account; it only reaches a CSMS on the public internet over secure WebSocket. Not a certification.
 <!-- END GENERATED RESOURCES: tool -->
 
 ### Certification and interoperability

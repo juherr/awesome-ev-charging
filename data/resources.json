@@ -332,6 +332,42 @@
     {
       "categories": [
         {
+          "main": "OCPP",
+          "sub": "Simulator"
+        }
+      ],
+      "checked_at": "2026-12-28",
+      "code_license": null,
+      "data_license": null,
+      "deployment": [
+        "hosted"
+      ],
+      "description": "Free browser-based virtual charge point for OCPP 1.6, 2.0.1 and 2.1, to test a CSMS or learn the protocol. It connects to a built-in demo CSMS or to your own, checks every message against the official JSON schemas, simulates Plug & Charge with your own certificates and runs a suite of CSMS tests, described in its handbook. No account; it only reaches a CSMS on the public internet over secure WebSocket. Not a certification",
+      "docs_url": "https://rey.learnevcharging.com/handbook",
+      "id": "rey",
+      "kind": "tool",
+      "links": [
+        {
+          "text": "handbook",
+          "url": "https://rey.learnevcharging.com/handbook"
+        }
+      ],
+      "name": "Rey",
+      "pricing": "free",
+      "pricing_url": null,
+      "repo": null,
+      "source_model": null,
+      "sources": [
+        "https://rey.learnevcharging.com",
+        "https://rey.learnevcharging.com/about",
+        "https://rey.learnevcharging.com/handbook"
+      ],
+      "status": "active",
+      "url": "https://rey.learnevcharging.com"
+    },
+    {
+      "categories": [
+        {
           "main": "Other",
           "sub": "Maps & route planning"
         }
