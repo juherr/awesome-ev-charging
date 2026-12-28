@@ -54,6 +54,10 @@ EXCLUDED_REPOS = {
   SELF_REPO,
   "ocpi/ocpi",     # the OCPI spec itself — already linked in the Specifications section
   "hubject/oicp",  # the OICP spec itself — already linked in the Specifications section
+  # Datasets proposed for the hand-written Open Data section (#159, #166).
+  # `ingest` would also pick up their README link, and list them twice.
+  "clardale/laadprijzen-nl",
+  "ultratechai/ev-grid-tariffs",
   # A fusion-energy company's API portal; matched only because it tags itself
   # `e-mobility`. Unrelated to EV charging protocols.
   "api-evangelist/tae-technologies",
@@ -324,6 +328,7 @@ CATEGORY_OVERRIDES = {
   "mnh-jansson/open-battery-information": "Other > Battery",
   "remontsuri/ev-qa-framework": "Other > Battery",
   "izivia/ocpp-toolkit": "OCPP > Libraries",  # a Kotlin library, not a simulator
+  "chargepi/chargeflow": "OCPP > Message inspection",  # checks single messages against schemas, runs no scenario
   "juherr/evolve": "OCPP > Server",  # OCPP server; classifier returned empty categories
   # Its README only says "Charge-Point-Simulator", with no description or topics,
   # so the classifier cannot tell it is an OCPP charge point simulator.
@@ -439,6 +444,26 @@ REPO_OVERRIDES = {
   # charging are `private: true` workspace packages. Sources:
   # https://github.com/OpenConditions/openconditions/tree/main/packages/ocpi#readme
   # and each packages/*/package.json.
+  # Independent test tools: only an official programme certifies (see the
+  # editorial policy in CONTRIBUTING.md). The generated description turned
+  # "traces to the OCA's certification material" into "OCA-certified test
+  # scenarios", while its README says that passing it is not certification:
+  # https://github.com/juherr/open-ocpp-tck#readme
+  "juherr/open-ocpp-tck": {
+    "description": "An OCPP test kit that runs a simulated charge point against a CSMS, with OCPP 1.6 and 2.0.1 scenarios traced to the Open Charge Alliance test cases, assertions on the recorded frames and one driver per CSMS.",
+  },
+  # Their READMEs state a "testing and certification" focus, which does not
+  # establish official recognition, and mark the protocols as under development.
+  "openchargingcloud/ocpiexplorerdesktopapp": {
+    "description": "An Electron desktop application for testing OCPI implementations, with several protocol versions under development.",
+  },
+  "openchargingcloud/csmsapp": {
+    "description": "An Electron-based OCPP 2.1 Charging Station Management System for developer testing of the protocol, vendor extensions and charging stations.",
+  },
+  # "Production-ready" is the vendor's own claim, not a verifiable fact.
+  "savekar-ev/ocpp-1.6-charging-point-management-system": {
+    "description": "An OCPP 1.6 Charge Point Management System with a WebSocket server, a REST API and an admin interface for managing EV chargers.",
+  },
   "openconditions/openconditions": {
     "html_url": "https://github.com/OpenConditions/openconditions/tree/main/packages/ocpi",
     "description": "TypeScript OCPI wire types, decoders and normalizers for locations, EVSEs, connectors and tariffs, including captured NDW, Via Lietuva and OCPDB dialects and Digitraffic adapters; the monorepo's DATEX II and charging-model packages are internal workspace packages.",
