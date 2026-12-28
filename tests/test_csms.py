@@ -605,3 +605,19 @@ def test_a_failed_write_keeps_the_previous_mirror_and_leaves_no_report(
     csms.main()
   assert out.read_bytes() == before
   assert not report.exists()
+
+
+def test_a_failed_report_clean_up_does_not_hide_the_write_failure(tmp_path, monkeypatch):
+  fetch(tmp_path, monkeypatch, [], [mirrored("OCA.1")])
+  report = tmp_path / "report.md"
+  write_atomic = csms.write_atomic
+
+  def refuse(path, text):
+    if path.endswith("certs.csv"):
+      report.unlink()  # already gone when the handler tries to remove it
+      raise OSError("disk full")
+    write_atomic(path, text)
+
+  monkeypatch.setattr(csms, "write_atomic", refuse)
+  with pytest.raises(OSError, match="disk full"):
+    csms.main()

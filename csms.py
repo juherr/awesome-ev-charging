@@ -24,6 +24,7 @@ Run `python csms.py <stage> --help` for stage options.
 """
 
 import argparse
+import contextlib
 import csv
 import hashlib
 import io
@@ -534,7 +535,9 @@ def cmd_fetch(args):
     write_atomic(args.out, buffer.getvalue())
   except BaseException:
     if args.report:
-      os.unlink(args.report)
+      # A failed clean-up must not hide why the mirror could not be written.
+      with contextlib.suppress(OSError):
+        os.unlink(args.report)
     raise
 
   for old, new in changed:
