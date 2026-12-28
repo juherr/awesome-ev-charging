@@ -8,9 +8,7 @@ name: site
 #
 # A second build then reads data/ itself (`mise run site-check-data`: build,
 # then the link checker on that build's dist/), so the monthly refresh PR,
-# which touches data/**, cannot break the deployed site unnoticed. It runs
-# only when data/projects.json exists, the same test as pages.yml's gate:
-# the file is not published yet (issue #98).
+# which touches data/**, cannot break the deployed site unnoticed.
 #
 # A workflow of its own rather than a job in tests.yml: tests.yml runs on
 # every pull request on purpose (its link test can break on any renamed
@@ -67,9 +65,4 @@ jobs:
       # Rebuilds site/dist from data/ after the fixture build has been link
       # checked, so each link check reads its own build's output.
       - name: Build against data/, check links
-        run: |
-          if [ -f data/projects.json ]; then
-            mise run site-check-data
-          else
-            echo "::notice::data/projects.json is not published yet (issue #98): skipping the build against data/."
-          fi
+        run: mise run site-check-data

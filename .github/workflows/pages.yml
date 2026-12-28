@@ -4,11 +4,6 @@ name: pages
 # deploys it to GitHub Pages (https://juherr.dev/awesome-ev-charging/).
 # See docs/site.md.
 #
-# Deploy gate: the site cannot build without data/projects.json, which the
-# first scheduled refresh after 2026-12-01 publishes (issue #98). Until that
-# refresh PR is merged, the `gate` job emits a notice and the build and deploy
-# jobs are skipped, so the run is green rather than failed.
-#
 # Built with mise rather than withastro/action: that action installs its own
 # Node (`node-version`, default 24) through setup-node, where every other site
 # command runs the exact pin in mise.toml. Building through `mise run
@@ -35,30 +30,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  gate:
-    runs-on: ubuntu-latest
-    outputs:
-      has-data: ${{ steps.check.outputs.has-data }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          sparse-checkout: data
-
-      - name: Check that data/projects.json is published
-        id: check
-        run: |
-          if [ -f data/projects.json ]; then
-            echo "has-data=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "::notice::data/projects.json is not published yet (issue #98): skipping the site build and deploy."
-            echo "has-data=false" >> "$GITHUB_OUTPUT"
-          fi
-
   build:
-    needs: gate
-    if: needs.gate.outputs.has-data == 'true'
     runs-on: ubuntu-latest
     steps:
       # The whole tree: the build reads ../README.md and ../data/schema/.

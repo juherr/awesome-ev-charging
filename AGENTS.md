@@ -210,7 +210,6 @@ Details: [docs/pipeline-architecture.md](docs/pipeline-architecture.md#stage-3--
 
 `render --export-dir data` (both scripts) writes a public JSON view of the same
 data; `docs/public-data.md` is the consumer contract. `PUBLIC_SCHEMA_VERSION`
-must match the `const` in `data/schema/*.schema.json`. `data/projects.json` is
-not committed yet (issue #98). In `refresh-metadata.yml` the CSMS steps run
-before the project render. Details:
+must match the `const` in `data/schema/*.schema.json`. In
+`refresh-metadata.yml` the CSMS steps run before the project render. Details:
 [docs/pipeline-architecture.md](docs/pipeline-architecture.md#public-json-export--data).

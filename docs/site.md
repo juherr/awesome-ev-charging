@@ -38,9 +38,7 @@ site/dist/                              static HTML, deployed to Pages
 The build reads the export from a data directory, `AEC_DATA_DIR`, by default
 `../data` relative to `site/`. At build start it validates every file against
 `data/schema/*.schema.json` and requires `schema_version` major 1; a missing
-or invalid file stops the build with the loader's message. A missing
-`projects.json` fails with a pointer to issue
-[#98](https://github.com/juherr/awesome-ev-charging/issues/98).
+or invalid file stops the build with the loader's message.
 
 The editorial pages render `README.md` at build time. Its relative links to
 vendored files (`ocpp/…`, `img/…`, `csms.md`, …) are rewritten to the file on
@@ -63,7 +61,7 @@ mise run site-check     # astro check + vitest + fixture build + link check
 mise run site-fixture   # regenerate site/fixtures/data/ (from the repo root)
 ```
 
-Until `data/projects.json` is published, build against the fixture:
+To work on the site without the live data, build against the fixture:
 
 ```bash
 AEC_DATA_DIR=fixtures/data mise run site-dev
@@ -113,17 +111,11 @@ run `mise run site-fixture` and commit the result.
 - `.github/workflows/site.yml` runs `mise run site-install` and
   `mise run site-check` on pull requests and pushes to `main` that touch
   `site/`, `data/`, `README.md`, `pipeline.py`, `mise.toml` or the workflow.
-  Once `data/projects.json` exists, it also runs `mise run site-check-data`:
-  a build from `data/` and the link check on that build.
+  It also runs `mise run site-check-data`: a build from `data/` and the link
+  check on that build.
 - `.github/workflows/pages.yml` builds from `data/` and deploys on pushes to
   `main` that touch `site/`, `data/`, `README.md`, `mise.toml` or the
   workflow, and on demand (`workflow_dispatch`).
-
-**Deploy gate.** The first job of `pages.yml` checks that
-`data/projects.json` exists. While it does not, it emits a notice naming
-issue #98 and skips the build and the deploy, so the run is green. The first
-real deploy follows the merge of the refresh PR opened by the scheduled run of
-2026-12-01, which publishes the file.
 
 **Enabling Pages** (once, by a repository admin): Settings → Pages → Build
 and deployment → Source: **GitHub Actions**. The `github-pages` environment

@@ -2,9 +2,9 @@
 with the Markdown views.
 
 `data/projects.json` needs `repos.enriched.csv`, which only `enrich` produces,
-so it is not committed yet (issue #98). Its schema and manifest checks run on
-a fixture render instead, and the checks on the committed file skip until it
-lands.
+so no test can re-render it. The checks on the committed file read it against
+its schema, its manifest entry and the committed Markdown; fixture renders
+cover the exporter and prove that those checks catch what they should.
 """
 
 import copy
@@ -109,11 +109,11 @@ def test_the_manifest_checksum_matches_the_committed_payload():
 
 
 def projects_export_problems(data_dir):
-  """What is wrong with the projects payload in `data_dir`, or None when absent.
+  """What is wrong with the projects payload in `data_dir`.
 
-  The payload and its `projects` manifest entry come together or not at all;
-  when both are there, the payload must validate and the entry must record its
-  file name, SHA-256 and record count.
+  The payload and its `projects` manifest entry must both be there, the payload
+  must validate, and the entry must record its file name, SHA-256 and record
+  count.
   """
   path = os.path.join(data_dir, pipeline.PROJECTS_EXPORT)
   manifest_path = os.path.join(data_dir, pipeline.MANIFEST_EXPORT)
@@ -121,7 +121,7 @@ def projects_export_problems(data_dir):
   if os.path.exists(manifest_path):
     entry = load(manifest_path)["payloads"].get("projects")
   if not os.path.exists(path):
-    return None if entry is None else ["manifest entry without payload"]
+    return ["no payload" if entry is None else "manifest entry without payload"]
   if entry is None:
     return ["payload without manifest entry"]
   with open(path, "rb") as f:
@@ -175,6 +175,10 @@ def test_the_projects_export_check_catches(tmp_path, mutate, problem):
   assert problem in projects_export_problems(str(out / "data"))
 
 
+def test_the_projects_export_check_catches_a_missing_export(tmp_path):
+  assert projects_export_problems(str(tmp_path)) == ["no payload"]
+
+
 def test_the_projects_export_check_runs_the_schema(tmp_path):
   _, out = fixture_projects(tmp_path)
   _break_payload(str(out / "data"))
@@ -184,10 +188,7 @@ def test_the_projects_export_check_runs_the_schema(tmp_path):
 
 
 def test_the_committed_projects_export_matches_its_manifest():
-  problems = projects_export_problems(DATA)
-  if problems is None:
-    pytest.skip("data/projects.json is not committed yet (issue #98)")
-  assert problems == []
+  assert projects_export_problems(DATA) == []
 
 
 # --- JSON <-> Markdown --------------------------------------------------------------
@@ -240,11 +241,8 @@ def test_the_consistency_check_catches_a_moved_repo(tmp_path):
 
 
 def test_committed_projects_json_agrees_with_the_markdown():
-  path = os.path.join(DATA, pipeline.PROJECTS_EXPORT)
-  if not os.path.exists(path):
-    pytest.skip("data/projects.json is not committed yet (issue #98)")
   with open(os.path.join(ROOT, "README.md"), "r", encoding="utf-8") as f:
     readme = f.read()
   with open(os.path.join(ROOT, "legacy-projects.md"), "r", encoding="utf-8") as f:
     legacy = f.read()
-  assert consistency_problems(load(path), readme, legacy) == []
+  assert consistency_problems(load(DATA, pipeline.PROJECTS_EXPORT), readme, legacy) == []
