@@ -74,6 +74,8 @@ _REPO = re.compile(r"[\w.-]+/[\w.-]+")
 _URL = re.compile(r"https?://[^\s|()<>\[\]\\\"`]+")
 _LINK = re.compile(r"\[([^\[\]]+)\]\((" + _URL.pattern + r")\)")
 _MARKUP = re.compile(r"[\[\]<>`\\\r\n]")
+# Not in _MARKUP, because `charge_point` is no emphasis.
+_EMPHASIS = re.compile(r"\*|(?<!\w)_|_(?!\w)")
 _GITHUB = re.compile(r"https?://(?:www\.)?github\.com/([^/#?]+/[^/#?]+)", re.IGNORECASE)
 
 
@@ -129,6 +131,13 @@ def _row_problems(row, category_tree):
   if row["repo"] and row["kind"] == "tool":
     problems.append("a tool with a repository belongs to the generated project listing: "
                     "use kind project to add facts to it")
+  # The export schema refuses an empty list, and a repeated item.
+  for field in sorted(MULTIPLE | {"categories", "sources"}):
+    items = split(row[field])
+    if row[field] and not items:
+      problems.append(f"{field}: holds no item")
+    if len(set(items)) < len(items):
+      problems.append(f"{field}: repeats an item")
   for label in split(row["categories"]):
     main, _, sub = map(str.strip, label.partition(">"))
     if sub not in category_tree.get(main, []):
@@ -141,6 +150,8 @@ def _row_problems(row, category_tree):
                       ("description", _LINK.sub(r"\1", row["description"]))):
     if _MARKUP.search(text):
       problems.append(f"{field}: holds a line break, a broken link or one of [ ] < > ` \\")
+  if _EMPHASIS.search(_LINK.sub(r"\1", row["description"])):
+    problems.append("description: holds Markdown emphasis, and the export is plain text")
   problems += [f"{field}: {row[field]!r} is not in LICENSES (resources.py)"
                for field in ("code_license", "data_license")
                if row[field] and row[field] not in LICENSES]

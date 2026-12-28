@@ -119,6 +119,10 @@ def test_empty_optional_cells_are_accepted_as_unknown(tmp_path):
   assert loaded["pricing"] == loaded["source_model"] == loaded["data_license"] == ""
 
 
+def test_an_underscore_inside_a_word_is_no_emphasis(tmp_path):
+  resources.load(TREE, write(tmp_path / "r.csv", resource(description="Reads charge_point.")))
+
+
 def test_source_model_pricing_and_data_license_are_independent(tmp_path):
   rows = [
     resource("a-free-closed", source_model="closed_source", pricing="free"),
@@ -161,6 +165,11 @@ def test_source_model_pricing_and_data_license_are_independent(tmp_path):
   ({"description": "An [unclosed](https://o.example link."}, "description: holds"),
   ({"description": "A [script](javascript:alert) link."}, "description: holds"),
   ({"description": "Text <!-- END GENERATED RESOURCES: tool -->"}, "description: holds"),
+  ({"description": "A *fast* lab."}, "description: holds Markdown emphasis"),
+  ({"description": "A _fast_ lab."}, "description: holds Markdown emphasis"),
+  ({"categories": " | "}, "categories: holds no item"),
+  ({"sources": "|"}, "sources: holds no item"),
+  ({"deployment": "hosted|hosted"}, "deployment: repeats an item"),
   ({"url": "https://github.com/acme/data", "kind": "dataset"}, "repo: must name"),
   ({"repo": "acme/api", "kind": "api"}, "repo: must name"),
   ({"repo": "https://github.com/acme/lab", "kind": "dataset"}, "not owner/repo"),

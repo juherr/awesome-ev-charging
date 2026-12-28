@@ -195,7 +195,7 @@ date: none exists for it, so none is invented.
 | `kind` | `tool`, `certification`, `dataset` or `api` | What it is. `certification` is an official programme, or the official page that explains one |
 | `status` | `active` or `discontinued` | A discontinued resource is no longer in `README.md` |
 | `docs_url` | string or null | The public technical documentation |
-| `repo` | string or null | `owner/repo`, when the resource is a GitHub repository, usually a dataset. That repository is not in `projects.json` |
+| `repo` | string or null | `owner/repo`, when the resource is a GitHub repository, usually a dataset. The project listing skips that repository: if `projects.json` still has it, the next project render drops it |
 | `description` | string | Plain text |
 | `links` | array | The `{text, url}` links of the description, in order, and without their position (see below) |
 | `categories` | non-empty array | `{main, sub}` facets, with the labels of `projects.json` |
