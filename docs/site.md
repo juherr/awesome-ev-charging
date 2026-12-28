@@ -137,11 +137,32 @@ gets its own. `site.yml` checks them like any other change to `site/`. Major
 updates of `@types/node` are ignored, because the types follow the Node major
 pinned in `mise.toml`: raise both together.
 
-An alert on `svgo` or its dependencies (`css-select`, `css-what`, `domutils`)
-does not concern the published pages. Astro loads `svgo` only when
-`svgoOptimizer()` is configured, which `site/astro.config.mjs` does not do.
-Wait for a release of `svgo` or Astro that fixes it, rather than take the
-Astro downgrade that `npm audit fix --force` proposes.
+### Open `svgo` alerts
+
+Assessed on 2026-12-28 with Astro 7.5.3 and `svgo` 4.1.0. `npm audit` flags
+`svgo` and Astro because of two transitive packages:
+
+- `css-what`: parsing or serializing crafted or deeply nested CSS selectors
+  ([GHSA-4x64-245j-54h4](https://github.com/advisories/GHSA-4x64-245j-54h4),
+  [GHSA-2xp8-p559-r942](https://github.com/advisories/GHSA-2xp8-p559-r942),
+  [GHSA-9j36-46c5-8qff](https://github.com/advisories/GHSA-9j36-46c5-8qff)).
+- `domutils`: walking very large or deeply nested documents, for example
+  [GHSA-42h4-gpjh-8xhf](https://github.com/advisories/GHSA-42h4-gpjh-8xhf) and
+  [GHSA-67qx-9g9r-35qr](https://github.com/advisories/GHSA-67qx-9g9r-35qr).
+
+In the current configuration, we found no path to that code. In the lockfile,
+both packages are only reachable through `svgo`, which Astro imports when an
+optimizer built by `svgoOptimizer()` runs; `site/astro.config.mjs` configures
+none. The build of the fixture leaves none of these package names in `dist/`.
+
+This is not a proof that every exposure is absent: the packages are still
+installed on developer machines and in CI, and the assessment lapses if the
+site enables `svgoOptimizer()` or another dependency starts using them.
+
+Keep following the alerts and the upstream fix
+([svg/svgo#2357](https://github.com/svg/svgo/pull/2357)). Do not force the
+Astro major downgrade that `npm audit fix --force` proposes without evidence
+that it is safer.
 
 ## A domain of its own
 
