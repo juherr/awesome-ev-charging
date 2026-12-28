@@ -176,3 +176,37 @@ def render_blocks(rows):
                   key=lambda row: (row["name"].casefold(), row["id"]))
   return {kind: "\n".join(render_line(row) for row in active if row["kind"] == kind)
           for kind in VOCABULARY["kind"]}
+
+
+def _category(label):
+  main, _, sub = map(str.strip, label.partition(">"))
+  return {"main": main, "sub": sub}
+
+
+def public_record(row):
+  """One record of the public export. An empty cell becomes null: unknown.
+
+  The description is plain text there. Its inline links move to `links`, so a
+  consumer needs no Markdown parser and loses no URL. Their position in the text is
+  dropped on purpose: `links` is a list to show beside it, not a way to rebuild it.
+  """
+  return {
+    "id": row["id"],
+    "name": row["name"],
+    "kind": row["kind"],
+    "status": row["status"],
+    "url": row["url"],
+    "docs_url": row["docs_url"] or None,
+    "repo": row["repo"] or None,
+    "description": _LINK.sub(r"\1", row["description"]),
+    "links": [{"text": text, "url": url} for text, url in _LINK.findall(row["description"])],
+    "categories": [_category(label) for label in split(row["categories"])],
+    "source_model": row["source_model"] or None,
+    "code_license": row["code_license"] or None,
+    "data_license": row["data_license"] or None,
+    "pricing": row["pricing"] or None,
+    "pricing_url": row["pricing_url"] or None,
+    "deployment": split(row["deployment"]) or None,
+    "sources": split(row["sources"]),
+    "checked_at": row["checked_at"],
+  }

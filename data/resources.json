@@ -1,0 +1,370 @@
+{
+  "resources": [
+    {
+      "categories": [
+        {
+          "main": "OCPI",
+          "sub": "Misc"
+        }
+      ],
+      "checked_at": "2026-12-28",
+      "code_license": null,
+      "data_license": null,
+      "deployment": [
+        "hosted"
+      ],
+      "description": "Commercial OCPI testing service with public documentation. Runs conformance suites and simulated charging sessions against CPO and eMSP endpoints (OCPI 2.1.1, 2.2.1, 2.3.0), roaming hubs and payment terminal platforms (2.2.1, 2.3.0), with a GitHub Action and an MCP server. The sandbox is free with an account; testing your own endpoint needs a paid plan. A passing report is not a certification",
+      "docs_url": "https://docs.chargerdojo.com/guide/coverage",
+      "id": "chargerdojo",
+      "kind": "tool",
+      "links": [
+        {
+          "text": "GitHub Action",
+          "url": "https://github.com/marketplace/actions/chargerdojo-ocpi-conformance"
+        },
+        {
+          "text": "MCP server",
+          "url": "https://docs.chargerdojo.com/guide/connect-a-coding-agent"
+        }
+      ],
+      "name": "ChargerDojo",
+      "pricing": "freemium",
+      "pricing_url": "https://docs.chargerdojo.com/guide/coverage",
+      "repo": null,
+      "source_model": null,
+      "sources": [
+        "https://docs.chargerdojo.com/guide/coverage"
+      ],
+      "status": "active",
+      "url": "https://docs.chargerdojo.com/guide/coverage"
+    },
+    {
+      "categories": [
+        {
+          "main": "iso15118",
+          "sub": "Testing & conformance"
+        }
+      ],
+      "checked_at": "2026-12-28",
+      "code_license": null,
+      "data_license": null,
+      "deployment": null,
+      "description": "Describes the association's conformance program and its defined scope, distinct from community ISO 15118 test utilities",
+      "docs_url": null,
+      "id": "charin-conformance-testing",
+      "kind": "certification",
+      "links": [],
+      "name": "CharIN conformance testing",
+      "pricing": null,
+      "pricing_url": null,
+      "repo": null,
+      "source_model": null,
+      "sources": [
+        "https://www.charin.global/technology/charin-conformance-testing/"
+      ],
+      "status": "active",
+      "url": "https://www.charin.global/technology/charin-conformance-testing/"
+    },
+    {
+      "categories": [
+        {
+          "main": "Other",
+          "sub": "Analytics & data"
+        }
+      ],
+      "checked_at": "2026-12-28",
+      "code_license": "MIT",
+      "data_license": "CC-BY-4.0",
+      "deployment": null,
+      "description": "Electricity network fees that the operator of an EV charging site pays to the grid company, not the price drivers pay: base, power and energy price, minimum billed power and how the peak is measured, for 22 network companies in Finland and the Netherlands. Excludes VAT, electricity tax and reactive power; a snapshot checked in December 2026, with a link to each price list, in CSV and JSON. Data under CC BY 4.0, code under MIT",
+      "docs_url": null,
+      "id": "ev-grid-tariffs",
+      "kind": "dataset",
+      "links": [],
+      "name": "EV charging grid tariffs",
+      "pricing": "free",
+      "pricing_url": null,
+      "repo": "ultratechai/ev-grid-tariffs",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/ultratechai/ev-grid-tariffs#readme"
+      ],
+      "status": "active",
+      "url": "https://github.com/ultratechai/ev-grid-tariffs"
+    },
+    {
+      "categories": [
+        {
+          "main": "OCPI",
+          "sub": "Misc"
+        }
+      ],
+      "checked_at": "2026-12-28",
+      "code_license": null,
+      "data_license": null,
+      "deployment": [
+        "hosted"
+      ],
+      "description": "Official OCPI conformance-testing service of the EVRoaming Foundation, sold as a paid subscription: predefined OCPI 2.2.1 and 2.3.0 scenarios for the CPO, MSP and NSP roles, plus NAP extension and tariff simplification test cases. Its optional, separately paid EVRoaming Foundation approval (conformance test and proof report) is not a legal AFIR compliance determination, and independent OCPI test tools do not grant EVRoaming approval",
+      "docs_url": null,
+      "id": "evroaming-test-tool",
+      "kind": "certification",
+      "links": [],
+      "name": "EVRoaming Test Tool (EVRTT)",
+      "pricing": "paid",
+      "pricing_url": "https://evroaming.org/evroaming-test-tool/",
+      "repo": null,
+      "source_model": null,
+      "sources": [
+        "https://evroaming.org/evroaming-test-tool/"
+      ],
+      "status": "active",
+      "url": "https://evroaming.org/evroaming-test-tool/"
+    },
+    {
+      "categories": [
+        {
+          "main": "OCPP",
+          "sub": "Testing & conformance"
+        }
+      ],
+      "checked_at": "2026-12-28",
+      "code_license": null,
+      "data_license": null,
+      "deployment": [
+        "hosted"
+      ],
+      "description": "Free hosted tool that tests a real charge point over OCPP-J 1.6, 2.0.1 and 2.1: the charger connects by WebSocket, guided steps cover the actions at the charger, and the run ends in a PDF report. No account; the service is closed source, and each test case is documented. Not an OCA certification",
+      "docs_url": "https://evtivity.com/docs/conformance/charging-station-ocpp21",
+      "id": "evtivity-lab",
+      "kind": "tool",
+      "links": [
+        {
+          "text": "each test case is documented",
+          "url": "https://evtivity.com/docs/conformance/charging-station-ocpp21"
+        }
+      ],
+      "name": "EVtivity Lab",
+      "pricing": "free",
+      "pricing_url": null,
+      "repo": null,
+      "source_model": "closed_source",
+      "sources": [
+        "https://lab.evtivity.com"
+      ],
+      "status": "active",
+      "url": "https://lab.evtivity.com"
+    },
+    {
+      "categories": [
+        {
+          "main": "Other",
+          "sub": "Analytics & data"
+        }
+      ],
+      "checked_at": "2026-12-28",
+      "code_license": null,
+      "data_license": "CC0-1.0",
+      "deployment": null,
+      "description": "Share of public charge points in the Netherlands reported in a fault state, by operator and place, derived from the open NDW status feed; CSV and JSON for the latest day, with a daily history by operator updated weekly, CC0. Faults are what operators report, not proof of a broken charger. For three operators that report faults in batches, points in fault all day without a status change are counted separately",
+      "docs_url": null,
+      "id": "laadindex-nl",
+      "kind": "dataset",
+      "links": [
+        {
+          "text": "daily history by operator",
+          "url": "https://huggingface.co/datasets/clardale/laadpalen-storing-nederland"
+        }
+      ],
+      "name": "Laadindex NL",
+      "pricing": "free",
+      "pricing_url": null,
+      "repo": null,
+      "source_model": null,
+      "sources": [
+        "https://laadindex.clardale.com/open-data"
+      ],
+      "status": "active",
+      "url": "https://laadindex.clardale.com/open-data"
+    },
+    {
+      "categories": [
+        {
+          "main": "Other",
+          "sub": "Analytics & data"
+        }
+      ],
+      "checked_at": "2026-12-28",
+      "code_license": null,
+      "data_license": "CC0-1.0",
+      "deployment": null,
+      "description": "Daily history since December 2026 of the ad hoc charging price per kWh by operator in the Netherlands, excluding VAT, derived from the open NDW tariff files; CSV, CC0. Gives the median and quartiles over charge points with a simple per-kWh tariff: time-based, parking and other complex tariffs are excluded, and so are operators with fewer than 300 qualifying points. NDW itself only publishes the current tariffs",
+      "docs_url": null,
+      "id": "laadprijzen-nl",
+      "kind": "dataset",
+      "links": [],
+      "name": "Laadprijzen NL",
+      "pricing": "free",
+      "pricing_url": null,
+      "repo": "clardale/laadprijzen-nl",
+      "source_model": null,
+      "sources": [
+        "https://github.com/clardale/laadprijzen-nl#readme"
+      ],
+      "status": "active",
+      "url": "https://github.com/clardale/laadprijzen-nl"
+    },
+    {
+      "categories": [
+        {
+          "main": "Other",
+          "sub": "Analytics & data"
+        }
+      ],
+      "checked_at": "2026-12-28",
+      "code_license": null,
+      "data_license": "CC-BY-4.0",
+      "deployment": null,
+      "description": "Daily statistics on the share of public charge points reporting live availability status, by country and operator, in JSON and CSV, under CC BY 4.0 with the credit \"LiveChargeMap\"",
+      "docs_url": null,
+      "id": "livechargemap-statistics",
+      "kind": "dataset",
+      "links": [],
+      "name": "LiveChargeMap open statistics",
+      "pricing": "free",
+      "pricing_url": null,
+      "repo": null,
+      "source_model": null,
+      "sources": [
+        "https://livechargemap.com/stats"
+      ],
+      "status": "active",
+      "url": "https://livechargemap.com/stats"
+    },
+    {
+      "categories": [
+        {
+          "main": "OCPP",
+          "sub": "Testing & conformance"
+        }
+      ],
+      "checked_at": "2026-12-28",
+      "code_license": null,
+      "data_license": null,
+      "deployment": null,
+      "description": "Explains OCTT and the official OCPP certification process through designated laboratories; passing developer tests or running OCTT independently does not grant certification",
+      "docs_url": null,
+      "id": "oca-certification-faq",
+      "kind": "certification",
+      "links": [],
+      "name": "OCA testing and certification FAQ",
+      "pricing": null,
+      "pricing_url": null,
+      "repo": null,
+      "source_model": null,
+      "sources": [
+        "https://openchargealliance.org/faq/"
+      ],
+      "status": "active",
+      "url": "https://openchargealliance.org/faq/"
+    },
+    {
+      "categories": [
+        {
+          "main": "Other",
+          "sub": "Maps & route planning"
+        }
+      ],
+      "checked_at": "2026-12-28",
+      "code_license": "MIT",
+      "data_license": "CC-BY-4.0",
+      "deployment": [
+        "hosted"
+      ],
+      "description": "Global crowdsourced registry of charging locations with a free REST API (key required); user-contributed data under CC BY 4.0, imported data under each provider's terms",
+      "docs_url": "https://openchargemap.org/develop/api",
+      "id": "open-charge-map-api",
+      "kind": "api",
+      "links": [],
+      "name": "Open Charge Map API",
+      "pricing": "free",
+      "pricing_url": null,
+      "repo": null,
+      "source_model": "open_source",
+      "sources": [
+        "https://openchargemap.org/develop/api",
+        "https://beta.openchargemap.org/about/terms",
+        "https://github.com/openchargemap/ocm-system"
+      ],
+      "status": "active",
+      "url": "https://openchargemap.org/develop/api"
+    },
+    {
+      "categories": [
+        {
+          "main": "Other",
+          "sub": "Data models & identifiers"
+        }
+      ],
+      "checked_at": "2026-12-28",
+      "code_license": "Apache-2.0",
+      "data_license": null,
+      "deployment": [
+        "hosted"
+      ],
+      "description": "Read-only API over CPO and eMSP e-mobility identifiers aggregated from national IDRO registries, with per-source provenance; reuse terms vary by source. Run by the maintainer of this list",
+      "docs_url": "https://idro.juherr.dev/docs",
+      "id": "open-idro-directory-api",
+      "kind": "api",
+      "links": [],
+      "name": "Open IDRO Directory API",
+      "pricing": null,
+      "pricing_url": null,
+      "repo": null,
+      "source_model": "open_source",
+      "sources": [
+        "https://idro.juherr.dev/docs",
+        "https://github.com/juherr/open-idro-directory"
+      ],
+      "status": "active",
+      "url": "https://idro.juherr.dev/docs"
+    },
+    {
+      "categories": [
+        {
+          "main": "Other",
+          "sub": "Maps & route planning"
+        }
+      ],
+      "checked_at": "2026-12-28",
+      "code_license": null,
+      "data_license": "proprietary",
+      "deployment": [
+        "hosted"
+      ],
+      "description": "Commercial REST API for public charging stations in Türkiye: locations, connectors, power and operator tariffs, in JSON or GeoJSON. Stations come mainly from the EPDK licence register, refreshed daily, and a few from an open community database that the documentation does not name; tariffs are updated by hand. API key required; the free plan has a daily limit, with only a small trial of live availability. The data is not openly licensed: under the terms, offering it to others as a feature of your product needs a paid plan, and republishing it as a data service needs a written agreement. Documentation in Turkish",
+      "docs_url": "https://veriapi.pro/dokumantasyon",
+      "id": "veriapi-ev-charging-api",
+      "kind": "api",
+      "links": [
+        {
+          "text": "terms",
+          "url": "https://veriapi.pro/kosullar"
+        }
+      ],
+      "name": "VeriApi.Pro EV charging API",
+      "pricing": "freemium",
+      "pricing_url": "https://veriapi.pro/fiyatlar",
+      "repo": null,
+      "source_model": null,
+      "sources": [
+        "https://veriapi.pro/api/sarj-istasyonu-api",
+        "https://veriapi.pro/fiyatlar",
+        "https://veriapi.pro/kosullar"
+      ],
+      "status": "active",
+      "url": "https://veriapi.pro/api/sarj-istasyonu-api"
+    }
+  ],
+  "schema_version": "1.0"
+}

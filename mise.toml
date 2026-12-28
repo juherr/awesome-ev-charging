@@ -39,8 +39,8 @@ description = "Stage 2 — classify repos from repos.csv via the skill agent (in
 run = 'python pipeline.py enrich --token "$(gh auth token 2>/dev/null)" --in repos.csv --out repos.enriched.csv'
 
 [tasks.resources]
-description = "Validate resources.csv and inject its blocks into README.md (offline)"
-run = 'python pipeline.py resources --readme README.md'
+description = "Validate resources.csv, refresh its README blocks and data/resources.json (offline)"
+run = 'python pipeline.py resources --readme README.md --export-dir data'
 
 [tasks.csms]
 description = "Refresh the OCA certificate mirror, re-render csms.md and data/csms.json"

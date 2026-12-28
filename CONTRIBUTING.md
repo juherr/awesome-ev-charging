@@ -161,8 +161,9 @@ generated project listing. Where it goes depends on what it is:
 - A CSMS goes to the [CSMS catalogue](#adding-or-correcting-a-csms-entry) instead.
 
 `resources.csv` is edited by hand, and no script writes it. Keep the rows sorted by
-`id`, then run `mise run resources` (or `python pipeline.py resources`): it checks
-the file and refreshes the README blocks, offline and without a token.
+`id`, then run `mise run resources` (or
+`python pipeline.py resources --export-dir data`): it checks the file and refreshes the
+README blocks and `data/resources.json`, offline and without a token.
 
 | Column | Meaning |
 | --- | --- |

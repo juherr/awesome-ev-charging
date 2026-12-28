@@ -2159,6 +2159,7 @@ def _curation(row):
 
 PUBLIC_SCHEMA_VERSION = "1.0"
 PROJECTS_EXPORT = "projects.json"
+RESOURCES_EXPORT = "resources.json"
 MANIFEST_EXPORT = "manifest.json"
 
 _HOSTS = {"github.com": "github", "codeberg.org": "codeberg"}
@@ -2179,19 +2180,65 @@ def write_atomic(path, text):
   what makes it atomic. On failure the temporary file is removed. A file that
   is replaced keeps its permissions, which mkstemp would narrow to the owner.
   """
-  directory = os.path.dirname(path) or "."
-  fd, tmp = tempfile.mkstemp(dir=directory, prefix=os.path.basename(path) + ".",
-                             suffix=".tmp")
+  write_all_atomic({path: text})
+
+
+def write_all_atomic(texts):
+  """Write `{path: text}`, each file as in `write_atomic`, and undo all on failure.
+
+  Each file is replaced atomically; the set is not. Every file is written in full
+  next to its destination before the first one is replaced, and if a replacement
+  fails, those already made are rolled back. That is best effort: a reader can see
+  some files replaced and not others, and so can whoever finds the directory after
+  the process was killed or after a rollback that failed too. The previous content
+  is then still in the `.bak` file next to each file that was not restored, and
+  the error names those a failed rollback left.
+  """
+  staged = {}
+  backups = {}
+  committed = False
   try:
-    with os.fdopen(fd, "w", newline="", encoding="utf-8") as f:
-      f.write(text)
-    if os.path.exists(path):
-      shutil.copymode(path, tmp)
-    os.replace(tmp, path)
-  except BaseException:
-    if os.path.exists(tmp):
-      os.unlink(tmp)
+    for path, text in texts.items():
+      fd, staged[path] = _sibling(path, ".tmp")
+      with os.fdopen(fd, "w", newline="", encoding="utf-8") as f:
+        f.write(text)
+      if os.path.exists(path):
+        shutil.copymode(path, staged[path])
+    if len(staged) > 1:
+      for path in filter(os.path.exists, staged):
+        fd, backups[path] = _sibling(path, ".bak")
+        os.close(fd)
+        shutil.copy2(path, backups[path])
+    for path, tmp in staged.items():
+      os.replace(tmp, path)
+    committed = True
+  except BaseException as error:
+    for path, tmp in staged.items():
+      if os.path.exists(tmp):
+        continue  # never replaced
+      try:
+        if path in backups:
+          os.replace(backups[path], path)
+        else:
+          os.unlink(path)
+      except OSError as failure:  # go on: the other files can still be restored
+        kept = f"; its previous content is in {backups[path]}" if path in backups else ""
+        error.add_note(f"{path} was not restored ({failure}){kept}")
     raise
+  finally:
+    for path, tmp in staged.items():
+      unreplaced = os.path.exists(tmp)
+      if unreplaced:
+        os.unlink(tmp)
+      # The backup of a replaced file goes only once every file is in place.
+      if (committed or unreplaced) and path in backups:
+        os.unlink(backups[path])
+
+
+def _sibling(path, suffix):
+  """An open descriptor and the path of a new unique file next to `path`."""
+  return tempfile.mkstemp(dir=os.path.dirname(path) or ".",
+                          prefix=os.path.basename(path) + ".", suffix=suffix)
 
 
 def write_public_json(path, obj):
@@ -2214,26 +2261,38 @@ def write_manifest(export_dir, key, payload_path, input_paths, record_count):
   """Record one payload in `export_dir/manifest.json`, keeping the other entries.
 
   `manifest.json` is `{"schema_version": "1.0", "payloads": {key: entry}}`, one
-  entry per payload (`projects`, `csms`), so each render refreshes its own
+  entry per payload (`projects`, `csms`, `resources`), so each render refreshes its own
   entry only. An entry is `{"file", "sha256", "records", "inputs"}`: `file` is
   relative to `export_dir`; `inputs` maps each input path, relative to the
   current directory (the repository root when run as documented), to its
   SHA-256. No timestamp and no git revision, so the manifest is as
   byte-stable as the payloads it describes.
   """
+  with open(payload_path, "r", encoding="utf-8", newline="") as f:
+    text = f.read()
+  write_public_json(os.path.join(export_dir, MANIFEST_EXPORT), updated_manifest(
+    export_dir, {key: (payload_path, text, input_paths, record_count)}))
+
+
+def updated_manifest(export_dir, entries):
+  """The manifest of `export_dir` once `entries` are refreshed, without writing it.
+
+  `entries` is `{key: (payload_path, payload_text, input_paths, record_count)}`. The
+  payload comes as text, so that it can be described before it is written.
+  """
   manifest_path = os.path.join(export_dir, MANIFEST_EXPORT)
   payloads = {}
   if os.path.exists(manifest_path):
     with open(manifest_path, "r", encoding="utf-8") as f:
       payloads = json.load(f).get("payloads") or {}
-  payloads[key] = {
-    "file": _relative(payload_path, export_dir),
-    "sha256": _sha256(payload_path),
-    "records": record_count,
-    "inputs": {_relative(p): _sha256(p) for p in input_paths},
-  }
-  write_public_json(manifest_path, {"schema_version": PUBLIC_SCHEMA_VERSION,
-                                    "payloads": payloads})
+  for key, (payload_path, text, input_paths, record_count) in entries.items():
+    payloads[key] = {
+      "file": _relative(payload_path, export_dir),
+      "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+      "records": record_count,
+      "inputs": {_relative(p): _sha256(p) for p in input_paths},
+    }
+  return {"schema_version": PUBLIC_SCHEMA_VERSION, "payloads": payloads}
 
 
 def _text_or_none(value):
@@ -2600,7 +2659,7 @@ def render(args):
 
 
 def render_resources(args):
-  """Inject the resources.csv blocks into the README.
+  """Inject the resources.csv blocks into the README, and export them as JSON.
 
   Apart from `render`, because it needs neither repos.enriched.csv nor the
   network: whoever edits the CSV can refresh the README from a fresh clone.
@@ -2612,8 +2671,21 @@ def render_resources(args):
     content = _replace_between_markers(
       content, body, resources.MARKER_BEGIN.format(kind),
       resources.MARKER_END.format(kind), args.readme)
-  write_atomic(args.readme, content)
-  print(f"✅ Injected {len(rows)} resources into {args.readme}")
+  outputs = {args.readme: content}
+  export_dir = getattr(args, "export_dir", None)
+  if export_dir:
+    records = sorted(map(resources.public_record, rows), key=lambda record: record["id"])
+    path = os.path.join(export_dir, RESOURCES_EXPORT)
+    outputs[path] = dump_public_json({"schema_version": PUBLIC_SCHEMA_VERSION,
+                                      "resources": records})
+    outputs[os.path.join(export_dir, MANIFEST_EXPORT)] = dump_public_json(updated_manifest(
+      export_dir, {"resources": (path, outputs[path], [args.infile], len(records))}))
+    os.makedirs(export_dir, exist_ok=True)
+  # Together, so that a failed export does not leave the README ahead of data/.
+  write_all_atomic(outputs)
+  print(f"✅ Injected the resources.csv blocks into {args.readme}")
+  if export_dir:
+    print(f"✅ Wrote {path} ({len(records)} resources)")
 
 
 # --- CLI ---------------------------------------------------------------------
@@ -2673,6 +2745,9 @@ def main():
   p_resources.add_argument("--in", dest="infile", default=resources.RESOURCES_PATH,
                            help="Curated CSV path.")
   p_resources.add_argument("--readme", default=README_PATH, help="README to update.")
+  p_resources.add_argument("--export-dir", help="Also write the public JSON export "
+                           f"({RESOURCES_EXPORT} + {MANIFEST_EXPORT}) to this directory "
+                           "(e.g. data).")
   p_resources.set_defaults(func=render_resources)
 
   p_check = sub.add_parser("check-classifications",

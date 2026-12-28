@@ -61,8 +61,9 @@ leave that constant. This compares names only; `discovery.py` does the lookups t
 catch a renamed or deleted repository.
 
 `tests/test_resources.py` covers `resources.py`: what a row of `resources.csv` may
-hold, the conflicts between rows, and the README blocks. It loads the committed file
-and fails when the committed README is not a fresh render of it: run
+hold, the conflicts between rows, the README blocks and `data/resources.json` with its
+schema. It loads the committed file and fails when the committed README, export or
+manifest entry is not a fresh render of it: run
 `mise run resources`.
 
 The public JSON export is covered by three test files: `tests/test_public_export.py`

@@ -4,15 +4,19 @@ No network: the committed files and fixture rows are the only inputs.
 """
 
 import csv
+import json
 import pathlib
 import types
 
 import pytest
+from jsonschema import Draft202012Validator, FormatChecker
 
 import pipeline
 import resources
 
-README = pathlib.Path(pipeline.__file__).parent / "README.md"
+ROOT = pathlib.Path(pipeline.__file__).parent
+README = ROOT / "README.md"
+SCHEMA = json.loads((ROOT / "data/schema/resources.schema.json").read_text(encoding="utf-8"))
 
 TREE = {"OCPP": ["Simulator"], "Other": ["Analytics & data"]}
 
@@ -43,6 +47,36 @@ def test_the_readme_blocks_are_a_fresh_render_of_the_committed_csv(tmp_path):
   pipeline.render_resources(types.SimpleNamespace(
     infile=resources.RESOURCES_PATH, readme=str(copy)))
   assert copy.read_bytes() == README.read_bytes(), "run `mise run resources`"
+
+
+def test_the_committed_export_is_a_fresh_render_of_the_committed_csv(tmp_path, monkeypatch):
+  monkeypatch.chdir(ROOT)  # the manifest records input paths relative to it
+  (tmp_path / "README.md").write_bytes(README.read_bytes())
+  pipeline.render_resources(types.SimpleNamespace(
+    infile="resources.csv", readme=str(tmp_path / "README.md"), export_dir=str(tmp_path)))
+  stale = "run `mise run resources`"
+  assert (ROOT / "data/resources.json").read_bytes() \
+    == (tmp_path / "resources.json").read_bytes(), stale
+  committed, fresh = (json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+                      for directory in (ROOT / "data", tmp_path))
+  assert committed["payloads"]["resources"] == fresh["payloads"]["resources"], stale
+
+
+def test_the_committed_export_validates():
+  Draft202012Validator.check_schema(SCHEMA)
+  payload = json.loads((ROOT / "data/resources.json").read_text(encoding="utf-8"))
+  assert payload["resources"]
+  validator = Draft202012Validator(SCHEMA, format_checker=FormatChecker())
+  assert [e.message for e in validator.iter_errors(payload)] == []
+  payload["resources"][0]["checked_at"] = "2026-02-31"  # the right shape, and no such day
+  assert [e.validator for e in validator.iter_errors(payload)] == ["format"]
+
+
+def test_the_schema_and_the_csv_share_their_vocabulary():
+  fields = SCHEMA["$defs"]["resource"]["properties"]
+  for field, allowed in resources.VOCABULARY.items():
+    enum = fields[field].get("enum") or fields[field]["items"]["enum"]
+    assert [value for value in enum if value is not None] == allowed
 
 
 def test_the_repositories_of_the_csv_stay_out_of_the_project_listing():
@@ -186,3 +220,108 @@ def test_an_atomic_write_keeps_the_permissions_of_the_file(tmp_path):
   pipeline.write_atomic(str(path), "new")
   assert path.read_text(encoding="utf-8") == "new"
   assert path.stat().st_mode & 0o777 == 0o644
+
+
+def _export(tmp_path):
+  """A README and an export directory that already holds another render."""
+  data = tmp_path / "data"
+  data.mkdir()
+  readme = tmp_path / "README.md"
+  readme.write_bytes(README.read_bytes())
+  args = types.SimpleNamespace(infile=write(tmp_path / "r.csv", resource()),
+                               readme=str(readme), export_dir=str(data))
+  (data / "resources.json").write_text("previous", encoding="utf-8")
+  (data / "manifest.json").write_text('{"payloads": {}}', encoding="utf-8")
+  return args, [readme, data / "resources.json", data / "manifest.json"]
+
+
+@pytest.mark.parametrize("failing", ["README.md", "resources.json", "manifest.json"])
+def test_a_failed_write_leaves_every_output_as_it_was(tmp_path, monkeypatch, failing):
+  args, outputs = _export(tmp_path)
+  before = [path.read_bytes() for path in outputs]
+  replace = pipeline.os.replace
+
+  def refuse(source, target):
+    if source.endswith(".tmp") and target.endswith(failing):
+      raise OSError("disk full")
+    replace(source, target)
+
+  monkeypatch.setattr(pipeline.os, "replace", refuse)
+  with pytest.raises(OSError, match="disk full"):
+    pipeline.render_resources(args)
+  assert [path.read_bytes() for path in outputs] == before
+  assert not [*tmp_path.rglob("*.tmp"), *tmp_path.rglob("*.bak")]
+
+
+def test_a_failed_first_write_leaves_no_new_file(tmp_path, monkeypatch):
+  args, [readme, payload, manifest] = _export(tmp_path)
+  payload.unlink()
+  before = readme.read_bytes()
+  replace = pipeline.os.replace
+
+  def refuse(source, target):
+    if target.endswith("manifest.json"):
+      raise OSError("disk full")
+    replace(source, target)
+
+  monkeypatch.setattr(pipeline.os, "replace", refuse)
+  with pytest.raises(OSError, match="disk full"):
+    pipeline.render_resources(args)
+  assert readme.read_bytes() == before and not payload.exists()
+
+
+def test_a_failed_rollback_keeps_the_backup_and_restores_the_other_files(tmp_path, monkeypatch):
+  args, [readme, payload, manifest] = _export(tmp_path)
+  before = [path.read_bytes() for path in (readme, payload, manifest)]
+  replace = pipeline.os.replace
+
+  def refuse(source, target):
+    # The manifest cannot be written, then the README cannot be restored.
+    if target.endswith("manifest.json") or source.endswith(".bak") and target.endswith("README.md"):
+      raise OSError("disk full")
+    replace(source, target)
+
+  monkeypatch.setattr(pipeline.os, "replace", refuse)
+  with pytest.raises(OSError, match="disk full") as error:
+    pipeline.render_resources(args)
+  [backup] = tmp_path.rglob("*.bak")
+  assert [path.read_bytes() for path in (backup, payload, manifest)] == before
+  [note] = error.value.__notes__
+  assert str(readme) in note and str(backup) in note
+  assert not [*tmp_path.rglob("*.tmp")]
+
+
+def test_an_unreadable_manifest_stops_before_any_write(tmp_path):
+  args, [readme, payload, manifest] = _export(tmp_path)
+  manifest.write_text("{", encoding="utf-8")
+  before = readme.read_bytes()
+  with pytest.raises(json.JSONDecodeError):
+    pipeline.render_resources(args)
+  assert readme.read_bytes() == before and payload.read_text(encoding="utf-8") == "previous"
+
+
+# --- Public export ------------------------------------------------------------
+
+def test_an_empty_cell_is_exported_as_null():
+  record = resources.public_record(resource())
+  unknown = {field for field, value in record.items() if value is None}
+  assert unknown == {"docs_url", "repo", "source_model", "code_license", "data_license",
+                     "pricing", "pricing_url", "deployment"}
+  assert record["categories"] == [{"main": "OCPP", "sub": "Simulator"}]
+
+
+def test_the_exported_description_is_plain_text_and_keeps_its_links():
+  record = resources.public_record(resource(
+    description="A lab with [a guide](https://a.example/g) and [an API](https://a.example/api)."))
+  assert record["description"] == "A lab with a guide and an API."
+  assert record["links"] == [{"text": "a guide", "url": "https://a.example/g"},
+                             {"text": "an API", "url": "https://a.example/api"}]
+
+
+def test_a_repeated_link_label_is_exported_once_per_link_and_without_its_position():
+  """The contract: `links` lists the links and does not say where they stand."""
+  record = resources.public_record(resource(
+    description="Docs exist: [docs](https://a.example/1) and [docs](https://a.example/2), docs."))
+  assert record["description"] == "Docs exist: docs and docs, docs."
+  assert record["links"] == [{"text": "docs", "url": "https://a.example/1"},
+                             {"text": "docs", "url": "https://a.example/2"}]
