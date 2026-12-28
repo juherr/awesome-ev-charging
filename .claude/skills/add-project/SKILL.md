@@ -186,9 +186,9 @@ the new repo alone:
 git --no-pager diff -U0 classifications.csv
 ```
 
-It shows the new row, plus a `pushed_at` update on rows whose cached answer was
-reused (the column records the repo's last push). Any other row whose
-`categories` or `description` changed means a step ran without `--only` or
+It shows the new row. A reused row does not move: its `pushed_at` is the repo's
+last push when the answer was recorded. Any other row whose `categories` or
+`description` changed means a step ran without `--only` or
 `--max-llm-calls 0`: stop and find out which before committing.
 
 `README.md`, `legacy-projects.md` and `data/projects.json` can still move for

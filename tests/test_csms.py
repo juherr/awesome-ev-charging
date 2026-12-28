@@ -482,3 +482,142 @@ def test_committed_markdown_matches_a_fresh_render(monkeypatch):
   assert annex == committed_body(csms.FEATURES_MD_PATH, csms.FEATURES_MARKER_BEGIN,
                                  csms.FEATURES_MARKER_END), \
     "csms-features.md is stale — re-run `python csms.py render`"
+
+
+# --- Certificate changes between two mirrors ---------------------------------
+
+def mirrored(number, company="KEVIT", link="https://oca.example/kevit/"):
+  return dict.fromkeys(csms.CERT_FIELDS, "") | {
+    "certificate_no": number, "company": company, "company_link": link,
+    "product_designation": "KEVIT CSMS"}
+
+
+def fetch(tmp_path, monkeypatch, before, after):
+  """Run `csms.py fetch` over a committed mirror; return the report."""
+  out, report = tmp_path / "certs.csv", tmp_path / "report.md"
+  with open(out, "w", newline="", encoding="utf-8") as f:
+    writer = csv.DictWriter(f, csms.CERT_FIELDS)
+    writer.writeheader()
+    writer.writerows(before)
+  monkeypatch.setattr(csms, "fetch_certificates", lambda product_type: list(after))
+  monkeypatch.setattr("sys.argv", ["csms.py", "fetch", "--out", str(out),
+                                   "--min-rows", "1", "--report", str(report)])
+  csms.main()
+  return report.read_text(encoding="utf-8")
+
+
+def test_a_transferred_certificate_is_reported(tmp_path, monkeypatch, capsys):
+  moved = mirrored("OCA.1", "SK Electlink", "https://oca.example/ai-rider/")
+  report = fetch(tmp_path, monkeypatch, [mirrored("OCA.1"), mirrored("OCA.2")],
+                 [moved, mirrored("OCA.2")])
+  assert ("| OCA.1 | KEVIT CSMS | KEVIT → SK Electlink "
+          "| https://oca.example/kevit/ → https://oca.example/ai-rider/ |") in report
+  assert "OCA.2" not in report
+  assert "OCA.1: KEVIT" in capsys.readouterr().out
+
+
+def test_a_link_change_alone_is_reported(tmp_path, monkeypatch):
+  report = fetch(tmp_path, monkeypatch, [mirrored("OCA.1")], [mirrored("OCA.1", link="")])
+  assert "| OCA.1 | KEVIT CSMS | KEVIT | https://oca.example/kevit/ → — |" in report
+
+
+def test_a_removal_hidden_by_a_new_certificate_is_reported(tmp_path, monkeypatch):
+  """The row count is unchanged, so the shrink guard lets it through."""
+  report = fetch(tmp_path, monkeypatch, [mirrored("OCA.1")], [mirrored("OCA.2")])
+  assert "no longer in the registry" in report
+  assert "| OCA.1 | KEVIT CSMS | KEVIT |" in report
+
+
+def test_new_certificates_alone_report_no_change(tmp_path, monkeypatch):
+  report = fetch(tmp_path, monkeypatch, [mirrored("OCA.1")],
+                 [mirrored("OCA.1"), mirrored("OCA.2")])
+  assert "No existing certificate changed company or link" in report
+  assert "|" not in report
+
+
+def test_conflicting_duplicates_are_reported_and_the_first_is_kept(tmp_path, monkeypatch, capsys):
+  report = fetch(tmp_path, monkeypatch, [mirrored("OCA.1")],
+                 [mirrored("OCA.1"), mirrored("OCA.1", "Other Co")])
+  assert "| OCA.1 | company | KEVIT | Other Co |" in report
+  assert "changed." not in report
+  assert "OCA.1 is listed more than once" in capsys.readouterr().out
+  assert [r["company"] for r in csms.read_csv(str(tmp_path / "certs.csv"))] == ["KEVIT"]
+
+
+def test_a_verbatim_repeat_is_dropped_without_a_report(tmp_path, monkeypatch):
+  report = fetch(tmp_path, monkeypatch, [mirrored("OCA.1")],
+                 [mirrored("OCA.1"), mirrored("OCA.1")])
+  assert "No existing certificate changed" in report
+  assert len(csms.read_csv(str(tmp_path / "certs.csv"))) == 1
+
+
+def oca_item(company, link, product):
+  return {"certificate": {"text": "OCA.1", "file": {"url": ""}}, "company": {"text": company},
+          "company_link": link, "product_designation": product,
+          "date_of_registration": "", "product_type": "CSMS"}
+
+
+def test_registry_values_with_special_characters_stay_in_their_cells(tmp_path, monkeypatch):
+  """Both mirrors: the first fetch writes the escaped values the second one reads back."""
+  out, report = tmp_path / "certs.csv", tmp_path / "report.md"
+  for item in (oca_item("A|B\nCo", "https://oca.example/a|b", "C|SMS"),
+               oca_item("D|E", "https://oca.example/d|e", "C|SMS")):
+    monkeypatch.setattr(csms, "post_json_cached",
+                        lambda url, payload, item=item: {"pages": 1, "items": [item]})
+    monkeypatch.setattr("sys.argv", ["csms.py", "fetch", "--out", str(out),
+                                     "--min-rows", "1", "--report", str(report)])
+    csms.main()
+  line = next(l for l in report.read_text(encoding="utf-8").splitlines() if "OCA.1" in l)
+  assert line == (r"| OCA.1 | C\|SMS | A\|B Co → D\|E "
+                  r"| https://oca.example/a\|b → https://oca.example/d\|e |")
+
+
+def test_the_committed_mirror_is_unique_and_safe_in_a_table():
+  rows = csms.read_csv(csms.CERTS_PATH)
+  numbers = [r["certificate_no"] for r in rows]
+  assert len(numbers) == len(set(numbers))
+  # Re-cleaning an escaped value escapes it again, so undo the escape first.
+  assert all(csms.clean(v.replace(r"\|", "|")) == v for r in rows for v in r.values())
+
+
+def test_an_unreadable_date_stays_in_its_cell():
+  assert csms.parse_oca_date("soon | later\n") == r"soon \| later"
+  assert csms.parse_oca_date("July 18th 2023") == "2023-07-18"
+
+
+@pytest.mark.parametrize("failing", ["report.md", "certs.csv"])
+def test_a_failed_write_keeps_the_previous_mirror_and_leaves_no_report(
+    tmp_path, monkeypatch, failing):
+  fetch(tmp_path, monkeypatch, [], [mirrored("OCA.1")])
+  out, report = tmp_path / "certs.csv", tmp_path / "report.md"
+  before = out.read_bytes()
+  report.unlink()
+  write_atomic = csms.write_atomic
+
+  def refuse(path, text):
+    if path.endswith(failing):
+      raise OSError("disk full")
+    write_atomic(path, text)
+
+  monkeypatch.setattr(csms, "write_atomic", refuse)
+  monkeypatch.setattr(csms, "fetch_certificates", lambda product_type: [mirrored("OCA.2")])
+  with pytest.raises(OSError, match="disk full"):
+    csms.main()
+  assert out.read_bytes() == before
+  assert not report.exists()
+
+
+def test_a_failed_report_clean_up_does_not_hide_the_write_failure(tmp_path, monkeypatch):
+  fetch(tmp_path, monkeypatch, [], [mirrored("OCA.1")])
+  report = tmp_path / "report.md"
+  write_atomic = csms.write_atomic
+
+  def refuse(path, text):
+    if path.endswith("certs.csv"):
+      report.unlink()  # already gone when the handler tries to remove it
+      raise OSError("disk full")
+    write_atomic(path, text)
+
+  monkeypatch.setattr(csms, "write_atomic", refuse)
+  with pytest.raises(OSError, match="disk full"):
+    csms.main()

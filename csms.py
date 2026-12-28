@@ -24,6 +24,7 @@ Run `python csms.py <stage> --help` for stage options.
 """
 
 import argparse
+import contextlib
 import csv
 import hashlib
 import io
@@ -357,13 +358,13 @@ _MONTHS = {m: i for i, m in enumerate(
 
 
 def parse_oca_date(text):
-  """Convert an OCA date ("July 18th 2023") to ISO, or return it unchanged."""
+  """Convert an OCA date ("July 18th 2023") to ISO, or return it cleaned but unconverted."""
   m = _ORDINAL_DATE_RE.match((text or "").strip())
   if not m:
-    return (text or "").strip()
+    return clean(text)
   month = _MONTHS.get(m.group(1).lower())
   if not month:
-    return text.strip()
+    return clean(text)
   return f"{m.group(3)}-{month:02d}-{int(m.group(2)):02d}"
 
 
@@ -375,8 +376,12 @@ def clean(text):
 # --- Stage 1: fetch ----------------------------------------------------------
 
 def fetch_certificates(product_type):
-  """Return every OCA certificate of a product type, normalised and deduplicated."""
-  rows, seen, page, pages = [], set(), 1, 1
+  """Return every OCA certificate of a product type, normalised.
+
+  Every value goes through `clean`, so it is safe in a table cell. A number
+  listed twice is returned twice: `unique_certificates` decides.
+  """
+  rows, page, pages = [], 1, 1
 
   while page <= pages:
     payload = {
@@ -398,9 +403,8 @@ def fetch_certificates(product_type):
     for item in body.get("items") or []:
       certificate = item.get("certificate") or {}
       number = clean(certificate.get("text"))
-      if not number or number in seen:
+      if not number:
         continue
-      seen.add(number)
       rows.append({
         "certificate_no": number,
         "company": clean((item.get("company") or {}).get("text")),
@@ -421,15 +425,93 @@ def fetch_certificates(product_type):
   return rows
 
 
+def unique_certificates(rows):
+  """`(unique, conflicts)`: one row per certificate number, the first one listed.
+
+  A verbatim repeat (a page boundary that moved during the sweep) is dropped.
+  Rows that share a number and differ are a registry problem: `conflicts` holds
+  a `(kept, ignored)` pair for each, so that the choice is reported, not silent.
+  """
+  kept, conflicts = {}, []
+  for row in rows:
+    first = kept.setdefault(row["certificate_no"], row)
+    if row != first and (first, row) not in conflicts:
+      conflicts.append((first, row))
+  return list(kept.values()), conflicts
+
+
+def certificate_changes(previous, rows):
+  """What happened to the certificates `previous` already listed.
+
+  Returns `(changed, removed)`: `changed` holds an `(old, new)` pair for each
+  certificate number whose company or participant link differs, `removed` the old
+  rows whose number is gone. New certificates are the routine case and are left
+  out. The row-count guard of `cmd_fetch` cannot see either: a transfer keeps the
+  count, and new certificates hide a removal. Both lists hold one row per number
+  (`unique_certificates`).
+  """
+  current = {r["certificate_no"]: r for r in rows}
+  changed, removed = [], []
+  for old in sorted(previous, key=lambda r: r["certificate_no"]):
+    new = current.get(old["certificate_no"])
+    if new is None:
+      removed.append(old)
+    elif any(old[k] != new[k] for k in ("company", "company_link")):
+      changed.append((old, new))
+  return changed, removed
+
+
+def certificate_report(changed, removed, conflicts=()):
+  """`certificate_changes` and the conflicting duplicates as Markdown, for the refresh PR.
+
+  Cells are not escaped here: both mirrors hold values `clean` already escaped.
+  """
+  lines = ["# OCA certificate changes", ""]
+  if not changed and not removed and not conflicts:
+    return "\n".join(lines + ["No existing certificate changed company or link, "
+                              "and none was removed.", ""])
+
+  def moved(old, new):
+    return old or "—" if old == new else f"{old or '—'} → {new or '—'}"
+
+  if changed:
+    lines += ["Existing certificates whose company or participant link changed. Check that",
+              "the new link belongs to the new company.", "",
+              "| Certificate | Product | Company | Participant link |",
+              "| --- | --- | --- | --- |"]
+    lines += [f"| {new['certificate_no']} | {new['product_designation']} "
+              f"| {moved(old['company'], new['company'])} "
+              f"| {moved(old['company_link'], new['company_link'])} |"
+              for old, new in changed]
+    lines.append("")
+  if removed:
+    lines += ["Certificates no longer in the registry.", "",
+              "| Certificate | Product | Company |", "| --- | --- | --- |"]
+    lines += [f"| {old['certificate_no']} | {old['product_designation']} | {old['company']} |"
+              for old in removed]
+    lines.append("")
+  if conflicts:
+    lines += ["Numbers the registry lists more than once with different values. The mirror",
+              "keeps the first row.", "",
+              "| Certificate | Field | Kept | Ignored |", "| --- | --- | --- | --- |"]
+    lines += [f"| {kept['certificate_no']} | {field} | {kept[field] or '—'} "
+              f"| {ignored[field] or '—'} |"
+              for kept, ignored in conflicts for field in CERT_FIELDS
+              if kept[field] != ignored[field]]
+    lines.append("")
+  return "\n".join(lines)
+
+
 def cmd_fetch(args):
   """Mirror the OCA certificate registry into a CSV."""
-  rows = fetch_certificates(args.product_type)
+  rows, conflicts = unique_certificates(fetch_certificates(args.product_type))
   rows.sort(key=lambda r: (r["company"].lower(), r["product_designation"].lower(),
                            r["certificate_no"]))
 
   # Guard before writing, not after: a scrape of an undocumented endpoint that
   # comes back short must not reach the file, let alone the render that follows.
-  previous = len(read_csv(args.out, quiet=True))
+  mirrored, _ = unique_certificates(read_csv(args.out, quiet=True))
+  previous = len(mirrored)
   if len(rows) < args.min_rows:
     raise SystemExit(f"Only {len(rows)} certificates fetched (expected at least "
                      f"{args.min_rows}) — refusing to overwrite {args.out}.")
@@ -441,7 +523,31 @@ def cmd_fetch(args):
   writer = csv.DictWriter(buffer, fieldnames=CERT_FIELDS)
   writer.writeheader()
   writer.writerows(rows)
-  write_atomic(args.out, buffer.getvalue())
+
+  # Informational: the registry does transfer certificates between companies.
+  changed, removed = certificate_changes(mirrored, rows)
+  # The report goes first: when it cannot be written, the previous mirror stays,
+  # and the next run still has it to compare with. When the mirror cannot be
+  # written, the report goes too, since it would describe a change not made.
+  if args.report:
+    write_atomic(args.report, certificate_report(changed, removed, conflicts))
+  try:
+    write_atomic(args.out, buffer.getvalue())
+  except BaseException:
+    if args.report:
+      # A failed clean-up must not hide why the mirror could not be written.
+      with contextlib.suppress(OSError):
+        os.unlink(args.report)
+    raise
+
+  for old, new in changed:
+    print(f"⚠️  {new['certificate_no']}: {old['company']} ({old['company_link'] or 'no link'}) "
+          f"-> {new['company']} ({new['company_link'] or 'no link'})")
+  for old in removed:
+    print(f"⚠️  {old['certificate_no']} ({old['company']}) is no longer in the registry")
+  for kept, _ in conflicts:
+    print(f"⚠️  {kept['certificate_no']} is listed more than once with different values "
+          f"— keeping the first row")
 
   unresolved = unresolved_tokens(rows)
   if unresolved:
@@ -1096,6 +1202,9 @@ def main():
                        help="Refuse to write fewer rows than this (default: 250).")
   p_fetch.add_argument("--allow-shrink", action="store_true",
                        help="Allow the mirror to contain fewer rows than before.")
+  p_fetch.add_argument("--report",
+                       help="Also write a Markdown report of the existing certificates "
+                            "that changed company or link, or were removed.")
   p_fetch.set_defaults(func=cmd_fetch)
 
   p_render = sub.add_parser("render", help="Render the CSMS directory and feature annex.")
