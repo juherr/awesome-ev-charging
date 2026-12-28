@@ -3,12 +3,20 @@
     "csms": {
       "file": "csms.json",
       "inputs": {
-        "csms-certificates.csv": "87080e32e9a52a85be404c1a2852a56b4d23648d922d4609630bf4dc1e348c3a",
+        "csms-certificates.csv": "da70b284072505ac176581c6f027b2250e3d4dfb3aea133915c44f63a82f614c",
         "csms-features.csv": "360104130e2ad998e0c41a20dee46a906467d22423967c38ef2649ffa3746d33",
         "csms.csv": "9182511ff9fcfa6c9f5e5757c460240fe812a1b0c9c5190d7c4d105fd573f40c"
       },
-      "records": 287,
-      "sha256": "54a084ef1b03e04da359c8f4e65fbb8ca917a290a73003146b4cf21665f59ff7"
+      "records": 294,
+      "sha256": "669141ab53b53571609b2d4294fe6ce860e7644b4ad5a62776950d9bc271976c"
+    },
+    "projects": {
+      "file": "projects.json",
+      "inputs": {
+        "repos.enriched.csv": "dda5d93c9f9b73116d31b7807ebb7984e83c5d225201d8330a06035b11335088"
+      },
+      "records": 651,
+      "sha256": "68e686951e73b4157a67a14cc76a346f196b593d5ef760a81d03bbe3ee50aa0e"
     }
   },
   "schema_version": "1.0"
