@@ -40,7 +40,9 @@ A carefully curated list of specifications, tools, and resources for electric ve
   - [OSCP](#oscp)
   - [Other](#other)
   - [Uncategorized](#uncategorized)
-- [Open Data](#open-data)
+- [Open Data & Data APIs](#open-data--data-apis)
+  - [Open datasets and statistics](#open-datasets-and-statistics)
+  - [Data APIs](#data-apis)
 <!-- END GENERATED TOC -->
 
 The diagram below places each protocol on the link it covers, from the vehicle to the roaming partners and the grid.
@@ -407,6 +409,16 @@ The generated ISO 15118 category distinguishes communication stacks, EVCC/SECC s
 
 ## Testing & Conformance
 
+A simulator plays one side of the exchange, a test tool judges the other side, and only an official programme certifies. Most of these tools are in the generated listing below, where each protocol has its own groups.
+
+| Purpose                                                   | Where to look                                                                           |
+| --------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Simulate a charge point, a CSMS or a roaming partner      | Simulator groups of OCPP, OCPI and ISO 15118                                            |
+| Inspect, decode or validate messages                      | Message inspection groups of OCPP and ISO 15118                                         |
+| Run functional, conformance or interoperability scenarios | Testing & conformance groups, and Inspection and developer tests below for hosted tools |
+| Test security                                             | Security testing group of ISO 15118, and Security, metering and data models below       |
+| Obtain an official certification or approval              | Certification and interoperability below                                                |
+
 ### Charge point and CSMS simulators
 
 Charge-point simulators emulate the charger to exercise a CSMS; CSMS simulators emulate the backend to exercise a charger. In the existing Simulator groups, SAP's charging-stations simulator emulates charge points, PlugSecure's simulator lab supports both roles, and the historical brunoluiz/ocpp-server-tool emulates an OCPP 1.5 central system. These roles differ from a deployable production backend. A protocol library such as IZIVIA/ocpp-toolkit remains a library even when used to build tests.
@@ -415,7 +427,11 @@ Charge-point simulators emulate the charger to exercise a CSMS; CSMS simulators 
 
 Message inspection groups contain OCPP DebugKit, CheckOCPP, dsV2Gshark and trace decoders. They help inspect, validate or replay exchanges; a valid trace does not demonstrate complete protocol conformance. Testing & conformance groups contain developer test suites such as tzi-OCTT, whose name does not establish OCA recognition, while Security testing groups cover fuzzing, packet injection and related research. These labels describe the tool's purpose, not an official approval.
 
+- [EVtivity Lab](https://lab.evtivity.com) - Free hosted tool that tests a real charge point over OCPP-J 1.6, 2.0.1 and 2.1: the charger connects by WebSocket, guided steps cover the actions at the charger, and the run ends in a PDF report. No account; the service is closed source, and [each test case is documented](https://evtivity.com/docs/conformance/charging-station-ocpp21). Not an OCA certification.
+
 ### Certification and interoperability
+
+This section only lists official certification and conformance programmes, run by the organisation that maintains the protocol or by a recognised industry association. An independent test tool, free or commercial, belongs to the previous section: its report is not a certification.
 
 - [OCA testing and certification FAQ](https://openchargealliance.org/faq/) - Explains OCTT and the official OCPP certification process through designated laboratories; passing developer tests or running OCTT independently does not grant certification.
 - [CharIN conformance testing](https://www.charin.global/technology/charin-conformance-testing/) - Describes the association's conformance program and its defined scope, distinct from community ISO 15118 test utilities.
@@ -429,7 +445,7 @@ Security & PKI remains a cross-cutting concern: protocol-specific security tools
 
 Metering & Billing uses the existing Eichrecht and OCPI categories: OCMF and signed-meter-value verification address measurement evidence; CDRs and tariffs address roaming and billing data. Verifying a signature is not a complete Eichrecht assessment, and a CDR is not a signed meter reading, although an OCPI CDR can carry one: the Eichrecht specification section traces the chain from meter to CDR.
 
-Data models & identifiers groups OECS charger-model schemas, French IRVE data schemas, DATEX II libraries and mobility identifier tools. OECS is a community schema, not a formal IEC/ISO standard. Reference datasets remain under Analytics & data, avoiding a separate category for each data source.
+Data models & identifiers groups OECS charger-model schemas, French IRVE data schemas, DATEX II libraries and mobility identifier tools. OECS is a community schema, not a formal IEC/ISO standard. Software that collects or analyses charging data stays under Analytics & data; datasets and data APIs are listed under Open Data & Data APIs.
 
 ## Tools and Resources
 
@@ -588,7 +604,9 @@ This list features actively maintained, curated projects. Dormant, archived, or 
 - [juherr/open-ocpp-tck](https://github.com/juherr/open-ocpp-tck) - An open-source OCPP conformance testing toolkit that validates CSMS implementations using 80 OCA-certified test scenarios with wire-level frame assertions and pluggable drivers (OCPP 1.6, 2.0.1 · TypeScript · ⭐ 6).
 - [ChargePi/chargeflow](https://github.com/ChargePi/chargeflow) - A CLI tool for validating OCPP 1.6, 2.0.1, and 2.1 JSON messages against specification schemas and vendor-specific extensions (OCPP 1.6, 2.0.1, 2.1 · Go · ⭐ 4).
 - [road-labs/ocpp-trace-replayer](https://github.com/road-labs/ocpp-trace-replayer) - CLI tool for replaying recorded OCPP protocol traces against a backend endpoint to validate behavior (OCPP 1.5, 1.6, 2.0.1, 2.1 · Go · ⭐ 3).
+- [evcorehq/octane](https://github.com/evcorehq/octane) - Go command-line tool that emulates a charging station to test a CSMS against OCPP 1.6J, 2.0.1 and 2.1, with spec-referenced test stories, a terminal interface, a GitHub Action and JUnit, HTML and JSON reports (OCPP 1.6, 2.0.1, 2.1 · Go · ⭐ 2).
 - [otfabric/ocpp-interop](https://github.com/otfabric/ocpp-interop) - Docker-based OCPP 1.6J, 2.0.1 and 2.1 interoperability testbed wrapping independent OCPP implementations behind a shared container contract for cross-testing in both roles including TLS/mTLS security profiles (OCPP 1.6, 2.0.1, 2.1 · Go · ⭐ 1).
+- [abkulakli/ocpp-test-suite](https://github.com/abkulakli/ocpp-test-suite) - A test suite that validates OCPP 1.6, 2.0.1, and 2.1 CSMS implementations through YAML test scenarios executed via pluggable simulator adapters (OCPP 1.6, 2.0.1, 2.1 · Python · ⭐ 1).
 - [eliodecolli/ocpp-test-cases](https://github.com/eliodecolli/ocpp-test-cases) - AI-generated test cases for validating OCPP 2.0.1 protocol implementations, covering Transactions, Authorization, and Provision modules (OCPP 2.0.1 · Python · ⭐ 1).
 
 <a id="ocpp-misc"></a>
@@ -948,20 +966,31 @@ This list features actively maintained, curated projects. Dormant, archived, or 
 
 <!-- END GENERATED PROJECTS -->
 
-## Open Data
+<a id="open-data"></a>
 
-Datasets and data APIs about EV charging. Where a project also publishes its code, the repository appears in the generated listing above.
+## Open Data & Data APIs
+
+Free access is not open data: a dataset is open when its licence allows reuse and redistribution, while an API can be free to call and still restrict what you do with the answers. Each entry states its licence or terms, and what the data covers: static infrastructure, live availability, charging prices paid by drivers, or network fees paid by site operators. Software repositories stay in the generated listing above.
+
+### Open datasets and statistics
+
+Files published under an open licence, from a primary source or derived from one.
 
 - [EV charging grid tariffs](https://github.com/ultratechai/ev-grid-tariffs) - Electricity grid fees for EV charging sites from 22 network companies in Finland and the Netherlands (base, power and energy price, minimum billed power, how the peak is measured), with a link to each price list, in CSV and JSON, under CC BY 4.0.
 - [LiveChargeMap open statistics](https://livechargemap.com/stats) - Daily statistics on the share of public charge points reporting live availability status, by country and operator, in JSON and CSV, under CC BY 4.0 with the credit "LiveChargeMap".
+
+### Data APIs
+
+Hosted APIs, open or commercial. Reuse follows the terms of each service and of its sources.
+
 - [Open Charge Map API](https://openchargemap.org/develop/api) - Global crowdsourced registry of charging locations with a free REST API (key required); user-contributed data under CC BY 4.0, imported data under each provider's terms.
-- [Open IDRO Directory API](https://idro.juherr.dev/docs) - Read-only API over CPO and eMSP e-mobility identifiers aggregated from national IDRO registries, with per-source provenance; reuse terms vary by source.
+- [Open IDRO Directory API](https://idro.juherr.dev/docs) - Read-only API over CPO and eMSP e-mobility identifiers aggregated from national IDRO registries, with per-source provenance; reuse terms vary by source. Run by the maintainer of this list.
 
 ## Contributing
 
 Contributions are welcome! If you know of a tool or resource that is not on the list, please feel free to add it.
 
-The list targets developers: open-source projects, tools, libraries, protocol implementations, specifications and other public technical resources. Consumer charging apps, eMSP subscriptions, payment services and marketing-only product pages are out of scope unless they are open source or offer a meaningful technical resource — see [the scope](CONTRIBUTING.md#scope) for details.
+The list targets developers: open-source projects, tools, libraries, protocol implementations, specifications and other public technical resources. Commercial products and paid APIs are welcome when they have a real technical use and public documentation. Consumer charging apps, eMSP subscriptions, payment services and marketing-only product pages are out of scope unless they are open source or offer a meaningful technical resource — see [the scope](CONTRIBUTING.md#scope) and the [editorial policy](CONTRIBUTING.md#editorial-policy) for details.
 
 The easiest way to contribute is to [open an issue](https://github.com/juherr/awesome-ev-charging/issues/new/choose) using the "Add a link" template.
 
