@@ -26,7 +26,7 @@ def rendered_descriptions():
   """{full_name: description} as `render` would print them, overrides applied."""
   with open(ROOT / "classifications.csv", encoding="utf-8", newline="") as f:
     rows = [pipeline._apply_overrides(dict(row)) for row in csv.DictReader(f)]
-  excluded = {name.lower() for name in pipeline.EXCLUDED_REPOS}
+  excluded = pipeline.unlisted_repos()
   return {row["full_name"]: row["description"] for row in rows
           if row["full_name"].lower() not in excluded}
 
@@ -66,9 +66,16 @@ def test_a_hand_listed_repository_is_not_listed_twice():
   and awesome-lint rejects a duplicate link."""
   repos = hand_listed_repos((ROOT / "README.md").read_text(encoding="utf-8"))
   assert repos, "no hand-listed repository was found"
-  excluded = {name.lower() for name in pipeline.EXCLUDED_REPOS}
-  missing = sorted(name for name in repos if name.lower() not in excluded)
-  assert missing == [], "add each of these to EXCLUDED_REPOS in pipeline.py"
+  listed = {name.lower() for name in repos} - {pipeline.SELF_REPO.lower()}
+  declared = {name.lower() for name in pipeline.HAND_LISTED_REPOS}
+  assert sorted(listed - declared) == [], "add each of these to HAND_LISTED_REPOS in pipeline.py"
+  assert sorted(declared - listed) == [], (
+    "the README no longer lists these by hand: drop them from HAND_LISTED_REPOS")
+
+
+def test_a_repository_is_either_unwanted_or_hand_listed():
+  unwanted = {name.lower() for name in pipeline.EXCLUDED_REPOS}
+  assert unwanted & {name.lower() for name in pipeline.HAND_LISTED_REPOS} == set()
 
 
 def test_hand_listed_repos_reads_deep_links_and_ignores_the_generated_block():

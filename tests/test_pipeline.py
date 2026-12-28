@@ -2178,6 +2178,33 @@ def test_ingest_keeps_the_previous_csv_when_a_codeberg_repo_is_unreadable(tmp_pa
     assert out.read_text(encoding="utf-8") == "previous run\n"
 
 
+@pytest.mark.parametrize("answer, written", [
+    # Resolved: found by topic under its new name, it is still skipped.
+    (FakeJsonResponse(200, {"full_name": "New/dataset"}), ["acme/charger"]),
+    # Unresolved: only the listed name can be skipped, and the run says so.
+    (FakeResponse(503), ["New/dataset", "acme/charger"]),
+])
+def test_ingest_skips_the_current_name_of_a_hand_listed_repo(
+        tmp_path, monkeypatch, capsys, answer, written):
+    monkeypatch.setattr(pipeline, "CACHE_DIR", str(tmp_path))
+    monkeypatch.setattr(pipeline, "STARRED_USERS", set())
+    monkeypatch.setattr(pipeline, "CODEBERG_REPOS", set())
+    monkeypatch.setattr(pipeline, "HAND_LISTED_REPOS", {"old/data"})
+    monkeypatch.setattr(pipeline, "collect_candidates", lambda headers: {
+        name.lower(): {"full_name": name, "sources": {"topic"}, "matched_topics": set()}
+        for name in ("New/dataset", "acme/charger")})
+    answers = {"old/data": answer,
+               **{name: FakeJsonResponse(200, {"full_name": name})
+                  for name in ("New/dataset", "acme/charger")}}
+    monkeypatch.setattr(pipeline.requests, "get",
+                        lambda url, **k: answers[url.split("/repos/")[1]])
+    out = tmp_path / "repos.csv"
+    pipeline.ingest(pipeline.argparse.Namespace(token=None, out=str(out)))
+    with open(out, encoding="utf-8", newline="") as f:
+        assert sorted(r["full_name"] for r in csv.DictReader(f)) == written
+    assert ("::warning::old/data" in capsys.readouterr().out) == (len(written) == 2)
+
+
 def test_a_codeberg_repo_is_promoted_to_the_selection():
     """A GitHub Stars list cannot hold a Codeberg repo, so listing it in
     CODEBERG_REPOS is the curation itself."""

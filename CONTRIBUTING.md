@@ -159,9 +159,10 @@ generated listing. Add it by hand to the README section it belongs to, outside t
 - A CSMS goes to the [CSMS catalogue](#adding-or-correcting-a-csms-entry) instead.
 
 If the entry links a GitHub repository, or a file or release inside one, also add
-that repository to `EXCLUDED_REPOS` in `pipeline.py`. `ingest` reads every GitHub
+that repository to `HAND_LISTED_REPOS` in `pipeline.py`. `ingest` reads every GitHub
 link of the README and would otherwise list it a second time;
-`tests/test_editorial_policy.py` checks it. Run `npx markdownlint-cli2` before you
+`tests/test_editorial_policy.py` checks it, and the weekly discovery report says
+when the repository is renamed or deleted. Run `npx markdownlint-cli2` before you
 push; the pull request checks run `awesome-lint`.
 
 ### Where the data lives

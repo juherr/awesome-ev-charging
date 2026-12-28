@@ -15,6 +15,8 @@ It does:
   repository is compared under its current name;
 - give each candidate one status against the catalogue, and keep which sources
   link it;
+- look up every repository the README lists by hand, linked by a source or not,
+  and report those renamed or deleted;
 - write one report, the same bytes for the same inputs;
 - with `--issue-body` and `--workflow-url`, also write the body of the rolling
   issue (see [Workflow and artifact](#workflow-and-artifact)).
@@ -41,7 +43,7 @@ python discovery.py --sources discovery-sources.toml --report <path> [--token T]
 Run it from the repository root: it reads the catalogue files from the current
 directory. Without `--token`, GitHub's unauthenticated rate limit applies, and
 every source repository costs two API requests (its README and its lookup) and
-every linked repository one (cached for the usual TTL in `cache_github/`).
+every linked or hand-listed repository one (cached for the usual TTL in `cache_github/`).
 
 | Exit code | Meaning |
 | --- | --- |
@@ -104,7 +106,7 @@ links it (the list's own words about it).
 
 The catalogue is, for repositories: the keys of `classifications.csv`, the
 repositories linked in `README.md`, `legacy-projects.md` and `csms.md`,
-`ADDITIONAL_REPOS` and `CODEBERG_REPOS`. For other URLs: every URL in those
+`ADDITIONAL_REPOS`, `CODEBERG_REPOS` and `HAND_LISTED_REPOS`. For other URLs: every URL in those
 three Markdown files, plus the Codeberg page of each `CODEBERG_REPOS` entry.
 
 Each linked repository is looked up (`GET /repos/{owner}/{name}`), which
@@ -131,13 +133,43 @@ sources. The first matching rule gives the status:
    only the current name: a repository that would be `new` has its related
    tracked names (same short name, another owner) looked up too, and one that
    resolves to it makes it `changed`, stale in the `catalogue`. This only
-   catches a rename or transfer that keeps the short name; a related name
+   catches a rename or transfer that keeps the short name, except for the
+   [hand-listed repositories](#hand-listed-repositories), all looked up anyway;
+   a related name
    whose lookup fails leaves the repository `new`, with that name listed as
    related.
 5. **new** — anything else.
 
 Other URLs are `existing` when their normalized form is in the catalogue,
 `new` otherwise.
+
+## Hand-listed repositories
+
+`HAND_LISTED_REPOS` in `pipeline.py` names the repositories a hand-authored
+section of `README.md` lists. `ingest` skips them, so nothing else would notice
+that one moved. Each run looks them all up, even when no source links them, and
+reports a name that:
+
+- resolves to another one (`now <owner/name>`): GitHub redirects the old link
+  only until another repository takes the old name. `ingest` skips the new name
+  too, so the repository is not listed twice in the meantime;
+- is gone or private (`not found`);
+- could not be checked in this run (`lookup failed`).
+
+`now <owner/name>` is where the name redirected when the run looked it up, not
+proof of identity: the repository may have moved again since, and its name may
+belong to another project. Before editing the README and `HAND_LISTED_REPOS`,
+above all from an older report:
+
+1. Open the current README link and note where it redirects now. If that is not
+   the reported name, use the current one or re-run the report.
+2. Check that the destination is still the listed project: its owner, its
+   description and content, and its history.
+3. If in doubt, leave the entry as it is and look for an announcement of the
+   move by the project.
+
+A change of case alone is not reported. A hand-listed repository that a source
+links also gets a status by the rules above, like any other tracked one.
 
 ## Report
 
@@ -148,6 +180,7 @@ bytes and a re-run adds nothing to review. Sections:
 - **Summary**: counts per status for repositories and other URLs, then per
   source.
 - **Failed sources**: name and reason.
+- **Hand-listed repositories to check**: name and problem (see above).
 - **New**: per repository, its canonical link, sources, description, archived
   flag, last push, licence (SPDX id), related tracked projects (tracked
   repositories with the same name under another owner, a possible duplicate)
@@ -174,8 +207,8 @@ external lists ». Its body, written by `discovery.py --issue-body <path>
 to the workflow (each run's `discovery-report` artifact holds the full
 report), then the report. Nothing in it is specific to a run, so an unchanged
 report gives an unchanged body. When the report is longer than GitHub's
-65,536 characters, the body keeps the summary and the `New`, `Changed` and
-`Unavailable` sections, whole while they fit, cut on a line boundary
+65,536 characters, the body keeps the summary and the `Hand-listed
+repositories to check`, `New`, `Changed` and `Unavailable` sections, whole while they fit, cut on a line boundary
 otherwise, and ends with a line pointing at the workflow's artifacts for the
 full report.
 
@@ -200,6 +233,9 @@ the bot pings no one and links no other issue. The job's token holds
 | `unavailable`, `not found` or `lookup failed` | Nothing to add; re-run later for `lookup failed` |
 | `excluded` | Nothing to do: the earlier decision stands |
 | `existing` | Nothing to do |
+| Hand-listed, `now <owner/name>` | [Check the destination again](#hand-listed-repositories), then update the README link and `HAND_LISTED_REPOS` to its current name |
+| Hand-listed, `not found` | Replace or remove the README entry, and update `HAND_LISTED_REPOS` |
+| Hand-listed, `lookup failed` | Nothing to do now; check again at the next run |
 | Failed source | Check the entry of `discovery-sources.toml`; remove a source that is gone for good |
 
 ## Deviations from issue #120
