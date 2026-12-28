@@ -38,6 +38,10 @@ on:
         description: "With restamp: buckets to re-ask, ';'-separated (e.g. OCPP > Misc; iso15118 > Misc)"
         type: string
         default: ""
+      max_llm_calls:
+        description: "Bound the paid classifier calls (0 = cache only, empty = no limit)"
+        type: string
+        default: ""
 
 # One refresh at a time; a new run cancels an in-flight one.
 concurrency:
@@ -94,9 +98,11 @@ jobs:
           # Through env, never interpolated into the script: the input is free text.
           RESTAMP: ${{ inputs.restamp }}
           REASK_CATEGORIES: ${{ inputs.reask_categories }}
+          MAX_LLM_CALLS: ${{ inputs.max_llm_calls }}
         run: |
           args=()
           if [ "$RESTAMP" = "true" ]; then args+=(--restamp); fi
+          if [ -n "$MAX_LLM_CALLS" ]; then args+=(--max-llm-calls "$MAX_LLM_CALLS"); fi
           # A re-ask without --restamp is left for argparse to reject.
           IFS=';' read -ra buckets <<< "$REASK_CATEGORIES"
           for bucket in "${buckets[@]}"; do
@@ -183,9 +189,8 @@ jobs:
       # It also writes a Markdown report, before any failure, which the next
       # steps put in the job summary and the PR body. The baseline
       # data/projects.json adds selection / dormant / to_refine movements to
-      # it; until one is committed (#98) the report says they were not
-      # reported, so the flag is only passed when HEAD holds the file and
-      # `git show` can read it. The movements are informational: a baseline
+      # it. Without one the report says they were not reported, so the flag
+      # is only passed when HEAD holds the file and `git show` can read it. The movements are informational: a baseline
       # that cannot be read from HEAD is a warning and the run goes on
       # without the flag; a missing fresh export or an unreadable file is a
       # warning and a report line. None of them is ever a failure.

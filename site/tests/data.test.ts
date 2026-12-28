@@ -61,11 +61,11 @@ describe('loadData', () => {
     expect(data.manifest.payloads.projects?.records).toBe(data.projects.length);
   });
 
-  it('points at issue #98 when projects.json is missing', () => {
+  it('says how to render projects.json when it is missing', () => {
     const dir = copyFixture();
     rmSync(join(dir, 'projects.json'));
     expect(() => load(dir)).toThrow(DataError);
-    expect(() => load(dir)).toThrow(/projects\.json.*#98|#98.*projects\.json/s);
+    expect(() => load(dir)).toThrow(/projects\.json not found.*pipeline\.py render --export-dir/s);
     expect(() => load(dir)).toThrow(/AEC_DATA_DIR/);
   });
 

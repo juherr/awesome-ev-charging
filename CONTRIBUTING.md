@@ -508,13 +508,11 @@ could fix is listed as an exact `(file, target)` pair in
 - ✅ Of the data files, only commit `classifications.csv`, `csms.csv` and
   `csms-features.csv` (plus the generated `README.md`, `legacy-projects.md`,
   `csms-certificates.csv`, `csms.md` and `csms-features.md`). A CSMS change also
-  commits `data/csms.json` and `data/manifest.json`. Leave `data/projects.json`
-  out: it is not published yet
-  ([#98](https://github.com/juherr/awesome-ev-charging/issues/98)). If you ran
-  `pipeline.py render --export-dir data` before, `data/manifest.json` also has a
-  `projects` entry, which fails the tests without its file. Delete your local
-  `data/projects.json`, run `git restore data/manifest.json`, then the CSMS render
-  again.
+  commits `data/csms.json` and `data/manifest.json`; a new render of the project
+  listing, `data/projects.json` and `data/manifest.json`. The tests fail when
+  `data/projects.json` disagrees with `README.md` or `legacy-projects.md`, so
+  render them together:
+  `python pipeline.py render --readme README.md --export-dir data`.
 - ✅ Don't pass `--refresh` if you want to keep manual edits.
 - ✅ No source, no value — leave curated CSMS cells empty rather than guessing.
 - ✅ An empty cell means *unknown*, never *no*.

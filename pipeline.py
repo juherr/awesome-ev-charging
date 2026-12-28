@@ -1549,8 +1549,8 @@ def curation_movements(base, current):
 def _projects_comparison(args):
   """(movements or None, warning or None) for `--base-projects` / `--projects`.
 
-  A baseline that is absent (none committed yet, issue #98, or no
-  `--base-projects` at all) is expected, and the report says so without a
+  A baseline that is absent (no such file, or no `--base-projects` at all) is
+  expected, and the report says so without a
   warning. A fresh export missing next to a baseline, or a file that is
   present but not an export, is a warning: it points at a broken render, a
   broken baseline or an export schema change. Curation movements are

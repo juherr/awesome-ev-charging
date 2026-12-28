@@ -51,8 +51,8 @@ run = 'python discovery.py --sources discovery-sources.toml --report discovery-r
 
 # --- Static site (site/) -----------------------------------------------------
 # The site reads the JSON export from AEC_DATA_DIR (default ../data, relative to
-# site/). data/projects.json is not published yet (issue #98), so the checks
-# build against the committed fixture in site/fixtures/data/.
+# site/); the checks of the site's code build against the committed fixture in
+# site/fixtures/data/, so a data refresh cannot turn them red.
 
 [tasks.site-install]
 description = "Install the site's npm dependencies (from site/package-lock.json)"
@@ -90,8 +90,7 @@ run = [
 ]
 
 # The same build and link check against the live export (AEC_DATA_DIR, default
-# ../data), so a data refresh PR cannot break the site unnoticed. It fails while
-# data/projects.json is missing; the site workflow only runs it once it exists.
+# ../data), so a data refresh PR cannot break the site unnoticed.
 [tasks.site-check-data]
 description = "Build against data/ (AEC_DATA_DIR, default ../data) and check internal links"
 dir = "site"

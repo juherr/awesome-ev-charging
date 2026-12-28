@@ -1,7 +1,7 @@
 """The site's committed fixture export is a fresh render of its fixture CSV.
 
 `site/fixtures/data/` is what the site's tests and CI build read in place of
-`data/` (where `projects.json` is not published yet, issue #98). It must be
+`data/`, so that a data refresh cannot turn a check of the site's code red. It must be
 the real exporter's output, so a change to the export that the fixture does
 not follow fails here rather than in a site build that happens to still pass.
 Regenerate it with `mise run site-fixture`.

@@ -120,8 +120,6 @@ export interface LoadOptions {
 /** The only schema major version this site renders. */
 export const SCHEMA_MAJOR = 1;
 
-const ISSUE_98 = 'https://github.com/juherr/awesome-ev-charging/issues/98';
-
 /** A data problem that must stop the build, with a message saying what to do. */
 export class DataError extends Error {
   override name = 'DataError';
@@ -255,7 +253,7 @@ export function loadData({ dataDir, schemaDir }: LoadOptions): SiteData {
     dataDir,
     'projects.json',
     'projects.json',
-    ` It is not published in data/ yet (issue #98: ${ISSUE_98}). ` +
+    ' It is written by `python pipeline.py render --export-dir data`. ' +
       'Build against the fixture with AEC_DATA_DIR=fixtures/data, or point ' +
       'AEC_DATA_DIR at a directory that holds a render of the export.',
   );

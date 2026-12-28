@@ -15,11 +15,8 @@ value is already resolved in the committed files.
 | [`data/csms.json`](../data/csms.json) | The CSMS catalogue: OCA-certified and curated products | [`csms.schema.json`](../data/schema/csms.schema.json) |
 | [`data/manifest.json`](../data/manifest.json) | Checksums, record counts and input checksums of the two payloads | — |
 
-`data/projects.json` is **not published yet** (issue #98). It is rendered
-from `repos.enriched.csv`, which only `enrich` produces and which is not
-committed. The monthly refresh workflow writes it, so the first refresh after
-this export landed publishes it. Until then, the projects queries below are
-illustrative and were checked against a fixture render.
+`data/projects.json` is rendered from `repos.enriched.csv`, which only `enrich`
+produces and which is not committed. The monthly refresh workflow regenerates it.
 
 ## How the files are generated
 
@@ -45,11 +42,21 @@ The monthly refresh (`.github/workflows/refresh-metadata.yml`) runs both
 renders and commits `data/` in the same pull request as the Markdown. The test
 suite checks the committed `csms.json` and its manifest entry against a fresh
 export of the committed CSVs and validates it against its schema. The projects
-export is validated on a fixture render; once `data/projects.json` is
-committed, the suite also validates it against its schema, checks that its
-`projects` manifest entry records its SHA-256 and record count (neither may
-exist without the other), and checks that its curation blocks agree with
-`README.md` and `legacy-projects.md`.
+export cannot be re-rendered from committed files, so the suite validates
+`data/projects.json` against its schema, checks that its `projects` manifest
+entry records its SHA-256 and record count, and checks that its curation blocks
+agree with `README.md` and `legacy-projects.md`.
+
+**Provenance limit of `projects.json`.** These checks prove that the committed
+payload is valid, matches its committed manifest, and agrees with the Markdown
+on which repository sits in which block. They do not prove that it is the
+untouched output of a render: an edit of both the payload and its manifest entry
+passes as long as the blocks stay the same. Nor do they prove that the other
+fields (descriptions, protocol versions, categories, stars, ...) match the latest
+enrichment: `repos.enriched.csv` is not committed, so the repository alone cannot
+reproduce them. Those fields rely on the refresh workflow, which renders the JSON
+and the Markdown from one enrichment and runs the classification guard before it
+opens its pull request, and on the exporter's tests, which render fixtures.
 
 ## Unknown is never "no"
 
@@ -194,8 +201,6 @@ A diff of `data/` between two commits therefore shows only real changes.
 }
 ```
 
-The `projects` entry appears once `data/projects.json` is published (#98).
-
 - `file` is relative to `data/`; `sha256` and `records` describe that payload.
 - `inputs` maps each input path, relative to the repository root, to its
   SHA-256. The CSMS inputs are committed, so a consumer can check them. The
@@ -258,7 +263,7 @@ jq -r '.products[]
 jq -r '.payloads.csms.sha256' data/manifest.json; shasum -a 256 data/csms.json
 ```
 
-Illustrative, until `data/projects.json` is published (#98):
+On the project listing:
 
 ```bash
 # The README selection, with the OCPP versions of each OCPP project
