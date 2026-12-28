@@ -163,7 +163,7 @@ generated project listing. Where it goes depends on what it is:
 `resources.csv` is edited by hand, and no script writes it. Keep the rows sorted by
 `id`, then run `mise run resources` (or
 `python pipeline.py resources --export-dir data`): it checks the file and refreshes the
-README blocks and `data/resources.json`, offline and without a token.
+README blocks, `data/resources.json` and `data/project-facts.json`, offline and without a token.
 
 | Column | Meaning |
 | --- | --- |
@@ -171,7 +171,7 @@ README blocks and `data/resources.json`, offline and without a token.
 | `name`, `url` | The title and the link of the README entry |
 | `docs_url` | The public technical documentation |
 | `repo` | `owner/repo`, only when `url` links that GitHub repository: the entry *is* the repository, usually a dataset, and the generated listing skips it |
-| `kind` | The README section: `tool` (Inspection and developer tests), `certification` (an official programme, or the official page that explains one), `dataset` (under an open licence) or `api` |
+| `kind` | The README section: `tool` (Inspection and developer tests), `certification` (an official programme, or the official page that explains one), `dataset` (under an open licence) or `api`. `project` is the exception described below |
 | `categories` | `Main > Sub` labels of `CATEGORY_TREE`, separated by `\|` |
 | `description` | The README text, written as the [editorial policy](#how-descriptions-are-written) asks. Inline Markdown links are allowed |
 | `source_model` | `open_source`, `source_available` (public code without an OSI-approved licence) or `closed_source` |
@@ -187,6 +187,17 @@ from another. **An empty cell means unknown**, so leave it empty rather than gue
 A hosted service and the code behind it are two entries. The Open Charge Map API is a
 row here, and its server, `openchargemap/ocm-system`, stays a project of the generated
 listing. Such a row leaves `repo` empty and cites the repository in `sources`.
+
+A `project` row is not an entry. It adds verified facts to a repository that the
+generated listing already has: fill `repo`, the facts, `sources` and `checked_at`, and
+leave `name`, `url`, `categories`, `description` and `status` empty. Use it when GitHub
+does not detect the licence, or to record a price or a deployment. Read the licence
+file: a public repository is not evidence of an open-source licence.
+
+**The 💲 marker** is derived from `pricing` (`freemium` or `paid`), so never type it in a
+description. It is about the listed resource, not its vendor: free software with a paid
+hosted edition is not marked. A price added to a `project` row reaches the listing at
+its next render.
 
 **Interim categories.** `CATEGORY_TREE` has no testing label for OCPI yet, so ChargerDojo
 and the EVRoaming Test Tool are filed under `OCPI > Misc`. Their purpose shows in `kind`

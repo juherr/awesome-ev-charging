@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/juherr/awesome-ev-charging/blob/main/data/schema/project-facts.schema.json",
+  "title": "Awesome EV Charging project facts",
+  "description": "data/project-facts.json, written by `python pipeline.py resources --export-dir data`. null means unknown, never no.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "project_facts"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "project_facts": {"type": "array", "items": {"$ref": "#/$defs/facts"}}
+  },
+  "$defs": {
+    "url": {"type": "string", "pattern": "^https?://"},
+    "nullableUrl": {"type": ["string", "null"], "pattern": "^https?://"},
+    "license": {
+      "description": "An SPDX identifier, or `proprietary`.",
+      "type": ["string", "null"],
+      "minLength": 1
+    },
+    "facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "project_id", "docs_url", "source_model", "code_license", "data_license",
+        "pricing", "pricing_url", "deployment", "sources", "checked_at"
+      ],
+      "properties": {
+        "project_id": {"description": "The id of a project in projects.json.", "type": "string", "pattern": "^[^/A-Z]+/[^/A-Z]+$"},
+        "docs_url": {"$ref": "#/$defs/nullableUrl"},
+        "source_model": {"enum": ["open_source", "source_available", "closed_source", null]},
+        "code_license": {"$ref": "#/$defs/license"},
+        "data_license": {"$ref": "#/$defs/license"},
+        "pricing": {"enum": ["free", "freemium", "paid", null]},
+        "pricing_url": {"$ref": "#/$defs/nullableUrl"},
+        "deployment": {
+          "type": ["array", "null"],
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"enum": ["hosted", "self_hosted", "local"]}
+        },
+        "sources": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/url"}},
+        "checked_at": {"type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}
+      }
+    }
+  }
+}

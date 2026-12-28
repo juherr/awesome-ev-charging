@@ -13,10 +13,13 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 import pipeline
 import resources
+from export_helpers import render, row
 
 ROOT = pathlib.Path(pipeline.__file__).parent
 README = ROOT / "README.md"
-SCHEMA = json.loads((ROOT / "data/schema/resources.schema.json").read_text(encoding="utf-8"))
+EXPORTS = {"resources": "resources", "project_facts": "project-facts"}
+SCHEMAS = {key: json.loads((ROOT / f"data/schema/{name}.schema.json").read_text(encoding="utf-8"))
+           for key, name in EXPORTS.items()}
 
 TREE = {"OCPP": ["Simulator"], "Other": ["Analytics & data"]}
 
@@ -27,6 +30,15 @@ def resource(id="acme-lab", **fields):
   out.update(id=id, name="Acme Lab", url=f"https://{id}.example", kind="tool",
              categories="OCPP > Simulator", description="Simulates a charge point.",
              status="active", sources="https://acme.example/docs", checked_at="2026-12-28")
+  out.update(fields)
+  return out
+
+
+def project(id="acme-tool", **fields):
+  """A valid `project` row: facts about acme/tool, and nothing the listing has."""
+  out = dict.fromkeys(resources.FIELDS, "")
+  out.update(id=id, repo="acme/tool", kind="project", checked_at="2026-12-28",
+             sources="https://github.com/acme/tool#readme")
   out.update(fields)
   return out
 
@@ -49,34 +61,39 @@ def test_the_readme_blocks_are_a_fresh_render_of_the_committed_csv(tmp_path):
   assert copy.read_bytes() == README.read_bytes(), "run `mise run resources`"
 
 
-def test_the_committed_export_is_a_fresh_render_of_the_committed_csv(tmp_path, monkeypatch):
+def test_the_committed_exports_are_a_fresh_render_of_the_committed_csv(tmp_path, monkeypatch):
   monkeypatch.chdir(ROOT)  # the manifest records input paths relative to it
   (tmp_path / "README.md").write_bytes(README.read_bytes())
   pipeline.render_resources(types.SimpleNamespace(
     infile="resources.csv", readme=str(tmp_path / "README.md"), export_dir=str(tmp_path)))
   stale = "run `mise run resources`"
-  assert (ROOT / "data/resources.json").read_bytes() \
-    == (tmp_path / "resources.json").read_bytes(), stale
   committed, fresh = (json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
                       for directory in (ROOT / "data", tmp_path))
-  assert committed["payloads"]["resources"] == fresh["payloads"]["resources"], stale
+  for key, name in EXPORTS.items():
+    assert (ROOT / f"data/{name}.json").read_bytes() \
+      == (tmp_path / f"{name}.json").read_bytes(), stale
+    assert committed["payloads"][key] == fresh["payloads"][key], stale
 
 
-def test_the_committed_export_validates():
-  Draft202012Validator.check_schema(SCHEMA)
-  payload = json.loads((ROOT / "data/resources.json").read_text(encoding="utf-8"))
-  assert payload["resources"]
-  validator = Draft202012Validator(SCHEMA, format_checker=FormatChecker())
+@pytest.mark.parametrize("key", EXPORTS)
+def test_the_committed_export_validates(key):
+  Draft202012Validator.check_schema(SCHEMAS[key])
+  payload = json.loads((ROOT / f"data/{EXPORTS[key]}.json").read_text(encoding="utf-8"))
+  assert payload[key]
+  validator = Draft202012Validator(SCHEMAS[key], format_checker=FormatChecker())
   assert [e.message for e in validator.iter_errors(payload)] == []
-  payload["resources"][0]["checked_at"] = "2026-02-31"  # the right shape, and no such day
+  payload[key][0]["checked_at"] = "2026-02-31"  # the right shape, and no such day
   assert [e.validator for e in validator.iter_errors(payload)] == ["format"]
 
 
-def test_the_schema_and_the_csv_share_their_vocabulary():
-  fields = SCHEMA["$defs"]["resource"]["properties"]
-  for field, allowed in resources.VOCABULARY.items():
+@pytest.mark.parametrize("key, definition", [("resources", "resource"),
+                                             ("project_facts", "facts")])
+def test_the_schemas_and_the_csv_share_their_vocabulary(key, definition):
+  fields = SCHEMAS[key]["$defs"][definition]["properties"]
+  for field in resources.VOCABULARY.keys() & fields.keys():
     enum = fields[field].get("enum") or fields[field]["items"]["enum"]
-    assert [value for value in enum if value is not None] == allowed
+    assert [value for value in enum if value is not None] \
+      == [value for value in resources.VOCABULARY[field] if value != resources.PROJECT]
 
 
 def test_the_repositories_of_the_csv_stay_out_of_the_project_listing():
@@ -98,8 +115,8 @@ def test_a_hosted_api_and_the_code_behind_it_are_two_entries():
 # --- Validation ---------------------------------------------------------------
 
 def test_empty_optional_cells_are_accepted_as_unknown(tmp_path):
-  [row] = resources.load(TREE, write(tmp_path / "r.csv", resource()))
-  assert row["pricing"] == row["source_model"] == row["data_license"] == ""
+  [loaded] = resources.load(TREE, write(tmp_path / "r.csv", resource()))
+  assert loaded["pricing"] == loaded["source_model"] == loaded["data_license"] == ""
 
 
 def test_source_model_pricing_and_data_license_are_independent(tmp_path):
@@ -235,7 +252,8 @@ def _export(tmp_path):
   return args, [readme, data / "resources.json", data / "manifest.json"]
 
 
-@pytest.mark.parametrize("failing", ["README.md", "resources.json", "manifest.json"])
+@pytest.mark.parametrize("failing", ["README.md", "resources.json", "project-facts.json",
+                                     "manifest.json"])
 def test_a_failed_write_leaves_every_output_as_it_was(tmp_path, monkeypatch, failing):
   args, outputs = _export(tmp_path)
   before = [path.read_bytes() for path in outputs]
@@ -325,3 +343,64 @@ def test_a_repeated_link_label_is_exported_once_per_link_and_without_its_positio
   assert record["description"] == "Docs exist: docs and docs, docs."
   assert record["links"] == [{"text": "docs", "url": "https://a.example/1"},
                              {"text": "docs", "url": "https://a.example/2"}]
+
+
+# --- Project rows and the commercial marker -----------------------------------
+
+@pytest.mark.parametrize("fields, problem", [
+  ({"repo": ""}, "repo is empty"),
+  ({"sources": ""}, "sources is empty"),
+  ({"name": "Acme"}, "name: must stay empty"),
+  ({"description": "A tool"}, "description: must stay empty"),
+  ({"status": "active"}, "status: must stay empty"),
+  ({"url": "https://github.com/acme/tool"}, "url: must stay empty"),
+])
+def test_a_project_row_holds_facts_and_nothing_the_listing_has(tmp_path, fields, problem):
+  resources.load(TREE, write(tmp_path / "ok.csv", project()))
+  with pytest.raises(SystemExit) as error:
+    resources.load(TREE, write(tmp_path / "r.csv", project(**fields)))
+  assert problem in str(error.value)
+
+
+def test_a_project_row_stays_in_the_listing_and_out_of_the_blocks(tmp_path):
+  path = write(tmp_path / "r.csv", project())
+  assert resources.listed_repos(path) == set()
+  assert set(resources.render_blocks(resources.load(TREE, path)).values()) == {""}
+
+
+@pytest.mark.parametrize("pricing, marked", [
+  ("paid", True), ("freemium", True), ("free", False), ("", False)])
+def test_only_a_paid_or_freemium_resource_is_marked(pricing, marked):
+  line = resources.render_line(resource(pricing=pricing))
+  assert line.endswith(" (💲)." if marked else "a charge point.")
+  assert line.count("💲") == marked
+
+
+@pytest.mark.parametrize("pricing, marked", [("paid", True), ("free", False)])
+def test_render_marks_a_project_from_its_curated_price(tmp_path, monkeypatch, pricing, marked):
+  """The enriched CSV knows no price, so a refresh cannot lose or invent one."""
+  path = write(tmp_path / "r.csv", project(repo="Acme/Tool", pricing=pricing,
+                                           pricing_url="https://acme.example/pricing"))
+  load = resources.load
+  monkeypatch.setattr(resources, "load", lambda tree: load(tree, path))
+  out = render(tmp_path, [row("acme/tool"), row("acme/other"),
+                          row("acme/pending", starred_by="", promoted="0")])
+  lines = {name: line for line in (out / "README.md").read_text(encoding="utf-8").splitlines()
+           for name in ("acme/tool", "acme/other") if f"[{name}]" in line}
+  assert ("💲" in lines["acme/tool"]) == marked
+  assert "💲" not in lines["acme/other"]
+  legacy = (out / "legacy-projects.md").read_text(encoding="utf-8")
+  assert "💲" not in legacy
+
+
+def test_facts_about_an_unknown_project_are_reported(tmp_path, capsys):
+  data = tmp_path / "data"
+  data.mkdir()
+  (data / "projects.json").write_text('{"projects": [{"id": "acme/tool"}]}', encoding="utf-8")
+  (tmp_path / "README.md").write_bytes(README.read_bytes())
+  path = write(tmp_path / "r.csv", project(),
+               project("acme-typo", repo="acme/typo"))
+  pipeline.render_resources(types.SimpleNamespace(
+    infile=path, readme=str(tmp_path / "README.md"), export_dir=str(data)))
+  warnings = [line for line in capsys.readouterr().out.splitlines() if "::warning::" in line]
+  assert len(warnings) == 1 and "acme/typo" in warnings[0]

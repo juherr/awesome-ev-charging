@@ -1,7 +1,8 @@
 """Curated resources that the GitHub pipeline cannot discover.
 
 `resources.csv` holds them: hosted test tools, official programmes, datasets and
-data APIs. It is hand-edited, and no script ever writes it. This module reads
+data APIs. Its `project` rows are different: they only add verified facts to a
+repository of the generated listing. The file is hand-edited, and no script ever writes it. This module reads
 it, refuses a row that breaks the contract, and renders the README blocks.
 
 It imports nothing from `pipeline.py`, which imports it: the taxonomy is passed
@@ -25,12 +26,21 @@ REQUIRED = ["id", "name", "url", "kind", "categories", "description", "status",
 # The controlled vocabularies. An empty cell is allowed wherever the column is
 # not in REQUIRED, and always means unknown, never "no".
 VOCABULARY = {
-  "kind": ["tool", "certification", "dataset", "api"],
+  "kind": ["tool", "certification", "dataset", "api", "project"],
   "source_model": ["open_source", "source_available", "closed_source"],
   "pricing": ["free", "freemium", "paid"],
   "deployment": ["hosted", "self_hosted", "local"],
   "status": ["active", "discontinued"],
 }
+# A `project` row is not an entry: the listing already has its name, link, text and
+# categories, and its activity comes from the repository. Typing them again would
+# make two sources for one fact.
+PROJECT = "project"
+PROJECT_REQUIRED = ["id", "repo", "kind", "sources", "checked_at"]
+PROJECT_EMPTY = ["name", "url", "categories", "description", "status"]
+# The prices behind the commercial marker, which is derived and never typed.
+COMMERCIAL = {"freemium", "paid"}
+COMMERCIAL_MARK = "💲"
 MULTIPLE = {"deployment"}  # `|`-separated, like `categories` and `sources`
 URL_FIELDS = ["url", "docs_url", "pricing_url"]
 
@@ -53,7 +63,7 @@ OTHER_LICENSES = {
 PROPRIETARY = "proprietary"
 LICENSES = OSI_LICENSES | OTHER_LICENSES | {PROPRIETARY}
 
-# The README block of each kind: `<!-- BEGIN GENERATED RESOURCES: tool -->`.
+# The README block of each kind, `project` apart: `<!-- BEGIN GENERATED RESOURCES: tool -->`.
 MARKER_BEGIN = "<!-- BEGIN GENERATED RESOURCES: {} -->"
 MARKER_END = "<!-- END GENERATED RESOURCES: {} -->"
 
@@ -84,11 +94,25 @@ def listed_repos(path=RESOURCES_PATH):
   Read without validation: `pipeline.py` needs it at import, and a bad cell must
   not break the commands that have nothing to do with this file.
   """
-  return {row["repo"].strip() for row in _read(path)[1] if (row.get("repo") or "").strip()}
+  return {row["repo"].strip() for row in _read(path)[1]
+          if (row.get("repo") or "").strip() and row.get("kind") != PROJECT}
+
+
+def is_commercial(row):
+  """Access to the listed use, or to a real part of it, is sold.
+
+  False covers an unknown price as well as a free one: it is no promise.
+  """
+  return row.get("pricing") in COMMERCIAL
 
 
 def _row_problems(row, category_tree):
-  problems = [f"{field} is empty" for field in REQUIRED if not row[field]]
+  is_project = row["kind"] == PROJECT
+  problems = [f"{field} is empty" for field in (PROJECT_REQUIRED if is_project else REQUIRED)
+              if not row[field]]
+  if is_project:
+    problems += [f"{field}: must stay empty on a project row, the listing has it"
+                 for field in PROJECT_EMPTY if row[field]]
   for field, allowed in VOCABULARY.items():
     values = split(row[field]) if field in MULTIPLE else [row[field]] if row[field] else []
     problems += [f"{field}: {value!r} is not one of {', '.join(allowed)}"
@@ -100,10 +124,11 @@ def _row_problems(row, category_tree):
   # `repo` says that the entry *is* the repository. A hosted service and the code
   # behind it are two entries, so the code goes in `sources` instead.
   linked = _GITHUB.match(row["url"])
-  if (linked[1].lower() if linked else "") != row["repo"].lower():
+  if not is_project and (linked[1].lower() if linked else "") != row["repo"].lower():
     problems.append("repo: must name the GitHub repository that url links, and only that one")
   if row["repo"] and row["kind"] == "tool":
-    problems.append("a tool with a repository belongs to the generated project listing")
+    problems.append("a tool with a repository belongs to the generated project listing: "
+                    "use kind project to add facts to it")
   for label in split(row["categories"]):
     main, _, sub = map(str.strip, label.partition(">"))
     if sub not in category_tree.get(main, []):
@@ -123,7 +148,7 @@ def _row_problems(row, category_tree):
     problems.append("source_model: open_source needs an OSI-approved code_license")
   if row["source_model"] == "source_available" and row["code_license"] in OSI_LICENSES:
     problems.append(f"source_model: {row['code_license']} is OSI-approved, so open_source")
-  if row["pricing"] in ("freemium", "paid") and not row["pricing_url"]:
+  if row["pricing"] in COMMERCIAL and not row["pricing_url"]:
     problems.append(f"pricing: {row['pricing']} needs a pricing_url")
   if row["checked_at"]:
     try:
@@ -162,8 +187,9 @@ def load(category_tree, path=RESOURCES_PATH):
 
 
 def render_line(row):
-  """One awesome-lint-clean item: `- [name](url) - Description.`"""
-  return f"- [{row['name']}]({row['url']}) - {row['description'].rstrip('.')}."
+  """One awesome-lint-clean item: `- [name](url) - Description (💲).`"""
+  mark = f" ({COMMERCIAL_MARK})" if is_commercial(row) else ""
+  return f"- [{row['name']}]({row['url']}) - {row['description'].rstrip('.')}{mark}."
 
 
 def render_blocks(rows):
@@ -175,12 +201,37 @@ def render_blocks(rows):
   active = sorted((row for row in rows if row["status"] == "active"),
                   key=lambda row: (row["name"].casefold(), row["id"]))
   return {kind: "\n".join(render_line(row) for row in active if row["kind"] == kind)
-          for kind in VOCABULARY["kind"]}
+          for kind in VOCABULARY["kind"] if kind != PROJECT}
 
 
 def _category(label):
   main, _, sub = map(str.strip, label.partition(">"))
   return {"main": main, "sub": sub}
+
+
+def _facts(row):
+  """The facts both exports share."""
+  return {
+    "docs_url": row["docs_url"] or None,
+    "source_model": row["source_model"] or None,
+    "code_license": row["code_license"] or None,
+    "data_license": row["data_license"] or None,
+    "pricing": row["pricing"] or None,
+    "pricing_url": row["pricing_url"] or None,
+    "deployment": split(row["deployment"]) or None,
+    "sources": split(row["sources"]),
+    "checked_at": row["checked_at"],
+  }
+
+
+def project_facts(rows):
+  """`{lowercased repo: row}` of the `project` rows."""
+  return {row["repo"].lower(): row for row in rows if row["kind"] == PROJECT}
+
+
+def public_facts(row):
+  """The public record of a `project` row; `project_id` is an id of projects.json."""
+  return {"project_id": row["repo"].lower(), **_facts(row)}
 
 
 def public_record(row):
@@ -196,17 +247,9 @@ def public_record(row):
     "kind": row["kind"],
     "status": row["status"],
     "url": row["url"],
-    "docs_url": row["docs_url"] or None,
     "repo": row["repo"] or None,
     "description": _LINK.sub(r"\1", row["description"]),
     "links": [{"text": text, "url": url} for text, url in _LINK.findall(row["description"])],
     "categories": [_category(label) for label in split(row["categories"])],
-    "source_model": row["source_model"] or None,
-    "code_license": row["code_license"] or None,
-    "data_license": row["data_license"] or None,
-    "pricing": row["pricing"] or None,
-    "pricing_url": row["pricing_url"] or None,
-    "deployment": split(row["deployment"]) or None,
-    "sources": split(row["sources"]),
-    "checked_at": row["checked_at"],
+    **_facts(row),
   }

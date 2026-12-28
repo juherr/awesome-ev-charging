@@ -14,6 +14,7 @@ value is already resolved in the committed files.
 | `data/projects.json` | The project listing: every repository the pipeline renders, in all three curation blocks | [`projects.schema.json`](../data/schema/projects.schema.json) |
 | [`data/csms.json`](../data/csms.json) | The CSMS catalogue: OCA-certified and curated products | [`csms.schema.json`](../data/schema/csms.schema.json) |
 | [`data/resources.json`](../data/resources.json) | Resources outside the project listing: hosted test tools, official programmes, datasets and data APIs | [`resources.schema.json`](../data/schema/resources.schema.json) |
+| [`data/project-facts.json`](../data/project-facts.json) | Curated facts about projects of `projects.json`: licence, price, deployment | [`project-facts.schema.json`](../data/schema/project-facts.schema.json) |
 | [`data/manifest.json`](../data/manifest.json) | Checksums, record counts and input checksums of the payloads | — |
 
 `data/projects.json` is rendered from `repos.enriched.csv`, which only `enrich`
@@ -27,7 +28,7 @@ canonical inputs and re-render.
 ```bash
 python pipeline.py render --readme README.md --export-dir data   # projects.json
 python csms.py render --export-dir data                          # csms.json
-python pipeline.py resources --export-dir data                   # resources.json
+python pipeline.py resources --export-dir data                   # resources.json, project-facts.json
 ```
 
 Each command writes its payload and refreshes its own entry in
@@ -39,8 +40,8 @@ Each command writes its payload and refreshes its own entry in
 - `csms.json`: `csms-certificates.csv` (the OCA registry mirror), `csms.csv`
   and `csms-features.csv` (curated), with the rules in `csms.py`. It reads
   nothing from GitHub, so it can be reproduced offline from those three files.
-- `resources.json`: `resources.csv` alone, curated by hand. The monthly refresh does
-  not touch it, and the tests check it against a fresh export.
+- `resources.json` and `project-facts.json`: `resources.csv` alone, curated by hand. The monthly refresh does
+  not touch them, and the tests check them against a fresh export.
 
 The monthly refresh (`.github/workflows/refresh-metadata.yml`) runs both
 renders and commits `data/` in the same pull request as the Markdown. The test
@@ -78,7 +79,7 @@ it. It never means the property is absent. In particular:
   description without deprecation wording does not show the project is
   maintained.
 - `source_model`, `code_license`, `data_license`, `pricing` and `deployment` in
-  `resources.json` are `null` when nobody verified them. A `null` `pricing` is not
+  `resources.json` and `project-facts.json` are `null` when nobody verified them. A `null` `pricing` is not
   `free`.
 - `dormant` in `projects.json` is `null` when no last commit could be read
   (an empty Codeberg repository, a default branch that answered 404) and the
@@ -214,6 +215,24 @@ where: a `text` can occur more than once in the description. Show the links besi
 text rather than searching for each `text` to turn it back into a link. `README.md`
 holds the description with its links in place.
 
+## `project-facts.json`
+
+```json
+{"schema_version": "1.0", "project_facts": [ … ]}
+```
+
+One record per project with curated facts, sorted by `project_id`. Join it to
+`projects.json` on `project_id` = `id`. Most projects have no record: nobody has verified
+those facts. A record may outlive its project, when the repository leaves the listing.
+
+The fields are `docs_url`, `source_model`, `code_license`, `data_license`, `pricing`,
+`pricing_url`, `deployment`, `sources` and `checked_at`, as in `resources.json`.
+`code_license` is read from the project's own licence file. It can fill or correct the
+`license` of `projects.json`, which is what GitHub detects.
+
+**The 💲 of the Markdown is not a field.** Derive it: a resource or a project is
+commercial when `pricing` is `freemium` or `paid`. Its absence does not mean free.
+
 ## Determinism
 
 The same inputs produce byte-identical files:
@@ -239,6 +258,7 @@ A diff of `data/` between two commits therefore shows only real changes.
       "records": 285,
       "inputs": {"csms-certificates.csv": "…", "csms-features.csv": "…", "csms.csv": "…"}
     },
+    "project_facts": {"file": "project-facts.json", "sha256": "…", "records": "…", "inputs": {"resources.csv": "…"}},
     "projects": {"file": "projects.json", "sha256": "…", "records": "…", "inputs": {"repos.enriched.csv": "…"}},
     "resources": {"file": "resources.json", "sha256": "…", "records": "…", "inputs": {"resources.csv": "…"}}
   }
@@ -264,7 +284,7 @@ share it.
 The schema files live next to the data and change in the same commit. The
 schemas are strict (`additionalProperties: false`, `schema_version` pinned to
 one value), so validate a payload against the schema from the **same commit**
-as the data, not a copy cached earlier. `checked_at` in `resources.json` uses
+as the data, not a copy cached earlier. `checked_at` uses
 `format: date`, which most validators check only when asked: pass a `FormatChecker` to
 Python's `jsonschema`, or add `ajv-formats` to Ajv. In your own code, ignore fields you do
 not know, so a minor bump does not break you.

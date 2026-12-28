@@ -2160,6 +2160,7 @@ def _curation(row):
 PUBLIC_SCHEMA_VERSION = "1.0"
 PROJECTS_EXPORT = "projects.json"
 RESOURCES_EXPORT = "resources.json"
+PROJECT_FACTS_EXPORT = "project-facts.json"
 MANIFEST_EXPORT = "manifest.json"
 
 _HOSTS = {"github.com": "github", "codeberg.org": "codeberg"}
@@ -2261,7 +2262,8 @@ def write_manifest(export_dir, key, payload_path, input_paths, record_count):
   """Record one payload in `export_dir/manifest.json`, keeping the other entries.
 
   `manifest.json` is `{"schema_version": "1.0", "payloads": {key: entry}}`, one
-  entry per payload (`projects`, `csms`, `resources`), so each render refreshes its own
+  entry per payload (`projects`, `csms`, `resources`,
+  `project_facts`), so each render refreshes its own
   entry only. An entry is `{"file", "sha256", "records", "inputs"}`: `file` is
   relative to `export_dir`; `inputs` maps each input path, relative to the
   current directory (the repository root when run as documented), to its
@@ -2402,6 +2404,8 @@ def _render_line(row, main=None, show_language=True):
     meta.append(row["language"])
   if row.get("stars"):
     meta.append(f"⭐ {row['stars']}")
+  if resources.is_commercial(row):
+    meta.append(resources.COMMERCIAL_MARK)
   if _is_deprecated(row):
     meta.append("🚫 deprecated")
   if row.get("dormant") == "true":  # last-update date (only shown in the legacy file)
@@ -2580,6 +2584,12 @@ def render(args):
   # partitioning, so _promotion / _inactive / _render_line all see the new values.
   rows = [_apply_overrides(r) for r in rows]
 
+  # The curated price, for the commercial marker. Only that: the other facts are
+  # published apart, in project-facts.json, which needs no enriched CSV.
+  facts = resources.project_facts(resources.load(CATEGORY_TREE))
+  for row in rows:
+    row["pricing"] = facts.get(row["full_name"].lower(), {}).get("pricing", "")
+
   # Honor EXCLUDED_REPOS and HAND_LISTED_REPOS here too (not just at ingest), so
   # the published list never shows such a repo even from a stale enriched CSV.
   excluded = unlisted_repos()
@@ -2619,6 +2629,8 @@ def render(args):
     "dormant, archived, or deprecated projects, plus candidates still awaiting "
     "curation.",
     "",
+    *([f"{resources.COMMERCIAL_MARK} marks a paid or freemium project, as in the README.", ""]
+      if any(map(resources.is_commercial, dormant + refine)) else []),
     f"## Dormant ({len(dormant)})",
     "",
   ]
@@ -2674,18 +2686,34 @@ def render_resources(args):
   outputs = {args.readme: content}
   export_dir = getattr(args, "export_dir", None)
   if export_dir:
-    records = sorted(map(resources.public_record, rows), key=lambda record: record["id"])
-    path = os.path.join(export_dir, RESOURCES_EXPORT)
-    outputs[path] = dump_public_json({"schema_version": PUBLIC_SCHEMA_VERSION,
-                                      "resources": records})
-    outputs[os.path.join(export_dir, MANIFEST_EXPORT)] = dump_public_json(updated_manifest(
-      export_dir, {"resources": (path, outputs[path], [args.infile], len(records))}))
+    facts = resources.project_facts(rows)
+    projects_path = os.path.join(export_dir, PROJECTS_EXPORT)
+    if os.path.exists(projects_path):
+      # A warning: a repository can leave the listing at a refresh, and a row
+      # can land before the refresh that lists its repository.
+      with open(projects_path, "r", encoding="utf-8") as f:
+        known = {project["id"] for project in json.load(f)["projects"]}
+      for project_id in sorted(set(facts) - known):
+        print(f"::warning::resources.csv has facts about {project_id}, "
+              f"which {projects_path} does not list.")
+    entries = {}
+    for key, name, records in [
+        ("resources", RESOURCES_EXPORT,
+         [resources.public_record(row) for row in rows if row["kind"] != resources.PROJECT]),
+        ("project_facts", PROJECT_FACTS_EXPORT,
+         [resources.public_facts(facts[project_id]) for project_id in sorted(facts)])]:
+      path = os.path.join(export_dir, name)
+      outputs[path] = dump_public_json({"schema_version": PUBLIC_SCHEMA_VERSION, key: records})
+      entries[key] = (path, outputs[path], [args.infile], len(records))
+    outputs[os.path.join(export_dir, MANIFEST_EXPORT)] = dump_public_json(
+      updated_manifest(export_dir, entries))
     os.makedirs(export_dir, exist_ok=True)
   # Together, so that a failed export does not leave the README ahead of data/.
   write_all_atomic(outputs)
   print(f"✅ Injected the resources.csv blocks into {args.readme}")
   if export_dir:
-    print(f"✅ Wrote {path} ({len(records)} resources)")
+    for path, _, _, count in entries.values():
+      print(f"✅ Wrote {path} ({count} records)")
 
 
 # --- CLI ---------------------------------------------------------------------
@@ -2746,7 +2774,8 @@ def main():
                            help="Curated CSV path.")
   p_resources.add_argument("--readme", default=README_PATH, help="README to update.")
   p_resources.add_argument("--export-dir", help="Also write the public JSON export "
-                           f"({RESOURCES_EXPORT} + {MANIFEST_EXPORT}) to this directory "
+                           f"({RESOURCES_EXPORT}, {PROJECT_FACTS_EXPORT} + "
+                           f"{MANIFEST_EXPORT}) to this directory "
                            "(e.g. data).")
   p_resources.set_defaults(func=render_resources)
 
