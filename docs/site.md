@@ -71,6 +71,7 @@ mise run site-install   # npm ci in site/
 mise run site-dev       # dev server; set AEC_DATA_DIR to pick the data
 mise run site-build     # static build into site/dist/ from AEC_DATA_DIR
 mise run site-check     # astro check + vitest + fixture build + link check
+mise run site-e2e       # browser tests, against the fixture build
 mise run site-fixture   # regenerate site/fixtures/data/ (from the repo root)
 ```
 
@@ -82,6 +83,19 @@ AEC_DATA_DIR=fixtures/data mise run site-build
 ```
 
 The path is relative to `site/`, where both tasks run.
+
+## Browser tests
+
+`site/e2e/` holds the [Playwright](https://playwright.dev/) tests of what the unit tests
+cannot see: the filters of the three directories combined in the page, a filtered address
+opened and reloaded, Back, and the phone filter panel. `site/playwright.config.ts` builds
+the site from the fixture, overwriting `dist/`, and serves it itself.
+
+Install the browser once, in `site/`, with `npx playwright install chromium`. When a
+test fails, `npx playwright show-trace` opens the trace kept in `site/test-results/`.
+
+`site/fixtures/data/csms.json` is a copy of the live export, so the CSMS tests derive their
+expected counts from it.
 
 ## Base path and internal links
 
@@ -121,8 +135,8 @@ run `mise run site-fixture` and commit the result.
 
 ## CI and deployment
 
-- `.github/workflows/site.yml` runs `mise run site-install` and
-  `mise run site-check` on pull requests and pushes to `main` that touch
+- `.github/workflows/site.yml` runs `mise run site-install`,
+  `mise run site-check` and `mise run site-e2e` on pull requests and pushes to `main` that touch
   `site/`, `data/`, `README.md`, `pipeline.py`, `resources.py`, `mise.toml` or the workflow.
   It also runs `mise run site-check-data`: a build from `data/` and the link
   check on that build.

@@ -6,7 +6,9 @@ name: site
 # a check of the site's code must not go red the day a refresh changes the
 # live export.
 #
-# A second build then reads data/ itself (`mise run site-check-data`: build,
+# The browser tests (`mise run site-e2e`, Playwright) read the same fixture.
+#
+# A last build then reads data/ itself (`mise run site-check-data`: build,
 # then the link checker on that build's dist/), so the monthly refresh PR,
 # which touches data/**, cannot break the deployed site unnoticed.
 #
@@ -64,6 +66,14 @@ jobs:
 
       - name: Check, test, build against the fixture, check links
         run: mise run site-check
+
+      # `playwright test` builds from the fixture and serves that build itself.
+      - name: Install the browser of the end-to-end tests
+        working-directory: site
+        run: mise exec -- npx playwright install --with-deps --only-shell chromium
+
+      - name: Run the browser tests
+        run: mise run site-e2e
 
       # Rebuilds site/dist from data/ after the fixture build has been link
       # checked, so each link check reads its own build's output.

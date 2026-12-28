@@ -1,6 +1,8 @@
 node_modules/
 dist/
 .astro/
+test-results/
+playwright-report/
 
 # The root .gitignore ignores every repos.enriched.csv (a pipeline artifact);
 # this one is the committed fixture the site's test data is rendered from.

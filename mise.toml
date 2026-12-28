@@ -94,6 +94,12 @@ run = [
   "node scripts/check-links.mjs dist",
 ]
 
+# Needs the browser once: `npx playwright install chromium` in site/.
+[tasks.site-e2e]
+description = "Build against the fixture and run the browser tests (Playwright)"
+dir = "site"
+run = "npx playwright test"
+
 # The same build and link check against the live export (AEC_DATA_DIR, default
 # ../data), so a data refresh PR cannot break the site unnoticed.
 [tasks.site-check-data]

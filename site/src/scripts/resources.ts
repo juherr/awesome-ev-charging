@@ -55,6 +55,9 @@ export function initResources(): void {
   );
   byId('filters-reset').addEventListener('click', () => render(parseResourceState('')));
 
+  // Back to an older entry of this page, as in src/scripts/projects.ts.
+  window.addEventListener('popstate', () => render(parseResourceState(window.location.search)));
+
   form.hidden = false;
   render(parseResourceState(window.location.search));
 }

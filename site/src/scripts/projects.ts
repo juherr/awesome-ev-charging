@@ -2,7 +2,7 @@
  * Client side of the projects directory. The page is fully rendered at build
  * time; this script only reads the URL, applies src/lib/filter.ts, toggles the
  * cards' `hidden` attribute, reorders them and writes the state back to the
- * URL with `history.replaceState`.
+ * URL with `history.replaceState`, and re-reads it on `popstate`.
  */
 import {
   DEFAULT_STATE,
@@ -180,6 +180,11 @@ export function initProjectsDirectory(): void {
     toggle.setAttribute('aria-expanded', String(open));
     panel.classList.toggle('is-open', open);
   });
+
+  // A page anchor (the skip link) adds a history entry that keeps the query of its
+  // time; the filters rewrite the current entry only. Back then returns to an older
+  // query: show what that URL says.
+  window.addEventListener('popstate', () => update(parseState(window.location.search)));
 
   form.hidden = false;
   byId('sort-wrap').hidden = false;
