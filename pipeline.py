@@ -26,6 +26,8 @@ from urllib.parse import urlparse
 
 import requests
 
+import resources
+
 # --- Cache -------------------------------------------------------------------
 
 CACHE_DIR = "cache_github"
@@ -50,16 +52,14 @@ STARRED_LISTS = {
   ("mateogreil", "ev-mobility"),
 }
 SELF_REPO = "juherr/awesome-ev-charging"
-# Wanted, but listed by hand in the README: `ingest` also reads that link, and
+# Wanted, but listed elsewhere in the README: `ingest` also reads that link, and
 # would list them a second time. Unlike EXCLUDED_REPOS, `discovery.py` checks that
-# each one still resolves under this name.
+# each one still resolves under this name. The repositories of resources.csv
+# (datasets) join by themselves.
 HAND_LISTED_REPOS = {
   "ocpi/ocpi",     # the OCPI spec itself, in the Specifications section
   "hubject/oicp",  # the OICP spec itself, in the Specifications section
-  # Datasets of the Open Data section (#159, #166).
-  "clardale/laadprijzen-nl",
-  "ultratechai/ev-grid-tariffs",
-}
+} | resources.listed_repos()
 # This list itself, and the repositories not wanted in the catalogue at all.
 EXCLUDED_REPOS = {
   SELF_REPO,
@@ -2176,7 +2176,8 @@ def write_atomic(path, text):
   the next reader. The temporary file is unique per call — a fixed name would
   let two writers aimed at the same path corrupt each other's — and lives in
   the destination directory so the replace stays on one filesystem, which is
-  what makes it atomic. On failure the temporary file is removed.
+  what makes it atomic. On failure the temporary file is removed. A file that
+  is replaced keeps its permissions, which mkstemp would narrow to the owner.
   """
   directory = os.path.dirname(path) or "."
   fd, tmp = tempfile.mkstemp(dir=directory, prefix=os.path.basename(path) + ".",
@@ -2184,6 +2185,8 @@ def write_atomic(path, text):
   try:
     with os.fdopen(fd, "w", newline="", encoding="utf-8") as f:
       f.write(text)
+    if os.path.exists(path):
+      shutil.copymode(path, tmp)
     os.replace(tmp, path)
   except BaseException:
     if os.path.exists(tmp):
@@ -2440,6 +2443,10 @@ def _replace_between_markers(content, body, begin_marker, end_marker, path):
   validate every one of them before touching any: `path` is only used to name
   the offending file in the error.
   """
+  if content.count(begin_marker) > 1 or content.count(end_marker) > 1:
+    # Only the first pair would be refreshed, and the other would go stale unseen.
+    raise SystemExit(f"Injection markers repeated in {path}: "
+                     f"expected one {begin_marker!r} … {end_marker!r}")
   begin = content.find(begin_marker)
   end = content.find(end_marker)
   if begin == -1 or end == -1 or end < begin:
@@ -2592,6 +2599,23 @@ def render(args):
   print(f"   selection: {len(selection)} (promoted {promoted}) — dormant: {len(dormant)} — to refine: {len(refine)}")
 
 
+def render_resources(args):
+  """Inject the resources.csv blocks into the README.
+
+  Apart from `render`, because it needs neither repos.enriched.csv nor the
+  network: whoever edits the CSV can refresh the README from a fresh clone.
+  """
+  rows = resources.load(CATEGORY_TREE, args.infile)
+  with open(args.readme, "r", encoding="utf-8") as f:
+    content = f.read()
+  for kind, body in resources.render_blocks(rows).items():
+    content = _replace_between_markers(
+      content, body, resources.MARKER_BEGIN.format(kind),
+      resources.MARKER_END.format(kind), args.readme)
+  write_atomic(args.readme, content)
+  print(f"✅ Injected {len(rows)} resources into {args.readme}")
+
+
 # --- CLI ---------------------------------------------------------------------
 
 def main():
@@ -2643,6 +2667,13 @@ def main():
   p_render.add_argument("--export-dir", help="Also write the public JSON export "
                         f"({PROJECTS_EXPORT} + {MANIFEST_EXPORT}) to this directory (e.g. data).")
   p_render.set_defaults(func=render)
+
+  p_resources = sub.add_parser("resources", help="Validate resources.csv and inject its "
+                               "blocks into the README (offline).")
+  p_resources.add_argument("--in", dest="infile", default=resources.RESOURCES_PATH,
+                           help="Curated CSV path.")
+  p_resources.add_argument("--readme", default=README_PATH, help="README to update.")
+  p_resources.set_defaults(func=render_resources)
 
   p_check = sub.add_parser("check-classifications",
                            help="CI guard: fail if a repo lost the category it had, "

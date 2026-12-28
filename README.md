@@ -427,16 +427,20 @@ Charge-point simulators emulate the charger to exercise a CSMS; CSMS simulators 
 
 Message inspection groups contain OCPP DebugKit, CheckOCPP, dsV2Gshark and trace decoders. They help inspect, validate or replay exchanges; a valid trace does not demonstrate complete protocol conformance. Testing & conformance groups contain developer test suites such as tzi-OCTT, whose name does not establish OCA recognition, while Security testing groups cover fuzzing, packet injection and related research. These labels describe the tool's purpose, not an official approval.
 
-- [EVtivity Lab](https://lab.evtivity.com) - Free hosted tool that tests a real charge point over OCPP-J 1.6, 2.0.1 and 2.1: the charger connects by WebSocket, guided steps cover the actions at the charger, and the run ends in a PDF report. No account; the service is closed source, and [each test case is documented](https://evtivity.com/docs/conformance/charging-station-ocpp21). Not an OCA certification.
+<!-- BEGIN GENERATED RESOURCES: tool -->
 - [ChargerDojo](https://docs.chargerdojo.com/guide/coverage) - Commercial OCPI testing service with public documentation. Runs conformance suites and simulated charging sessions against CPO and eMSP endpoints (OCPI 2.1.1, 2.2.1, 2.3.0), roaming hubs and payment terminal platforms (2.2.1, 2.3.0), with a [GitHub Action](https://github.com/marketplace/actions/chargerdojo-ocpi-conformance) and an [MCP server](https://docs.chargerdojo.com/guide/connect-a-coding-agent). The sandbox is free with an account; testing your own endpoint needs a paid plan. A passing report is not a certification.
+- [EVtivity Lab](https://lab.evtivity.com) - Free hosted tool that tests a real charge point over OCPP-J 1.6, 2.0.1 and 2.1: the charger connects by WebSocket, guided steps cover the actions at the charger, and the run ends in a PDF report. No account; the service is closed source, and [each test case is documented](https://evtivity.com/docs/conformance/charging-station-ocpp21). Not an OCA certification.
+<!-- END GENERATED RESOURCES: tool -->
 
 ### Certification and interoperability
 
 This section only lists official certification and conformance programmes, run by the organisation that maintains the protocol or by a recognised industry association. An independent test tool, free or commercial, belongs to the previous section: its report is not a certification.
 
-- [OCA testing and certification FAQ](https://openchargealliance.org/faq/) - Explains OCTT and the official OCPP certification process through designated laboratories; passing developer tests or running OCTT independently does not grant certification.
+<!-- BEGIN GENERATED RESOURCES: certification -->
 - [CharIN conformance testing](https://www.charin.global/technology/charin-conformance-testing/) - Describes the association's conformance program and its defined scope, distinct from community ISO 15118 test utilities.
 - [EVRoaming Test Tool (EVRTT)](https://evroaming.org/evroaming-test-tool/) - Official OCPI conformance-testing service of the EVRoaming Foundation, sold as a paid subscription: predefined OCPI 2.2.1 and 2.3.0 scenarios for the CPO, MSP and NSP roles, plus NAP extension and tariff simplification test cases. Its optional, separately paid EVRoaming Foundation approval (conformance test and proof report) is not a legal AFIR compliance determination, and independent OCPI test tools do not grant EVRoaming approval.
+- [OCA testing and certification FAQ](https://openchargealliance.org/faq/) - Explains OCTT and the official OCPP certification process through designated laboratories; passing developer tests or running OCTT independently does not grant certification.
+<!-- END GENERATED RESOURCES: certification -->
 
 Interoperability exercises test combinations of independent implementations; conformance tests check defined specification requirements. Neither substitutes for electrical safety assessment, legal metrology approval or deployment-specific regulatory compliance.
 
@@ -975,18 +979,22 @@ Free access is not open data: a dataset is open when its licence allows reuse an
 
 Files published under an open licence, from a primary source or derived from one.
 
+<!-- BEGIN GENERATED RESOURCES: dataset -->
 - [EV charging grid tariffs](https://github.com/ultratechai/ev-grid-tariffs) - Electricity network fees that the operator of an EV charging site pays to the grid company, not the price drivers pay: base, power and energy price, minimum billed power and how the peak is measured, for 22 network companies in Finland and the Netherlands. Excludes VAT, electricity tax and reactive power; a snapshot checked in December 2026, with a link to each price list, in CSV and JSON. Data under CC BY 4.0, code under MIT.
-- [LiveChargeMap open statistics](https://livechargemap.com/stats) - Daily statistics on the share of public charge points reporting live availability status, by country and operator, in JSON and CSV, under CC BY 4.0 with the credit "LiveChargeMap".
-- [Laadprijzen NL](https://github.com/clardale/laadprijzen-nl) - Daily history since December 2026 of the ad hoc charging price per kWh by operator in the Netherlands, excluding VAT, derived from the open NDW tariff files; CSV, CC0. Gives the median and quartiles over charge points with a simple per-kWh tariff: time-based, parking and other complex tariffs are excluded, and so are operators with fewer than 300 qualifying points. NDW itself only publishes the current tariffs.
 - [Laadindex NL](https://laadindex.clardale.com/open-data) - Share of public charge points in the Netherlands reported in a fault state, by operator and place, derived from the open NDW status feed; CSV and JSON for the latest day, with a [daily history by operator](https://huggingface.co/datasets/clardale/laadpalen-storing-nederland) updated weekly, CC0. Faults are what operators report, not proof of a broken charger. For three operators that report faults in batches, points in fault all day without a status change are counted separately.
+- [Laadprijzen NL](https://github.com/clardale/laadprijzen-nl) - Daily history since December 2026 of the ad hoc charging price per kWh by operator in the Netherlands, excluding VAT, derived from the open NDW tariff files; CSV, CC0. Gives the median and quartiles over charge points with a simple per-kWh tariff: time-based, parking and other complex tariffs are excluded, and so are operators with fewer than 300 qualifying points. NDW itself only publishes the current tariffs.
+- [LiveChargeMap open statistics](https://livechargemap.com/stats) - Daily statistics on the share of public charge points reporting live availability status, by country and operator, in JSON and CSV, under CC BY 4.0 with the credit "LiveChargeMap".
+<!-- END GENERATED RESOURCES: dataset -->
 
 ### Data APIs
 
 Hosted APIs, open or commercial. Reuse follows the terms of each service and of its sources.
 
+<!-- BEGIN GENERATED RESOURCES: api -->
 - [Open Charge Map API](https://openchargemap.org/develop/api) - Global crowdsourced registry of charging locations with a free REST API (key required); user-contributed data under CC BY 4.0, imported data under each provider's terms.
 - [Open IDRO Directory API](https://idro.juherr.dev/docs) - Read-only API over CPO and eMSP e-mobility identifiers aggregated from national IDRO registries, with per-source provenance; reuse terms vary by source. Run by the maintainer of this list.
 - [VeriApi.Pro EV charging API](https://veriapi.pro/api/sarj-istasyonu-api) - Commercial REST API for public charging stations in Türkiye: locations, connectors, power and operator tariffs, in JSON or GeoJSON. Stations come mainly from the EPDK licence register, refreshed daily, and a few from an open community database that the documentation does not name; tariffs are updated by hand. API key required; the free plan has a daily limit, with only a small trial of live availability. The data is not openly licensed: under the [terms](https://veriapi.pro/kosullar), offering it to others as a feature of your product needs a paid plan, and republishing it as a data service needs a written agreement. Documentation in Turkish.
+<!-- END GENERATED RESOURCES: api -->
 
 ## Contributing
 
@@ -996,6 +1004,6 @@ The list targets developers: open-source projects, tools, libraries, protocol im
 
 The easiest way to contribute is to [open an issue](https://github.com/juherr/awesome-ev-charging/issues/new/choose) using the "Add a link" template.
 
-You can also submit a pull request. Note that the project listing above is **generated** — descriptions and categories are edited in `classifications.csv`, not by hand in this file. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full workflow.
+You can also submit a pull request. Note that the project listing above is **generated** — descriptions and categories are edited in `classifications.csv`, and the hosted tools, programmes, datasets and data APIs in `resources.csv`, not by hand in this file. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full workflow.
 
 To reuse the data rather than the Markdown, the listing and the CSMS catalogue are also published as JSON: see [the public data contract](docs/public-data.md).

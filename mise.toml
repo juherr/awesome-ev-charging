@@ -38,6 +38,10 @@ run = 'python pipeline.py ingest --token "$(gh auth token 2>/dev/null)" --out re
 description = "Stage 2 — classify repos from repos.csv via the skill agent (incremental)"
 run = 'python pipeline.py enrich --token "$(gh auth token 2>/dev/null)" --in repos.csv --out repos.enriched.csv'
 
+[tasks.resources]
+description = "Validate resources.csv and inject its blocks into README.md (offline)"
+run = 'python pipeline.py resources --readme README.md'
+
 [tasks.csms]
 description = "Refresh the OCA certificate mirror, re-render csms.md and data/csms.json"
 run = [

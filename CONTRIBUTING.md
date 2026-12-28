@@ -151,19 +151,48 @@ and open a pull request.
 ### Resources without a GitHub repository
 
 A hosted tool, a documentation site, a dataset or an API has no row in the
-generated listing. Add it by hand to the README section it belongs to, outside the
-`GENERATED` markers, and open a pull request:
+generated project listing. Where it goes depends on what it is:
 
-- **Inspection and developer tests** for a hosted test tool. "Certification and
-  interoperability" is reserved for official programmes.
-- **Open datasets and statistics** for data under an open licence, including a
-  GitHub repository whose purpose is the dataset.
-- **Data APIs** for a hosted API, open or commercial.
-- The matching section for a specification, a regulation or a standard.
+- A test tool, an official certification programme, a dataset or a data API is a
+  row of [`resources.csv`](resources.csv), described below. That includes a GitHub
+  repository whose purpose is the dataset.
+- A specification, a regulation or a standard is written by hand in the matching
+  README section, outside the `GENERATED` markers.
 - A CSMS goes to the [CSMS catalogue](#adding-or-correcting-a-csms-entry) instead.
 
-If the entry links a GitHub repository, or a file or release inside one, also add
-that repository to `HAND_LISTED_REPOS` in `pipeline.py`. `ingest` reads every GitHub
+`resources.csv` is edited by hand, and no script writes it. Keep the rows sorted by
+`id`, then run `mise run resources` (or `python pipeline.py resources`): it checks
+the file and refreshes the README blocks, offline and without a token.
+
+| Column | Meaning |
+| --- | --- |
+| `id` | A lowercase slug that never changes, even when the name does |
+| `name`, `url` | The title and the link of the README entry |
+| `docs_url` | The public technical documentation |
+| `repo` | `owner/repo`, only when `url` links that GitHub repository: the entry *is* the repository, usually a dataset, and the generated listing skips it |
+| `kind` | The README section: `tool` (Inspection and developer tests), `certification` (an official programme, or the official page that explains one), `dataset` (under an open licence) or `api` |
+| `categories` | `Main > Sub` labels of `CATEGORY_TREE`, separated by `\|` |
+| `description` | The README text, written as the [editorial policy](#how-descriptions-are-written) asks. Inline Markdown links are allowed |
+| `source_model` | `open_source`, `source_available` (public code without an OSI-approved licence) or `closed_source` |
+| `code_license`, `data_license` | An SPDX identifier from the lists in `resources.py`, or `proprietary` when the terms restrict reuse. Add a missing identifier there, after checking it on [spdx.org](https://spdx.org/licenses/) |
+| `pricing`, `pricing_url` | `free`, `freemium` (a lasting free plan, and a paid one) or `paid` (quote-only and trial-only included), for the listed use, and the page that says so |
+| `deployment` | `hosted`, `self_hosted`, `local`; several are separated by `\|` |
+| `status` | `active` or `discontinued`. A discontinued row leaves the README and stays in the file |
+| `sources`, `checked_at` | The pages the facts come from, and the day they were last checked |
+
+`source_model`, `pricing` and the two licences are separate facts: never deduce one
+from another. **An empty cell means unknown**, so leave it empty rather than guess.
+
+A hosted service and the code behind it are two entries. The Open Charge Map API is a
+row here, and its server, `openchargemap/ocm-system`, stays a project of the generated
+listing. Such a row leaves `repo` empty and cites the repository in `sources`.
+
+**Interim categories.** `CATEGORY_TREE` has no testing label for OCPI yet, so ChargerDojo
+and the EVRoaming Test Tool are filed under `OCPI > Misc`. Their purpose shows in `kind`
+and in the README section, not in `categories`.
+
+If an entry written by hand links a GitHub repository, or a file or release inside
+one, also add that repository to `HAND_LISTED_REPOS` in `pipeline.py`. `ingest` reads every GitHub
 link of the README and would otherwise list it a second time;
 `tests/test_editorial_policy.py` checks it, and the weekly discovery report says
 when the repository is renamed or deleted. Run `npx markdownlint-cli2` before you
@@ -208,7 +237,7 @@ and verification record.
 
 **Do not commit** the generated artifacts `repos.csv`, `repos.enriched.csv`,
 `cache_github/`, or `list.txt` — they're git-ignored. The files meant to be
-committed are `classifications.csv`, `README.md`, `legacy-projects.md`,
+committed are `classifications.csv`, `resources.csv`, `README.md`, `legacy-projects.md`,
 `csms.csv`, `csms-features.csv` and `csms-certificates.csv` (plus `csms.md` and
 `csms-features.md`).
 
