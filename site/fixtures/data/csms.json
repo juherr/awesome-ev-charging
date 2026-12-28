@@ -1994,6 +1994,75 @@
     {
       "api": null,
       "api_docs": null,
+      "certificates": [],
+      "changelog": null,
+      "company": "RIOD Logic Pvt Ltd",
+      "company_founded": null,
+      "deployment": null,
+      "eichrecht": null,
+      "features_certified": [],
+      "features_documented": [
+        {
+          "feature": "OCPI Roaming",
+          "source_urls": [
+            "https://riod.energy/technology/charger360/cms"
+          ]
+        },
+        {
+          "feature": "Tariffs",
+          "source_urls": [
+            "https://riod.energy/technology/charger360/cms"
+          ]
+        },
+        {
+          "feature": "Payments",
+          "source_urls": [
+            "https://riod.energy/technology/charger360/cms"
+          ]
+        },
+        {
+          "feature": "Reporting",
+          "source_urls": [
+            "https://riod.energy/technology/charger360/cms"
+          ]
+        }
+      ],
+      "first_release": null,
+      "hq_city": null,
+      "hq_country": "India",
+      "id": "charger360-cms",
+      "iso15118": null,
+      "latest_version": null,
+      "latest_version_date": null,
+      "license": null,
+      "name": "Charger360 CMS",
+      "notes": "The management platform of the Charger360 range. Charger360 Gateway, which connects one charger to several platforms, is a separate layer. OCPI is stated without a version. The vendor offers private and on-premise deployment and does not name a default. It states that it has no public API and builds interfaces per customer.",
+      "oca_company_url": null,
+      "ocpi": true,
+      "ocpp_versions": [
+        "1.6",
+        "2.0.1"
+      ],
+      "pricing": "On request",
+      "pricing_url": "https://riod.energy/pricing",
+      "repo": null,
+      "repo_url": null,
+      "source_available": null,
+      "sources": [
+        "https://riod.energy/technology/charger360/cms",
+        "https://riod.energy/technology/charger360/product",
+        "https://riod.energy/technology/charger360/gateway",
+        "https://riod.energy/technology/charger360/solutions",
+        "https://riod.energy/ev-charging/cms/ev-charger-apis",
+        "https://riod.energy/about",
+        "https://riod.energy/pricing"
+      ],
+      "status": "active",
+      "website": "https://riod.energy/technology/charger360/cms"
+    },
+    {
+      "api": null,
+      "api_docs": null,
       "certificates": [
         {
           "date": "2022-01-17",
