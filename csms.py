@@ -522,10 +522,21 @@ def cmd_fetch(args):
   writer = csv.DictWriter(buffer, fieldnames=CERT_FIELDS)
   writer.writeheader()
   writer.writerows(rows)
-  write_atomic(args.out, buffer.getvalue())
 
   # Informational: the registry does transfer certificates between companies.
   changed, removed = certificate_changes(mirrored, rows)
+  # The report goes first: when it cannot be written, the previous mirror stays,
+  # and the next run still has it to compare with. When the mirror cannot be
+  # written, the report goes too, since it would describe a change not made.
+  if args.report:
+    write_atomic(args.report, certificate_report(changed, removed, conflicts))
+  try:
+    write_atomic(args.out, buffer.getvalue())
+  except BaseException:
+    if args.report:
+      os.unlink(args.report)
+    raise
+
   for old, new in changed:
     print(f"⚠️  {new['certificate_no']}: {old['company']} ({old['company_link'] or 'no link'}) "
           f"-> {new['company']} ({new['company_link'] or 'no link'})")
@@ -534,8 +545,6 @@ def cmd_fetch(args):
   for kept, _ in conflicts:
     print(f"⚠️  {kept['certificate_no']} is listed more than once with different values "
           f"— keeping the first row")
-  if args.report:
-    write_atomic(args.report, certificate_report(changed, removed, conflicts))
 
   unresolved = unresolved_tokens(rows)
   if unresolved:

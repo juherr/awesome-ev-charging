@@ -583,3 +583,25 @@ def test_the_committed_mirror_is_unique_and_safe_in_a_table():
 def test_an_unreadable_date_stays_in_its_cell():
   assert csms.parse_oca_date("soon | later\n") == r"soon \| later"
   assert csms.parse_oca_date("July 18th 2023") == "2023-07-18"
+
+
+@pytest.mark.parametrize("failing", ["report.md", "certs.csv"])
+def test_a_failed_write_keeps_the_previous_mirror_and_leaves_no_report(
+    tmp_path, monkeypatch, failing):
+  fetch(tmp_path, monkeypatch, [], [mirrored("OCA.1")])
+  out, report = tmp_path / "certs.csv", tmp_path / "report.md"
+  before = out.read_bytes()
+  report.unlink()
+  write_atomic = csms.write_atomic
+
+  def refuse(path, text):
+    if path.endswith(failing):
+      raise OSError("disk full")
+    write_atomic(path, text)
+
+  monkeypatch.setattr(csms, "write_atomic", refuse)
+  monkeypatch.setattr(csms, "fetch_certificates", lambda product_type: [mirrored("OCA.2")])
+  with pytest.raises(OSError, match="disk full"):
+    csms.main()
+  assert out.read_bytes() == before
+  assert not report.exists()
