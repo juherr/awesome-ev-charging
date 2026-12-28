@@ -606,6 +606,7 @@ This list features actively maintained, curated projects. Dormant, archived, or 
 - [road-labs/ocpp-trace-replayer](https://github.com/road-labs/ocpp-trace-replayer) - CLI tool for replaying recorded OCPP protocol traces against a backend endpoint to validate behavior (OCPP 1.5, 1.6, 2.0.1, 2.1 · Go · ⭐ 3).
 - [evcorehq/octane](https://github.com/evcorehq/octane) - Go command-line tool that emulates a charging station to test a CSMS against OCPP 1.6J, 2.0.1 and 2.1, with spec-referenced test stories, a terminal interface, a GitHub Action and JUnit, HTML and JSON reports (OCPP 1.6, 2.0.1, 2.1 · Go · ⭐ 2).
 - [otfabric/ocpp-interop](https://github.com/otfabric/ocpp-interop) - Docker-based OCPP 1.6J, 2.0.1 and 2.1 interoperability testbed wrapping independent OCPP implementations behind a shared container contract for cross-testing in both roles including TLS/mTLS security profiles (OCPP 1.6, 2.0.1, 2.1 · Go · ⭐ 1).
+- [abkulakli/ocpp-test-suite](https://github.com/abkulakli/ocpp-test-suite) - A test suite that validates OCPP 1.6, 2.0.1, and 2.1 CSMS implementations through YAML test scenarios executed via pluggable simulator adapters (OCPP 1.6, 2.0.1, 2.1 · Python · ⭐ 1).
 - [eliodecolli/ocpp-test-cases](https://github.com/eliodecolli/ocpp-test-cases) - AI-generated test cases for validating OCPP 2.0.1 protocol implementations, covering Transactions, Authorization, and Provision modules (OCPP 2.0.1 · Python · ⭐ 1).
 
 <a id="ocpp-misc"></a>
