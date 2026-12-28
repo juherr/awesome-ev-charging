@@ -1,0 +1,18 @@
+---
+import type { CuratedFacts } from '../lib/data';
+import { isCommercial } from '../lib/facts';
+
+interface Props {
+  facts: Pick<CuratedFacts, 'pricing'> | undefined;
+}
+
+const { facts } = Astro.props;
+---
+
+{
+  isCommercial(facts) && (
+    <span class="badge badge-commercial">
+      <span aria-hidden="true">💲</span> Commercial
+    </span>
+  )
+}

@@ -12,10 +12,13 @@ import json
 import pathlib
 import types
 
+import pytest
+
 import pipeline
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FIXTURE_CSV = "site/fixtures/repos.enriched.csv"
+FIXTURE_RESOURCES = "site/fixtures/resources.csv"
 FIXTURE_DATA = ROOT / "site" / "fixtures" / "data"
 
 STALE = "The site fixture drifted from a fresh render: run `mise run site-fixture`."
@@ -30,20 +33,23 @@ def _fresh_render(tmp_path, monkeypatch):
   pipeline.render(types.SimpleNamespace(infile=FIXTURE_CSV, readme=None,
                                         out=str(tmp_path / "legacy-projects.md"),
                                         export_dir=str(out)))
+  pipeline.render_resources(types.SimpleNamespace(infile=FIXTURE_RESOURCES, readme="",
+                                                  export_dir=str(out)))
   return out
 
 
-def test_projects_json_matches_a_fresh_render(tmp_path, monkeypatch):
+@pytest.mark.parametrize("name", ["projects.json", "resources.json", "project-facts.json"])
+def test_each_payload_matches_a_fresh_render(tmp_path, monkeypatch, name):
   fresh = _fresh_render(tmp_path, monkeypatch)
-  committed = (FIXTURE_DATA / "projects.json").read_bytes()
-  assert committed == (fresh / "projects.json").read_bytes(), STALE
+  assert (FIXTURE_DATA / name).read_bytes() == (fresh / name).read_bytes(), STALE
 
 
-def test_manifest_projects_entry_matches_a_fresh_render(tmp_path, monkeypatch):
+def test_manifest_entries_match_a_fresh_render(tmp_path, monkeypatch):
   fresh = _fresh_render(tmp_path, monkeypatch)
   committed = json.loads((FIXTURE_DATA / "manifest.json").read_text(encoding="utf-8"))
   expected = json.loads((fresh / "manifest.json").read_text(encoding="utf-8"))
-  assert committed["payloads"]["projects"] == expected["payloads"]["projects"], STALE
+  for key, entry in expected["payloads"].items():
+    assert committed["payloads"][key] == entry, STALE
 
 
 def test_fixture_csms_json_is_the_one_its_manifest_describes():
@@ -71,3 +77,16 @@ def test_fixture_covers_the_cases_the_site_renders():
   assert any(sub == "Libraries" for _, sub in subs)
   assert any(main == "Other" for main, _ in subs)
   assert any(sub is None for _, sub in subs)
+
+
+def test_fixture_covers_the_curated_facts_the_site_renders():
+  resources, facts = (json.loads((FIXTURE_DATA / f"{name}.json").read_text(encoding="utf-8"))[key]
+                      for name, key in (("resources", "resources"),
+                                        ("project-facts", "project_facts")))
+  assert {r["kind"] for r in resources} == {"tool", "certification", "dataset", "api"}
+  assert {r["pricing"] for r in resources} == {"free", "freemium", "paid", None}
+  assert any(r["status"] == "discontinued" for r in resources)
+  assert any(r["links"] for r in resources)
+  projects = json.loads((FIXTURE_DATA / "projects.json").read_text(encoding="utf-8"))["projects"]
+  assert {f["project_id"] for f in facts} < {p["id"] for p in projects}
+  assert {f["pricing"] for f in facts} == {"free", "paid"}

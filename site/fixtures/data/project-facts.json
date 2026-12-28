@@ -1,0 +1,38 @@
+{
+  "project_facts": [
+    {
+      "checked_at": "2026-12-28",
+      "code_license": "BUSL-1.1",
+      "data_license": null,
+      "deployment": [
+        "self_hosted"
+      ],
+      "docs_url": null,
+      "pricing": "paid",
+      "pricing_url": "https://chargebridge.example.com/pricing",
+      "project_id": "chargebridge/ocpp-gateway",
+      "source_model": "source_available",
+      "sources": [
+        "https://evidence.example.com/chargebridge-ocpp-gateway"
+      ]
+    },
+    {
+      "checked_at": "2026-12-28",
+      "code_license": "MIT",
+      "data_license": null,
+      "deployment": [
+        "local",
+        "self_hosted"
+      ],
+      "docs_url": "https://ocpi-tools.example.com/docs",
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "ocpi-tools/ocpi-node",
+      "source_model": "open_source",
+      "sources": [
+        "https://evidence.example.com/ocpi-tools-ocpi-node"
+      ]
+    }
+  ],
+  "schema_version": "1.0"
+}

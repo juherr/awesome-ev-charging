@@ -1,0 +1,73 @@
+---
+/** Price, source model, licences and deployment, with their evidence. */
+import type { CuratedFacts } from '../lib/data';
+import { DEPLOYMENT_LABELS, PRICING_LABELS, SOURCE_LABELS, licenseLabel } from '../lib/facts';
+import { safeHref } from '../lib/safe-href';
+
+interface Props {
+  facts: CuratedFacts;
+}
+
+const { facts: f } = Astro.props;
+
+const rows = [
+  { label: 'Pricing', value: f.pricing && PRICING_LABELS[f.pricing], href: safeHref(f.pricing_url) },
+  { label: 'Source model', value: f.source_model && SOURCE_LABELS[f.source_model] },
+  { label: 'Deployment', value: f.deployment?.map((d) => DEPLOYMENT_LABELS[d]).join(', ') },
+  { label: 'Code licence', value: f.code_license && licenseLabel(f.code_license) },
+  // Most entries serve no data, so an unknown data licence would only be noise.
+  ...(f.data_license ? [{ label: 'Data licence', value: licenseLabel(f.data_license) }] : []),
+];
+const docs = safeHref(f.docs_url);
+---
+
+<div class="curated">
+  <dl>
+    {
+      rows.map((r) => (
+        <div>
+          <dt>{r.label}</dt>
+          <dd>{r.value && r.href ? <a href={r.href}>{r.value}</a> : (r.value ?? 'Unknown')}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  <p class="evidence">
+    {docs && <><a href={docs}>Documentation</a> · </>}
+    Curated by hand, checked on <span class="mono">{f.checked_at}</span> against{' '}
+    {
+      f.sources.map((source, i) => (
+        <>
+          {i > 0 && ', '}
+          {safeHref(source) ? <a href={source} aria-label={`Source ${i + 1}: ${source}`}>{`source ${i + 1}`}</a> : source}
+        </>
+      ))
+    }
+  </p>
+</div>
+
+<style>
+  dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    margin: 0;
+  }
+
+  dt {
+    font-size: 13px;
+    color: var(--color-muted);
+  }
+
+  dd {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .evidence {
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: var(--color-muted);
+  }
+</style>

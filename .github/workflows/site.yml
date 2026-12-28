@@ -19,7 +19,8 @@ name: site
 #
 # The build reads ../README.md (Specifications and Regulations pages) and
 # ../data/schema/, so it needs the whole repository checked out; pipeline.py
-# is listed because its exporter shapes the fixture the build consumes.
+# and resources.py are listed because their exporter shapes the fixture the
+# build consumes.
 on:
   push:
     branches: [main]
@@ -28,6 +29,7 @@ on:
       - "data/**"
       - "README.md"
       - "pipeline.py"
+      - "resources.py"
       - "mise.toml"
       - ".github/workflows/site.yml"
   pull_request:
@@ -36,6 +38,7 @@ on:
       - "data/**"
       - "README.md"
       - "pipeline.py"
+      - "resources.py"
       - "mise.toml"
       - ".github/workflows/site.yml"
 

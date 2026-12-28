@@ -634,6 +634,14 @@
           "software_version": "V3.0.0",
           "type": "Full + Security",
           "url": "https://openchargealliance.org/wp-content/uploads/2025/02/Certificate_OCA.0016.0973.CSMS_AYDT.pdf"
+        },
+        {
+          "date": "2026-09-10",
+          "number": "OCA.0201.0192.CSMS",
+          "ocpp_version": "2.0.1",
+          "software_version": "1.0.0",
+          "type": "Core",
+          "url": "https://openchargealliance.org/wp-content/uploads/2026/11/Certificate_OCA.0201.0192.CSMS_Anhui_Yijianeng.pdf"
         }
       ],
       "changelog": null,
@@ -664,7 +672,8 @@
       "oca_company_url": null,
       "ocpi": null,
       "ocpp_versions": [
-        "1.6"
+        "1.6",
+        "2.0.1"
       ],
       "pricing": null,
       "pricing_url": null,
@@ -937,6 +946,53 @@
       ],
       "status": "active",
       "website": "https://axso.io/"
+    },
+    {
+      "api": null,
+      "api_docs": null,
+      "certificates": [
+        {
+          "date": "2026-10-28",
+          "number": "OCA.0201.0203.CSMS",
+          "ocpp_version": "2.0.1",
+          "software_version": "1.0.0",
+          "type": "Core + C",
+          "url": "https://openchargealliance.org/wp-content/uploads/2026/11/Certificate_OCA.0201.0203.CSMS_AXSO.pdf"
+        }
+      ],
+      "changelog": null,
+      "company": "AXSO inc.",
+      "company_founded": null,
+      "deployment": null,
+      "eichrecht": null,
+      "features_certified": [
+        "Core",
+        "Smart Charging"
+      ],
+      "features_documented": [],
+      "first_release": null,
+      "hq_city": null,
+      "hq_country": null,
+      "id": "axso-inc-connect",
+      "iso15118": null,
+      "latest_version": null,
+      "latest_version_date": null,
+      "license": null,
+      "name": "Connect",
+      "notes": null,
+      "oca_company_url": "https://openchargealliance.org/participants/axso-inc/",
+      "ocpi": null,
+      "ocpp_versions": [
+        "2.0.1"
+      ],
+      "pricing": null,
+      "pricing_url": null,
+      "repo": null,
+      "repo_url": null,
+      "source_available": null,
+      "sources": [],
+      "status": null,
+      "website": null
     },
     {
       "api": null,
@@ -3759,6 +3815,14 @@
           "software_version": "1.6-J",
           "type": "Full + Security",
           "url": "https://openchargealliance.org/wp-content/uploads/2025/07/Certificate_OCA.0016.1071.CSMS_Elvo.pdf"
+        },
+        {
+          "date": "2026-12-09",
+          "number": "OCA.0201.0219.CSMS",
+          "ocpp_version": "2.0.1",
+          "software_version": "1.6",
+          "type": "Core + S + C + I",
+          "url": "https://openchargealliance.org/wp-content/uploads/2026/12/Certificate_OCA.0201.0219.CSMS_Elvo.pdf"
         }
       ],
       "changelog": null,
@@ -3773,7 +3837,8 @@
         "Local Authorization List Management",
         "Reservation",
         "Firmware Management",
-        "Remote Trigger"
+        "Remote Trigger",
+        "ISO 15118 Support"
       ],
       "features_documented": [],
       "first_release": null,
@@ -3789,7 +3854,8 @@
       "oca_company_url": "https://openchargealliance.org/participants/elvo-technology/",
       "ocpi": null,
       "ocpp_versions": [
-        "1.6"
+        "1.6",
+        "2.0.1"
       ],
       "pricing": null,
       "pricing_url": null,
@@ -6220,6 +6286,54 @@
       "api_docs": null,
       "certificates": [
         {
+          "date": "2026-10-23",
+          "number": "OCA.0016.1320.CSMS",
+          "ocpp_version": "1.6",
+          "software_version": "1.6",
+          "type": "Core + S + C",
+          "url": "https://openchargealliance.org/wp-content/uploads/2026/12/Certificate_OCA.0016.1320.CSMS_HANMAUM.pdf"
+        }
+      ],
+      "changelog": null,
+      "company": "HANMAUM",
+      "company_founded": null,
+      "deployment": null,
+      "eichrecht": null,
+      "features_certified": [
+        "Core",
+        "Advanced Security",
+        "Smart Charging"
+      ],
+      "features_documented": [],
+      "first_release": null,
+      "hq_city": null,
+      "hq_country": null,
+      "id": "hanmaum-hanmaum-csms",
+      "iso15118": null,
+      "latest_version": null,
+      "latest_version_date": null,
+      "license": null,
+      "name": "HANMAUM-CSMS",
+      "notes": null,
+      "oca_company_url": "https://openchargealliance.org/participants/hanmaum/",
+      "ocpi": null,
+      "ocpp_versions": [
+        "1.6"
+      ],
+      "pricing": null,
+      "pricing_url": null,
+      "repo": null,
+      "repo_url": null,
+      "source_available": null,
+      "sources": [],
+      "status": null,
+      "website": null
+    },
+    {
+      "api": null,
+      "api_docs": null,
+      "certificates": [
+        {
           "date": "2026-05-11",
           "number": "OCA.0016.1236.CSMS",
           "ocpp_version": "1.6",
@@ -7675,94 +7789,6 @@
       ],
       "status": null,
       "website": "https://www.kdn.com"
-    },
-    {
-      "api": null,
-      "api_docs": null,
-      "certificates": [
-        {
-          "date": "2020-07-14",
-          "number": "OCA.0016.0007.CSMS",
-          "ocpp_version": "1.6",
-          "software_version": "1.1.0",
-          "type": "Full",
-          "url": "https://openchargealliance.org/wp-content/uploads/2023/12/Certificate_OCA00160007CSMS_KEVIT_1.pdf"
-        },
-        {
-          "date": "2021-08-20",
-          "number": "OCA.0016.0017.CSMS",
-          "ocpp_version": "1.6",
-          "software_version": "1.6.3",
-          "type": "Full",
-          "url": "https://openchargealliance.org/wp-content/uploads/2023/12/Certificate_OCA00160017CSMS_KEVIT.pdf"
-        },
-        {
-          "date": "2021-08-20",
-          "number": "OCA.0016.0018.CSMS",
-          "ocpp_version": "1.6",
-          "software_version": "1.6.3",
-          "type": "Security",
-          "url": "https://openchargealliance.org/wp-content/uploads/2023/12/Certificate_OCA00160018CSMS_KEVIT.pdf"
-        },
-        {
-          "date": "2023-10-16",
-          "number": "OCA.0201.0007.CSMS",
-          "ocpp_version": "2.0.1",
-          "software_version": "2.0.10",
-          "type": "Core + S",
-          "url": "https://openchargealliance.org/wp-content/uploads/2023/12/Certificate_OCA.0201.0007.CSMS_KEVIT.pdf"
-        },
-        {
-          "date": "2025-04-08",
-          "number": "OCA.0201.0031.CSMS",
-          "ocpp_version": "2.0.1",
-          "software_version": "2.0.11",
-          "type": "Core + S + L + C + D + R + U + I",
-          "url": "https://openchargealliance.org/wp-content/uploads/2025/05/Certificate_OCA.0201.0031.CSMS_KEVIT.pdf"
-        }
-      ],
-      "changelog": null,
-      "company": "KEVIT",
-      "company_founded": null,
-      "deployment": null,
-      "eichrecht": null,
-      "features_certified": [
-        "Core",
-        "Advanced Security",
-        "Smart Charging",
-        "Local Authorization List Management",
-        "Reservation",
-        "Firmware Management",
-        "Remote Trigger",
-        "Advanced Device Management",
-        "Advanced User Interface",
-        "ISO 15118 Support"
-      ],
-      "features_documented": [],
-      "first_release": null,
-      "hq_city": null,
-      "hq_country": null,
-      "id": "kevit-kevit-csms",
-      "iso15118": null,
-      "latest_version": null,
-      "latest_version_date": null,
-      "license": null,
-      "name": "KEVIT CSMS",
-      "notes": null,
-      "oca_company_url": "https://openchargealliance.org/participants/kevit/",
-      "ocpi": null,
-      "ocpp_versions": [
-        "1.6",
-        "2.0.1"
-      ],
-      "pricing": null,
-      "pricing_url": null,
-      "repo": null,
-      "repo_url": null,
-      "source_available": null,
-      "sources": [],
-      "status": null,
-      "website": null
     },
     {
       "api": null,
@@ -10887,6 +10913,54 @@
       "api_docs": null,
       "certificates": [
         {
+          "date": "2026-11-18",
+          "number": "OCA.0016.1318.CSMS",
+          "ocpp_version": "1.6",
+          "software_version": "20261201.1",
+          "type": "Core + S + C",
+          "url": "https://openchargealliance.org/wp-content/uploads/2026/12/Certificate_OCA.0016.1318.CSMS_Tiar.pdf"
+        }
+      ],
+      "changelog": null,
+      "company": "PT. Tiar Namura Inovasi",
+      "company_founded": null,
+      "deployment": null,
+      "eichrecht": null,
+      "features_certified": [
+        "Core",
+        "Advanced Security",
+        "Smart Charging"
+      ],
+      "features_documented": [],
+      "first_release": null,
+      "hq_city": null,
+      "hq_country": null,
+      "id": "pt-tiar-namura-inovasi-tiar-ai-csms",
+      "iso15118": null,
+      "latest_version": null,
+      "latest_version_date": null,
+      "license": null,
+      "name": "Tiar AI CSMS",
+      "notes": null,
+      "oca_company_url": "https://openchargealliance.org/participants/pt-tiar-namura-inovasi/",
+      "ocpi": null,
+      "ocpp_versions": [
+        "1.6"
+      ],
+      "pricing": null,
+      "pricing_url": null,
+      "repo": null,
+      "repo_url": null,
+      "source_available": null,
+      "sources": [],
+      "status": null,
+      "website": null
+    },
+    {
+      "api": null,
+      "api_docs": null,
+      "certificates": [
+        {
           "date": "2023-10-29",
           "number": "OCA.0201.0008.CSMS",
           "ocpp_version": "2.0.1",
@@ -11625,6 +11699,55 @@
       "api_docs": null,
       "certificates": [
         {
+          "date": "2026-11-20",
+          "number": "OCA.0201.0210.CSMS",
+          "ocpp_version": "2.0.1",
+          "software_version": "V1.0",
+          "type": "Core + S + C + I",
+          "url": "https://openchargealliance.org/wp-content/uploads/2026/11/Certificate_OCA.0201.0210.CSMS_SEVASA.pdf"
+        }
+      ],
+      "changelog": null,
+      "company": "SEVASA Co., Ltd.",
+      "company_founded": null,
+      "deployment": null,
+      "eichrecht": null,
+      "features_certified": [
+        "Core",
+        "Advanced Security",
+        "Smart Charging",
+        "ISO 15118 Support"
+      ],
+      "features_documented": [],
+      "first_release": null,
+      "hq_city": null,
+      "hq_country": null,
+      "id": "sevasa-co-ltd-svs-ocpp",
+      "iso15118": null,
+      "latest_version": null,
+      "latest_version_date": null,
+      "license": null,
+      "name": "SVS_ocpp",
+      "notes": null,
+      "oca_company_url": "https://openchargealliance.org/participants/sevasa-inc/",
+      "ocpi": null,
+      "ocpp_versions": [
+        "2.0.1"
+      ],
+      "pricing": null,
+      "pricing_url": null,
+      "repo": null,
+      "repo_url": null,
+      "source_available": null,
+      "sources": [],
+      "status": null,
+      "website": null
+    },
+    {
+      "api": null,
+      "api_docs": null,
+      "certificates": [
+        {
           "date": "2025-09-15",
           "number": "OCA.0016.1114.CSMS",
           "ocpp_version": "1.6",
@@ -11931,6 +12054,94 @@
       ],
       "status": "active",
       "website": "https://www.sintio.com/"
+    },
+    {
+      "api": null,
+      "api_docs": null,
+      "certificates": [
+        {
+          "date": "2020-07-14",
+          "number": "OCA.0016.0007.CSMS",
+          "ocpp_version": "1.6",
+          "software_version": "1.1.0",
+          "type": "Full",
+          "url": "https://openchargealliance.org/wp-content/uploads/2023/12/Certificate_OCA00160007CSMS_KEVIT_1.pdf"
+        },
+        {
+          "date": "2021-08-20",
+          "number": "OCA.0016.0017.CSMS",
+          "ocpp_version": "1.6",
+          "software_version": "1.6.3",
+          "type": "Full",
+          "url": "https://openchargealliance.org/wp-content/uploads/2023/12/Certificate_OCA00160017CSMS_KEVIT.pdf"
+        },
+        {
+          "date": "2021-08-20",
+          "number": "OCA.0016.0018.CSMS",
+          "ocpp_version": "1.6",
+          "software_version": "1.6.3",
+          "type": "Security",
+          "url": "https://openchargealliance.org/wp-content/uploads/2023/12/Certificate_OCA00160018CSMS_KEVIT.pdf"
+        },
+        {
+          "date": "2023-10-16",
+          "number": "OCA.0201.0007.CSMS",
+          "ocpp_version": "2.0.1",
+          "software_version": "2.0.10",
+          "type": "Core + S",
+          "url": "https://openchargealliance.org/wp-content/uploads/2023/12/Certificate_OCA.0201.0007.CSMS_KEVIT.pdf"
+        },
+        {
+          "date": "2025-04-08",
+          "number": "OCA.0201.0031.CSMS",
+          "ocpp_version": "2.0.1",
+          "software_version": "2.0.11",
+          "type": "Core + S + L + C + D + R + U + I",
+          "url": "https://openchargealliance.org/wp-content/uploads/2025/05/Certificate_OCA.0201.0031.CSMS_KEVIT.pdf"
+        }
+      ],
+      "changelog": null,
+      "company": "SK Electlink Co., Ltd.",
+      "company_founded": null,
+      "deployment": null,
+      "eichrecht": null,
+      "features_certified": [
+        "Core",
+        "Advanced Security",
+        "Smart Charging",
+        "Local Authorization List Management",
+        "Reservation",
+        "Firmware Management",
+        "Remote Trigger",
+        "Advanced Device Management",
+        "Advanced User Interface",
+        "ISO 15118 Support"
+      ],
+      "features_documented": [],
+      "first_release": null,
+      "hq_city": null,
+      "hq_country": null,
+      "id": "sk-electlink-co-ltd-kevit-csms",
+      "iso15118": null,
+      "latest_version": null,
+      "latest_version_date": null,
+      "license": null,
+      "name": "KEVIT CSMS",
+      "notes": null,
+      "oca_company_url": "https://openchargealliance.org/participants/sk-electlink-co-ltd/",
+      "ocpi": null,
+      "ocpp_versions": [
+        "1.6",
+        "2.0.1"
+      ],
+      "pricing": null,
+      "pricing_url": null,
+      "repo": null,
+      "repo_url": null,
+      "source_available": null,
+      "sources": [],
+      "status": null,
+      "website": null
     },
     {
       "api": null,
@@ -13094,6 +13305,53 @@
       "api_docs": null,
       "certificates": [
         {
+          "date": "2026-10-30",
+          "number": "OCA.0201.0205.CSMS",
+          "ocpp_version": "2.0.1",
+          "software_version": "v1.0.0",
+          "type": "Core + S",
+          "url": "https://openchargealliance.org/wp-content/uploads/2026/11/Certificate_OCA.0201.0205.CSMS_T-Power.pdf"
+        }
+      ],
+      "changelog": null,
+      "company": "T-Power Pty Ltd",
+      "company_founded": null,
+      "deployment": null,
+      "eichrecht": null,
+      "features_certified": [
+        "Core",
+        "Advanced Security"
+      ],
+      "features_documented": [],
+      "first_release": null,
+      "hq_city": null,
+      "hq_country": null,
+      "id": "t-power-pty-ltd-t-power-csms",
+      "iso15118": null,
+      "latest_version": null,
+      "latest_version_date": null,
+      "license": null,
+      "name": "T-Power CSMS",
+      "notes": null,
+      "oca_company_url": "https://openchargealliance.org/participants/t-power-pty-ltd/",
+      "ocpi": null,
+      "ocpp_versions": [
+        "2.0.1"
+      ],
+      "pricing": null,
+      "pricing_url": null,
+      "repo": null,
+      "repo_url": null,
+      "source_available": null,
+      "sources": [],
+      "status": null,
+      "website": null
+    },
+    {
+      "api": null,
+      "api_docs": null,
+      "certificates": [
+        {
           "date": "2021-06-25",
           "number": "OCA.0016.0011.CSMS",
           "ocpp_version": "1.6",
@@ -13658,6 +13916,54 @@
       "latest_version_date": null,
       "license": null,
       "name": "UNIEV-CSMS",
+      "notes": null,
+      "oca_company_url": null,
+      "ocpi": null,
+      "ocpp_versions": [
+        "1.6"
+      ],
+      "pricing": null,
+      "pricing_url": null,
+      "repo": null,
+      "repo_url": null,
+      "source_available": null,
+      "sources": [],
+      "status": null,
+      "website": null
+    },
+    {
+      "api": null,
+      "api_docs": null,
+      "certificates": [
+        {
+          "date": "2026-11-26",
+          "number": "OCA.0016.1326.CSMS",
+          "ocpp_version": "1.6",
+          "software_version": "1.0.0",
+          "type": "Core + S + C",
+          "url": "https://openchargealliance.org/wp-content/uploads/2026/12/Certificate_OCA.0016.1326.CSMS_UnitConnect.pdf"
+        }
+      ],
+      "changelog": null,
+      "company": "UnitConnect",
+      "company_founded": null,
+      "deployment": null,
+      "eichrecht": null,
+      "features_certified": [
+        "Core",
+        "Advanced Security",
+        "Smart Charging"
+      ],
+      "features_documented": [],
+      "first_release": null,
+      "hq_city": null,
+      "hq_country": null,
+      "id": "unitconnect-wecha-csms",
+      "iso15118": null,
+      "latest_version": null,
+      "latest_version_date": null,
+      "license": null,
+      "name": "WECHA_CSMS",
       "notes": null,
       "oca_company_url": null,
       "ocpi": null,
@@ -14361,6 +14667,53 @@
       ],
       "status": null,
       "website": "https://wevo.energy"
+    },
+    {
+      "api": null,
+      "api_docs": null,
+      "certificates": [
+        {
+          "date": "2026-11-12",
+          "number": "OCA.0016.1316.CSMS",
+          "ocpp_version": "1.6",
+          "software_version": null,
+          "type": "Core + C",
+          "url": "https://openchargealliance.org/wp-content/uploads/2026/12/Certificate_OCA.0016.1316.CSMS_WINGSIDE.pdf"
+        }
+      ],
+      "changelog": null,
+      "company": "WINGSIDE Inc.",
+      "company_founded": null,
+      "deployment": null,
+      "eichrecht": null,
+      "features_certified": [
+        "Core",
+        "Smart Charging"
+      ],
+      "features_documented": [],
+      "first_release": null,
+      "hq_city": null,
+      "hq_country": null,
+      "id": "wingside-inc-strikon-csms-ocpp-1-6-j",
+      "iso15118": null,
+      "latest_version": null,
+      "latest_version_date": null,
+      "license": null,
+      "name": "STRIKON CSMS (OCPP 1.6-J)",
+      "notes": null,
+      "oca_company_url": "https://openchargealliance.org/participants/wingside-inc/",
+      "ocpi": null,
+      "ocpp_versions": [
+        "1.6"
+      ],
+      "pricing": null,
+      "pricing_url": null,
+      "repo": null,
+      "repo_url": null,
+      "source_available": null,
+      "sources": [],
+      "status": null,
+      "website": null
     },
     {
       "api": null,

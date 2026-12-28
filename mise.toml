@@ -64,13 +64,14 @@ dir = "site"
 run = "npm ci"
 
 [tasks.site-fixture]
-description = "Regenerate site/fixtures/data/ from site/fixtures/repos.enriched.csv"
+description = "Regenerate site/fixtures/data/ from the CSVs in site/fixtures/"
 run = [
   'mkdir -p site/fixtures/data',
   # The CSMS payload and its manifest entry come from data/ as committed; render
-  # then adds the projects entry, rendered by the real exporter.
+  # and resources then replace the other entries, with the real exporter.
   'cp data/csms.json data/manifest.json site/fixtures/data/',
   'python pipeline.py render --in site/fixtures/repos.enriched.csv --out /dev/null --export-dir site/fixtures/data',
+  'python pipeline.py resources --in site/fixtures/resources.csv --readme "" --export-dir site/fixtures/data',
 ]
 
 [tasks.site-dev]

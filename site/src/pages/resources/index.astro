@@ -1,0 +1,262 @@
+---
+import CommercialBadge from '../../components/CommercialBadge.astro';
+import CuratedFacts from '../../components/CuratedFacts.astro';
+import Base from '../../layouts/Base.astro';
+import { protocolLabel } from '../../lib/counts';
+import { getData } from '../../lib/data';
+import { FACTS, FACT_KEYS, factOptions } from '../../lib/facts';
+import { KINDS, listedResources, type FilterResource } from '../../lib/resources';
+import { safeHref } from '../../lib/safe-href';
+import { CONTRIBUTING_URL } from '../../lib/site';
+import { url } from '../../lib/url';
+
+const resources = listedResources(getData().resources);
+const groups = KINDS.map((k) => ({ ...k, items: resources.filter((r) => r.kind === k.kind) })).filter(
+  (group) => group.items.length,
+);
+
+const filterData: FilterResource[] = resources.map((r) => ({
+  id: r.id,
+  kind: r.kind,
+  pricing: r.pricing,
+  source_model: r.source_model,
+  deployment: r.deployment,
+}));
+// Inline JSON: escape `<` so no value can close the script element.
+const json = JSON.stringify(filterData).replace(/</g, '\\u003c');
+
+const filters = [
+  { key: 'kind', title: 'Kind', any: 'All kinds', options: groups.map((g) => ({ value: g.kind, label: g.title })) },
+  ...FACT_KEYS.map((key) => ({
+    key,
+    title: FACTS[key].title,
+    any: FACTS[key].any,
+    options: factOptions(key, resources),
+  })),
+];
+---
+
+<Base
+  title="Resources"
+  current="resources"
+  description="Hosted test tools, official test programmes, datasets and data APIs for EV charging, with their pricing, licences, sources and check date."
+>
+  <div class="container page">
+    <header class="intro">
+      <h1>Resources</h1>
+      <p>
+        Hosted test tools, official programmes, datasets and data APIs that are not projects of the{' '}
+        <a href={url('projects/')}>Developer Tools</a> directory. “Commercial” marks a paid or freemium offer. A missing
+        value means unknown, never “no” and never “free”.
+      </p>
+    </header>
+
+    <noscript>
+      <div class="noscript">
+        <p>Filtering needs JavaScript. This page shows every resource, whatever filters its address holds.</p>
+      </div>
+    </noscript>
+
+    <form id="filters" class="filters" aria-label="Filters" hidden>
+      {
+        filters.map((f) => (
+          <div class="field">
+            <label for={`f-${f.key}`}>{f.title}</label>
+            <select id={`f-${f.key}`} name={f.key}>
+              <option value="">{f.any}</option>
+              {f.options.map((o) => (
+                <option value={o.value}>{o.label}</option>
+              ))}
+            </select>
+          </div>
+        ))
+      }
+      <button id="filters-reset" class="button button-secondary" type="button">Reset filters</button>
+    </form>
+
+    <p id="results-count" class="count" aria-live="polite">{`${resources.length} of ${resources.length} resources`}</p>
+    <p id="results-empty" class="empty" hidden={resources.length > 0}>
+      No resource matches these filters. If one is missing, <a href={CONTRIBUTING_URL}>propose it on GitHub</a>.
+    </p>
+
+    {
+      groups.map((group) => (
+        <section aria-labelledby={group.id} data-kind={group.kind}>
+          <h2 id={group.id}>{group.title}</h2>
+          <ul class="cards">
+            {group.items.map((r) => (
+              <li class="card" id={r.id} data-id={r.id}>
+                <div class="card-head">
+                  <h3>{safeHref(r.url) ? <a href={r.url}>{r.name}</a> : r.name}</h3>
+                  <CommercialBadge facts={r} />
+                </div>
+                <p class="card-meta mono">
+                  {r.categories.map((c) => `${protocolLabel(c.main)} › ${c.sub}`).join(' · ')}
+                </p>
+                <p class="card-desc">{`${r.description.replace(/\.$/, '')}.`}</p>
+                {r.links.length > 0 && (
+                  <ul class="links" aria-label={`Links of ${r.name}`}>
+                    {r.links.map((l) => (
+                      <li>{safeHref(l.url) ? <a href={l.url}>{l.text}</a> : l.text}</li>
+                    ))}
+                  </ul>
+                )}
+                <CuratedFacts facts={r} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+
+  <script type="application/json" id="resources-data" is:inline set:html={json} />
+</Base>
+
+<script>
+  import { initResources } from '../../scripts/resources';
+
+  initResources();
+</script>
+
+<style>
+  .page {
+    padding-top: 40px;
+    padding-bottom: 56px;
+  }
+
+  .intro {
+    max-width: 760px;
+    padding-bottom: 24px;
+  }
+
+  .noscript {
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    margin: 0 0 10px;
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .intro p {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--color-body-soft);
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px;
+    margin: 0 0 16px;
+  }
+
+  [hidden] {
+    display: none;
+  }
+
+  .filters .button {
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 180px;
+    gap: 8px;
+  }
+
+  label {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  select {
+    font: inherit;
+    font-size: 16px;
+    min-height: var(--target-min);
+    padding: 0 10px;
+    border: 1px solid #8b968f;
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  .count {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  h2 {
+    margin: 32px 0 12px;
+    font-size: 22px;
+    font-weight: 600;
+  }
+
+  .cards,
+  .links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .card[hidden] {
+    display: none;
+  }
+
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .card-meta {
+    margin: 0;
+    font-size: 13px;
+    color: var(--color-muted);
+  }
+
+  .card-desc {
+    margin: 0;
+    font-size: 15px;
+    color: var(--color-body);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    font-size: 15px;
+  }
+</style>

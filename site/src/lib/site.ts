@@ -8,6 +8,7 @@ export const CONTRIBUTING_URL = `${REPO_URL}/blob/main/CONTRIBUTING.md`;
 export const NAV = [
   { key: 'specifications', label: 'Specifications', path: 'specifications/' },
   { key: 'projects', label: 'Developer Tools', path: 'projects/' },
+  { key: 'resources', label: 'Resources', path: 'resources/' },
   { key: 'csms', label: 'CSMS Directory', path: 'csms/' },
   { key: 'regulations', label: 'Regulations', path: 'regulations/' },
 ] as const;

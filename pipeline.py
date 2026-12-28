@@ -2676,13 +2676,15 @@ def render_resources(args):
   network: whoever edits the CSV can refresh the README from a fresh clone.
   """
   rows = resources.load(CATEGORY_TREE, args.infile)
-  with open(args.readme, "r", encoding="utf-8") as f:
-    content = f.read()
-  for kind, body in resources.render_blocks(rows).items():
-    content = _replace_between_markers(
-      content, body, resources.MARKER_BEGIN.format(kind),
-      resources.MARKER_END.format(kind), args.readme)
-  outputs = {args.readme: content}
+  outputs = {}
+  if args.readme:
+    with open(args.readme, "r", encoding="utf-8") as f:
+      content = f.read()
+    for kind, body in resources.render_blocks(rows).items():
+      content = _replace_between_markers(
+        content, body, resources.MARKER_BEGIN.format(kind),
+        resources.MARKER_END.format(kind), args.readme)
+    outputs[args.readme] = content
   export_dir = getattr(args, "export_dir", None)
   if export_dir:
     facts = resources.project_facts(rows)
@@ -2708,7 +2710,8 @@ def render_resources(args):
     os.makedirs(export_dir, exist_ok=True)
   # Together, so that a failed export does not leave the README ahead of data/.
   write_all_atomic(outputs)
-  print(f"✅ Injected the resources.csv blocks into {args.readme}")
+  if args.readme:
+    print(f"✅ Injected the resources.csv blocks into {args.readme}")
   if export_dir:
     for path, _, _, count in entries.values():
       print(f"✅ Wrote {path} ({count} records)")
@@ -2770,7 +2773,8 @@ def main():
                                "blocks into the README (offline).")
   p_resources.add_argument("--in", dest="infile", default=resources.RESOURCES_PATH,
                            help="Curated CSV path.")
-  p_resources.add_argument("--readme", default=README_PATH, help="README to update.")
+  p_resources.add_argument("--readme", default=README_PATH,
+                           help="README to update; empty to write the export only.")
   p_resources.add_argument("--export-dir", help="Also write the public JSON export "
                            f"({RESOURCES_EXPORT}, {PROJECT_FACTS_EXPORT} + "
                            f"{MANIFEST_EXPORT}) to this directory "

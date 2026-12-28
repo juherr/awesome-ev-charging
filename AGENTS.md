@@ -102,8 +102,8 @@ file below; what each covers in detail is in
   once `REPO_OVERRIDES` applies, claims a certification (the published README
   follows at the next render), and `HAND_LISTED_REPOS` matches the repositories
   the README lists by hand, so the generated listing skips them.
-- `tests/test_site_fixture.py` — `site/fixtures/data/` is a fresh render of
-  `site/fixtures/repos.enriched.csv`; fix with `mise run site-fixture`.
+- `tests/test_site_fixture.py` — `site/fixtures/data/` is a fresh render of the
+  two CSVs of `site/fixtures/`; fix with `mise run site-fixture`.
 
 Markdown is linted by `npx markdownlint-cli2` (config in
 `.markdownlint-cli2.jsonc`): every tracked `*.md`, dot-directories and the

@@ -184,8 +184,30 @@ svg {
   border-color: var(--badge-dormant-border);
 }
 
+/* The price, from the curated facts: not a curation state. */
+.badge-commercial {
+  gap: 4px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border-color: var(--color-ink);
+}
+
 .badge-to_refine {
   background: transparent;
   color: var(--badge-refine-text);
   border: 1px dashed var(--badge-refine-border);
+}
+
+/* What a directory cannot do without its script. */
+.noscript {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  font-size: 14px;
+  color: var(--color-body-soft);
+}
+
+.noscript p {
+  margin: 0;
 }
