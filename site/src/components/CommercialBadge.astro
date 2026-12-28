@@ -1,16 +1,14 @@
 ---
-import type { CuratedFacts } from '../lib/data';
-import { isCommercial } from '../lib/facts';
-
 interface Props {
-  facts: Pick<CuratedFacts, 'pricing'> | undefined;
+  /** The caller's rule: `isCommercial` of lib/facts.ts, or `isSold` of lib/csms.ts. */
+  commercial: boolean;
 }
 
-const { facts } = Astro.props;
+const { commercial } = Astro.props;
 ---
 
 {
-  isCommercial(facts) && (
+  commercial && (
     <span class="badge badge-commercial">
       <span aria-hidden="true">💲</span> Commercial
     </span>

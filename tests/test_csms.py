@@ -484,6 +484,23 @@ def test_committed_markdown_matches_a_fresh_render(monkeypatch):
     "csms-features.md is stale — re-run `python csms.py render`"
 
 
+# --- The commercial marker ---------------------------------------------------
+
+def test_the_marker_follows_the_price_and_never_an_unknown_one(monkeypatch):
+  stub_github(monkeypatch)
+  marked = [
+    pricing for pricing in ("", *csms.PRICING_VOCAB)
+    if "💲" in csms.render_row(csms.new_entry("X", "C") | {"pricing": pricing})[0]]
+  assert marked == ["Price list", "On request"]
+
+
+def test_curated_prices_use_the_vocabulary_and_name_their_page():
+  for row in csms.read_csv(csms.VENDORS_PATH, fields=csms.VENDOR_FIELDS):
+    assert row["pricing"] in ("", *csms.PRICING_VOCAB), row["slug"]
+    if row["pricing"] in csms.SOLD_PRICING:
+      assert row["pricing_url"], row["slug"]
+
+
 # --- Certificate changes between two mirrors ---------------------------------
 
 def mirrored(number, company="KEVIT", link="https://oca.example/kevit/"):

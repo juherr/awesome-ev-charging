@@ -514,9 +514,11 @@ the product lacks it.
   entry in `PRODUCT_ALIASES` in `csms.py`. Only merge when the certificates
   clearly describe one platform — a vendor may genuinely ship two CSMS.
 - **`pricing` uses one of four values**, with the page in `pricing_url`:
-  `Price list` (figures published), `On request` (pricing page quotes nothing),
-  `Published` (page exists, contents unverified), `Free (self-hosted)`
-  (source-available software).
+  `Price list` (figures published), `On request` (the page offers the product on
+  quote, or sells it without a figure), `Published` (page exists, but it was not
+  read or does not say how the product is sold), `Free (self-hosted)`
+  (source-available software). The first two mark the product 💲, so use them only
+  when the page itself shows that the product is sold.
 - The hand-authored prose in `docs/csms-methodology.md` quotes a few figures from
   the registry (certificate counts, the share of Korean certificates). Nothing
   regenerates those — re-check them after a `csms.py fetch` that moves the

@@ -192,7 +192,9 @@ filed under the CSMS product type — those are left alone.
 ## Column semantics
 
 **Product** links to the vendor's own site, or to the repository for a
-source-available project. **Company** links to the vendor's **OCA participant
+source-available project. **💲** after the product is derived from `pricing` (`Price
+list` or `On request`), never typed: the vendor sells the product. No marker means
+free, or, most often, unverified. **Company** links to the vendor's **OCA participant
 page** where the registry provides one (about half of the certificates); that page
 lists the vendor's certificates and postal address.
 

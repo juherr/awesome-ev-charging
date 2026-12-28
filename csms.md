@@ -38,7 +38,9 @@ redistribute.
 ## The directory
 
 `Product` links to the vendor's site (or its repository), `Company` to its OCA
-participant page. `API` is `Y` when a reliable source documents an API, linked
+participant page. 💲 after a product marks one whose vendor publishes a price list
+or sells it on quote. A product without it is not guaranteed to be free: its price
+is usually just unverified. `API` is `Y` when a reliable source documents an API, linked
 when that documentation is public and unlinked when it sits behind a login.
 
 <!-- BEGIN GENERATED CSMS -->
@@ -134,7 +136,7 @@ when that documentation is public and unlinked when it sits behind a login.
 | ELVIS | LS E-Link Co.,Ltd | 1.6 | [1.6 Full (1.0.0)](https://openchargealliance.org/wp-content/uploads/2023/12/Certificate_OCA.0016.0323.CSMS_LS-E-Link-Co.Ltd_.pdf) · [1.6 Security (1.0.0)](https://openchargealliance.org/wp-content/uploads/2023/12/Certificate_OCA.0016.0324.CSMS_LS-E-Link-Co.Ltd_.pdf) | — | — | — | — | — |
 | Elvo Platform – CSMS | [Elvo Technology](https://openchargealliance.org/participants/elvo-technology/) | 1.6, 2.0.1 | [1.6 Full (1.5)](https://openchargealliance.org/wp-content/uploads/2023/12/Certificate_OCA.0016.0336.CSMS_ELVO-TECHNOLOGY-SRL.pdf) · [1.6 Full + Security (1.6-J)](https://openchargealliance.org/wp-content/uploads/2025/07/Certificate_OCA.0016.1071.CSMS_Elvo.pdf) · [2.0.1 Core + S + C + I (1.6)](https://openchargealliance.org/wp-content/uploads/2026/12/Certificate_OCA.0201.0219.CSMS_Elvo.pdf) | — | — | — | — | — |
 | EM-CSMS | HKD Green Tech UG | 1.6 | [1.6 Full (1.1.0)](https://openchargealliance.org/wp-content/uploads/2023/12/Certificate_OCA.0016.0357.CSMS_HKD-Green-Tech-UG.pdf) · [1.6 Security (1.1.0)](https://openchargealliance.org/wp-content/uploads/2023/12/Certificate_OCA.0016.0358.CSMS_HKD-Green-Tech-UG.pdf) | — | — | — | — | — |
-| [eMabler](https://emabler.com/) | eMabler | — | — | — | — | [Y](https://docs.emabler.com/docs/api-v2-documentation) | saas | active |
+| [eMabler](https://emabler.com/) 💲 | eMabler | — | — | — | — | [Y](https://docs.emabler.com/docs/api-v2-documentation) | saas | active |
 | [emPACT](https://electricmiles.com/) | Electric Miles Limited | — | — | — | — | — | saas | active |
 | [Eneliver Cloud](https://eneliver.com/) | Eneliver Inc. | 1.6, 2.0.1 | — | — | — | — | saas | active |
 | [EO Cloud](https://www.eocharging.com/) | EO Charging (Juuce Limited) | — | — | — | — | — | saas | active |
@@ -175,7 +177,7 @@ when that documentation is public and unlinked when it sits behind a login.
 | evSystem | [Powercube Korea Co., Ltd.](https://openchargealliance.org/participants/powercube-korea-co-ltd/) | 1.6 | [1.6 Full (1.0)](https://openchargealliance.org/wp-content/uploads/2023/12/Certificate_OCA00160148CSMS_Powercube.pdf) | — | — | — | — | — |
 | [EVtivity CSMS](https://evtivity.com) | EVtivity | 1.6, 2.0.1, 2.1 | — | [Y](https://github.com/EVtivity/evtivity-csms) | [Y](https://evtivity.com/docs/csms/roaming) | [Y](https://evtivity.com/api-reference) | self-hosted | active |
 | [Exploren](https://exploren.com.au/) | EVSE Australia Pty Ltd | 1.6, 2.0.1 | — | — | — | — | saas | active |
-| [EzDIS](https://www.ezdis.net/) | EzDIS | 1.6, 2.0.1 | — | — | [Y](https://www.ezdis.net/en/free-ocpp-server) | — | saas | active |
+| [EzDIS](https://www.ezdis.net/) 💲 | EzDIS | 1.6, 2.0.1 | — | — | [Y](https://www.ezdis.net/en/free-ocpp-server) | — | saas | active |
 | FILTSON EV | SG Safety Corp. | 1.6 | [1.6 Full + Security (1.0.0)](https://openchargealliance.org/wp-content/uploads/2025/10/Certificate_OCA.0016.0114.CSMS_SG_Safety_Corp.pdf) | — | — | — | — | — |
 | [FITS eMobility Cloud](https://www.emobilitycloud.de/) | Fink IT-Solutions GmbH & Co. KG | — | — | — | — | — | saas | active |
 | Flipturn CSMS | [Flipturn](https://openchargealliance.org/participants/flipturn/) | 2.0.1 | [2.0.1 Core + S + C](https://openchargealliance.org/wp-content/uploads/2026/09/Certificate_OCA.0201.0185.CSMS_Flipturn.pdf) | — | — | — | — | — |
@@ -183,7 +185,7 @@ when that documentation is public and unlinked when it sits behind a login.
 | [Fuuse](https://fuuse.io/) | [Fuuse Ltd](https://openchargealliance.org/participants/fuuse/) | 1.6, 2.0.1 | [1.6 Full (c1.6)](https://openchargealliance.org/wp-content/uploads/2025/02/Certificate_OCA.0016.0993.CSMS_Fuuse.pdf) · [2.0.1 Core + S (c2.0)](https://openchargealliance.org/wp-content/uploads/2025/03/Certificate_OCA.0201.0072.CSMS_Fuuse.pdf) | — | — | [Y](https://developer.fuuse.io) | saas | — |
 | GAIAS CSMS | [GAIAS](https://openchargealliance.org/participants/gaias/) | 1.6 | [1.6 Core + S + C (OCPP-1.6)](https://openchargealliance.org/wp-content/uploads/2026/04/Certificate_OCA.0016.1210.CSMS_GAIAS.pdf) | — | — | — | — | — |
 | GCharger | G-CONNECT | 1.6 | [1.6 Full (1.0)](https://openchargealliance.org/wp-content/uploads/2023/12/Certificate_OCA00160049CSMS_G-CONNECT.pdf) · [1.6 Security (1.0)](https://openchargealliance.org/wp-content/uploads/2023/12/Certificate_OCA00160050CSMS_G-CONNECT.pdf) | — | — | — | — | — |
-| [GFO Omni](https://greenfinops.io/) | GreenFinOps SAS | 1.6, 2.0.1, 2.1 | — | — | [Y](https://greenfinops.io/solutions/ocpp) | [Y](https://greenfinops.io/developers) | saas | active |
+| [GFO Omni](https://greenfinops.io/) 💲 | GreenFinOps SAS | 1.6, 2.0.1, 2.1 | — | — | [Y](https://greenfinops.io/solutions/ocpp) | [Y](https://greenfinops.io/developers) | saas | active |
 | [GivEVC](https://github.com/DJBenson/GivEVC-OCPPv2) | DJBenson | 1.6 | — | [Y](https://github.com/DJBenson/GivEVC-OCPPv2) | — | — | self-hosted | active |
 | Gnrgy Vega | [GNRGY LTD](https://openchargealliance.org/participants/gnrgy-ltd/) | 1.6 | [1.6 Full (v1.7.0)](https://openchargealliance.org/wp-content/uploads/2025/02/Certificate_OCA.0016.0986.GNRGY_.pdf) | — | — | — | — | — |
 | goEgoNetwork CSMS | Impactware Technology Solutions Pvt. Ltd. | 1.6 | [1.6 Full (v1.1.0)](https://openchargealliance.org/wp-content/uploads/2023/12/Certificate_OCA00160027CSMS_Impactware-TS.pdf) | — | — | — | — | — |
@@ -246,7 +248,7 @@ when that documentation is public and unlinked when it sits behind a login.
 | [MobilyWeb](https://parera-mobilite.fr/) | MobilyGreen (Groupe PARERA) | 1.5, 1.6 | — | — | — | — | saas | active |
 | MOG Server | Moderntec | 1.6 | [1.6 Full (1.0.0)](https://openchargealliance.org/wp-content/uploads/2023/12/Certificate_OCA.0016.0346.CSMS_MODERNTEC-Co.Ltd_.pdf) · [1.6 Security (1.0.0)](https://openchargealliance.org/wp-content/uploads/2023/12/Certificate_OCA.0016.0347.CSMS_MODERNTEC-Co.Ltd_.pdf) | — | — | — | — | — |
 | MON-CSMS-V10 | ManageOn | 1.6 | [1.6 Full (v1.0)](https://openchargealliance.org/wp-content/uploads/2023/12/Certificate_OCA00160066CSMS_ManageOn.pdf) | — | — | — | — | — |
-| [Monta](https://monta.com/) | Monta | — | — | — | — | [Y](https://developer.monta.com) | saas | active |
+| [Monta](https://monta.com/) 💲 | Monta | — | — | — | — | [Y](https://developer.monta.com) | saas | active |
 | [Moov.olt](https://github.com/FlipSoftware/moovolt-csms) | FlipSoftware | 1.6 | — | [Y](https://github.com/FlipSoftware/moovolt-csms) | — | — | self-hosted | active |
 | Muffin EV | SK Energy | 1.6 | [1.6 Full (1.0)](https://openchargealliance.org/wp-content/uploads/2023/12/Certificate_OCA00160156CSMS_SK-Energy.pdf) | — | — | — | — | — |
 | [my.powerland](https://www.powerland.be/) | Powerland | — | — | — | — | — | saas | active |
@@ -324,17 +326,17 @@ when that documentation is public and unlinked when it sits behind a login.
 | TSCT CSMS OCPP 1.6 server | [TSCT Co, Ltd](https://openchargealliance.org/participants/tsct-co-ltd/) | 1.6 | [1.6 Full (1.0.0)](https://openchargealliance.org/wp-content/uploads/2023/12/Certificate_OCA.0016.0340.CSMS_TaeSeongConTech.pdf) · [1.6 Security (1.0.0)](https://openchargealliance.org/wp-content/uploads/2023/12/Certificate_OCA.0016.0341.CSMS_TaeSeongConTech.pdf) | — | — | — | — | — |
 | UNIEV-CSMS | UNIEV Inc. | 1.6 | [1.6 Full (1.1.0)](https://openchargealliance.org/wp-content/uploads/2023/12/Certificate_OCA00160150CSMS_UNIEV.pdf) · [1.6 Security (1.0.0)](https://openchargealliance.org/wp-content/uploads/2023/12/Certificate_OCA00160151CSMS_UNIEV.pdf) | — | — | — | — | — |
 | Vampire Energy Platform | [VAMPIRE PAY SRL](https://openchargealliance.org/participants/vampire-pay-srl/) | 1.6 | [1.6 Core + S + C (1.0)](https://openchargealliance.org/wp-content/uploads/2026/08/Certificate_OCA.0016.1272.CSMS_VAMPIRE_PAY_SRL.pdf) | — | — | — | — | — |
-| [vaylens](https://vaylens.com/) | vaylens GmbH (KOSTAL Group) | 1.5, 1.6, 2.x | — | — | — | [Y](https://api.vaylens.com/ui/interfaces) | saas | active |
+| [vaylens](https://vaylens.com/) 💲 | vaylens GmbH (KOSTAL Group) | 1.5, 1.6, 2.x | — | — | — | [Y](https://api.vaylens.com/ui/interfaces) | saas | active |
 | VEV-IQ | [VEV PLATFORM SERVICES FRANCE](https://openchargealliance.org/participants/vev-platform-services-france/) | 1.6 | [1.6 Full + Security (V1.7.76)](https://openchargealliance.org/wp-content/uploads/2025/03/Certificate_OCA.0016.1010.CSMS_VEV.pdf) | — | — | — | — | — |
 | [Virta](https://www.virta.global/) | Liikennevirta Oy (Virta) | — | — | — | — | — | saas | active |
 | Volt Up | LG Uplus | 1.6 | [1.6 Full (1.0)](https://openchargealliance.org/wp-content/uploads/2023/12/Certificate_OCA.0016.0411.CSMS_LG-Uplus.pdf) · [1.6 Security (1.0)](https://openchargealliance.org/wp-content/uploads/2023/12/Certificate_OCA.0016.0412.CSMS_LG-Uplus.pdf) | — | — | — | — | — |
 | [VoltBras](https://voltbras.com/) | Voltbras Eletropostos Agenciamento LTDA | — | — | — | — | — | saas | active |
-| [Voltmint](https://voltmint.com/) | — | 1.6 | — | — | — | — | saas | — |
+| [Voltmint](https://voltmint.com/) 💲 | — | 1.6 | — | — | — | — | saas | — |
 | Voltra Console - CSMS | [Voltra Energy Inc.](https://openchargealliance.org/participants/voltra-energy/) | 1.6 | [1.6 Core + S + C (v2.0)](https://openchargealliance.org/wp-content/uploads/2026/04/Certificate_OCA.0016.1219.CSMS_Voltra.pdf) | — | — | — | — | — |
 | Voltrelli CSMS | [Smart Business & Technologies Solutions SRL](https://openchargealliance.org/participants/smart-business-technologies-solutions-srl/) | 1.6 | [1.6 Core + S + C (1.6J)](https://openchargealliance.org/wp-content/uploads/2026/01/Certificate_OCA.0016.1186.CSMS_SB-TS.pdf) | — | — | — | — | — |
 | VoltUp CSMS | LG Uplus VoltUp Corp. | 1.6 | [1.6 Full + Security (2.0.0)](https://openchargealliance.org/wp-content/uploads/2024/11/Certificate_OCA.0016.0911.CSMS_LG_Uplus_VoltUp_corp.pdf) | — | — | — | — | — |
 | [WATER CSMS](https://bep.co.kr) | Brite Energy Partners | 1.6 | [1.6 Full (1.0)](https://openchargealliance.org/wp-content/uploads/2023/12/Certificate_OCA.0016.0423.CSMS_Brite-Energy-Partners.pdf) · [1.6 Security (1.0)](https://openchargealliance.org/wp-content/uploads/2023/12/Certificate_OCA.0016.0424.CSMS_Brite-Energy-Partners.pdf) | — | — | — | — | — |
-| [Waybler Connect](https://waybler.com/) | Waybler AB | 1.6 | — | — | Y | [Y](https://api.waybler.com/swagger) | saas | active |
+| [Waybler Connect](https://waybler.com/) 💲 | Waybler AB | 1.6 | — | — | Y | [Y](https://api.waybler.com/swagger) | saas | active |
 | WECHA_CSMS | UnitConnect | 1.6 | [1.6 Core + S + C (1.0.0)](https://openchargealliance.org/wp-content/uploads/2026/12/Certificate_OCA.0016.1326.CSMS_UnitConnect.pdf) | — | — | — | — | — |
 | [Wevo Energy Platform](https://wevo.energy) | [Wevo Energy](https://openchargealliance.org/participants/wevo-energy/) | 1.6, 2.0.1 | [1.6 Full (1.0.1)](https://openchargealliance.org/wp-content/uploads/2023/12/Certificate_OCA.0016.0188.CSMS_WevoEnergy.pdf) · [1.6 Security (1.0.1)](https://openchargealliance.org/wp-content/uploads/2023/12/Certificate_OCA.0016.0189.CSMS_WevoEnergy.pdf) · [2.0.1 Core (OCPP2 1.0.0)](https://openchargealliance.org/wp-content/uploads/2024/05/Certificate_OCA.0201.0034.CSMS_Wevo-Energy.pdf) | — | — | — | — | — |
 | [WirelaneOS](https://wirelane.com/) | Wirelane GmbH | — | — | — | — | — | saas | active |

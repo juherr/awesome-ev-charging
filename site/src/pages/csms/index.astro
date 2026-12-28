@@ -1,4 +1,5 @@
 ---
+import CommercialBadge from '../../components/CommercialBadge.astro';
 import Base from '../../layouts/Base.astro';
 import { getData, type CsmsProduct } from '../../lib/data';
 import {
@@ -6,10 +7,15 @@ import {
   certificateLabel,
   csmsSearchText,
   deploymentLabel,
+  deploymentOptions,
+  deploymentValues,
   featureLabel,
   featureLinks,
+  isSold,
   ocpiCell,
   ocppCell,
+  ocppOptions,
+  ocppValues,
   productHref,
   sortedCertificates,
   sourceRef,
@@ -80,6 +86,10 @@ function facts(p: CsmsProduct): { label: string; value: string; href?: string | 
           <strong>Documented by the vendor</strong>: stated in the vendor’s own documentation, with a source — not a
           certification. The two are listed apart in each product’s details.
         </li>
+        <li>
+          <strong>Commercial</strong> marks a product whose vendor publishes a price list or sells it on quote. A product
+          without it is not guaranteed to be free: its price is usually unverified.
+        </li>
       </ul>
       <p class="legend-more">
         How the data is gathered: <a href={methodologyUrl}>methodology</a>. The same directory as Markdown:
@@ -87,14 +97,39 @@ function facts(p: CsmsProduct): { label: string; value: string; href?: string | 
       </p>
     </section>
 
+    <noscript>
+      <div class="noscript">
+        <p>Filtering needs JavaScript. This page shows every product, whatever filters its address holds.</p>
+      </div>
+    </noscript>
+
     <form id="csms-filters" class="filters" role="search" aria-label="Filter products" hidden>
       <div class="field">
         <label for="c-q">Search products and companies</label>
         <input id="c-q" name="q" type="search" autocomplete="off" />
       </div>
+      <div class="field field-select">
+        <label for="c-ocpp">OCPP version</label>
+        <select id="c-ocpp" name="ocpp" aria-describedby="c-help">
+          <option value="">Any version</option>
+          {ocppOptions(products).map((o) => <option value={o.value}>{o.label}</option>)}
+        </select>
+      </div>
+      <div class="field field-select">
+        <label for="c-deployment">Deployment</label>
+        <select id="c-deployment" name="deployment" aria-describedby="c-help">
+          <option value="">Any deployment</option>
+          {deploymentOptions(products).map((o) => <option value={o.value}>{o.label}</option>)}
+        </select>
+      </div>
       <label class="check"><input id="c-certified" type="checkbox" name="certified" /> OCA certificate</label>
       <label class="check"><input id="c-source" type="checkbox" name="source" /> Source available</label>
+      <label class="check"><input id="c-ocpi" type="checkbox" name="ocpi" aria-describedby="c-help" /> OCPI attested</label>
       <button id="csms-reset" class="link-button" type="button">Reset</button>
+      <p id="c-help" class="filters-help">
+        OCPP versions are those certified by the OCA or claimed by the vendor. A product hidden by a filter may still
+        support it: for most products, OCPI and deployment are unknown.
+      </p>
     </form>
 
     <p id="csms-count" class="count" aria-live="polite">{total} of {total} products</p>
@@ -131,9 +166,12 @@ function facts(p: CsmsProduct): { label: string; value: string; href?: string | 
                   data-text={csmsSearchText(p)}
                   data-certified={p.certificates.length ? '1' : '0'}
                   data-source={p.source_available ? '1' : '0'}
+                  data-ocpi={ocpi ? '1' : '0'}
+                  data-ocpp={ocppValues(p).join(' ')}
+                  data-deployment={deploymentValues(p).join(' ')}
                 >
                   <th scope="row">
-                    {href ? <a href={href}>{p.name}</a> : p.name}
+                    {href ? <a href={href}>{p.name}</a> : p.name} <CommercialBadge commercial={isSold(p)} />
                     <a class="details-link" href={`#${p.id}`} aria-label={`Details of ${p.name}`}>
                       Details
                     </a>
@@ -198,6 +236,7 @@ function facts(p: CsmsProduct): { label: string; value: string; href?: string | 
           return (
             <article class="product" id={p.id} aria-labelledby={`${p.id}-name`}>
               <h3 id={`${p.id}-name`}>{href ? <a href={href}>{p.name}</a> : p.name}</h3>
+              <CommercialBadge commercial={isSold(p)} />
               <p class="product-meta">
                 {[p.company ?? `Company ${UNKNOWN_MARK}`, `Deployment ${deploymentLabel(p.deployment)}`, `Status ${statusLabel(p.status)}`].join(' · ')}
               </p>
@@ -373,7 +412,24 @@ function facts(p: CsmsProduct): { label: string; value: string; href?: string | 
     font-weight: 600;
   }
 
-  input[type='search'] {
+  .field-select {
+    flex: 1 1 150px;
+    max-width: 180px;
+  }
+
+  .filters-help {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: 13px;
+    color: var(--color-muted);
+  }
+
+  .noscript {
+    margin-bottom: 20px;
+  }
+
+  input[type='search'],
+  select {
     font: inherit;
     font-size: 16px;
     min-height: var(--target-min);

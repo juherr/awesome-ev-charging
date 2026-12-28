@@ -5,11 +5,15 @@ import {
   certificateLabel,
   csmsSearchText,
   deploymentLabel,
+  deploymentOptions,
+  deploymentValues,
   featureLabel,
   featureLinks,
+  isSold,
   matchesCsms,
   ocpiCell,
   ocppCell,
+  ocppOptions,
   parseCsmsState,
   productHref,
   serialiseCsmsState,
@@ -129,6 +133,13 @@ describe('labels', () => {
   });
 });
 
+describe('isSold', () => {
+  it('follows csms.is_commercial: a price list or a quote, nothing else', () => {
+    const sold = ['Price list', 'On request', 'Published', 'Free (self-hosted)', null].filter((pricing) => isSold({ pricing }));
+    expect(sold).toEqual(['Price list', 'On request']);
+  });
+});
+
 describe('sourceRef', () => {
   it('links a URL, and a contributor to their GitHub profile', () => {
     expect(sourceRef('https://a.example/x')).toEqual({ label: 'a.example', href: 'https://a.example/x' });
@@ -138,11 +149,11 @@ describe('sourceRef', () => {
 });
 
 describe('filter', () => {
-  const row = { text: csmsSearchText({ name: 'SteVe OCPP Pro', company: 'Powerfill Ltd' }), certified: true, source: false };
+  const row = { text: csmsSearchText({ name: 'SteVe OCPP Pro', company: 'Powerfill Ltd' }), certified: true, source: false, ocpi: true, ocpp: ['1.6', '2.0.1'], deployment: ['saas'] };
 
   it('shows everything by default', () => {
     expect(matchesCsms(row, DEFAULT_CSMS_STATE)).toBe(true);
-    expect(matchesCsms({ text: 'x', certified: false, source: false }, DEFAULT_CSMS_STATE)).toBe(true);
+    expect(matchesCsms({ ...row, ocpi: false, ocpp: ['unknown'], deployment: ['unknown'] }, DEFAULT_CSMS_STATE)).toBe(true);
   });
 
   it('matches every word of the query against product and company', () => {
@@ -154,15 +165,30 @@ describe('filter', () => {
   it('keeps only certified or source-available products when asked', () => {
     expect(matchesCsms(row, { ...DEFAULT_CSMS_STATE, certified: true })).toBe(true);
     expect(matchesCsms(row, { ...DEFAULT_CSMS_STATE, source: true })).toBe(false);
-    expect(matchesCsms(row, { q: '', certified: true, source: true })).toBe(false);
+    expect(matchesCsms(row, { ...DEFAULT_CSMS_STATE, certified: true, source: true })).toBe(false);
+  });
+
+  it('filters on OCPP, OCPI and deployment, unknown being its own value', () => {
+    expect(matchesCsms(row, { ...DEFAULT_CSMS_STATE, ocpp: '2.0.1', ocpi: true, deployment: 'saas' })).toBe(true);
+    expect(matchesCsms(row, { ...DEFAULT_CSMS_STATE, ocpp: '2.1' })).toBe(false);
+    expect(matchesCsms(row, { ...DEFAULT_CSMS_STATE, deployment: 'unknown' })).toBe(false);
+    expect(matchesCsms({ ...row, ocpi: false }, { ...DEFAULT_CSMS_STATE, ocpi: true })).toBe(false);
+    expect(matchesCsms({ ...row, ocpp: ['unknown'] }, { ...DEFAULT_CSMS_STATE, ocpp: 'unknown' })).toBe(true);
+  });
+
+  it('offers the values present, versions in order and Unknown last', () => {
+    const values = ocppOptions([{ ocpp_versions: null }, { ocpp_versions: ['2.0.1', '1.6'] }, { ocpp_versions: ['1.6'] }]);
+    expect(values.map((o) => o.value)).toEqual(['1.6', '2.0.1', 'unknown']);
+    expect(deploymentValues({ deployment: 'both' })).toEqual(['saas', 'self-hosted']);
+    expect(deploymentOptions([{ deployment: 'both' }]).map((o) => o.label)).toEqual(['SaaS', 'Self-hosted']);
   });
 
   it('round-trips through the URL and drops defaults', () => {
-    const state = { q: 'ampeco', certified: true, source: false };
-    expect(serialiseCsmsState(state)).toBe('q=ampeco&certified=1');
+    const state = { ...DEFAULT_CSMS_STATE, q: 'ampeco', certified: true, ocpi: true, ocpp: '2.0.1', deployment: 'unknown' };
+    expect(serialiseCsmsState(state)).toBe('q=ampeco&certified=1&ocpi=1&ocpp=2.0.1&deployment=unknown');
     expect(parseCsmsState(serialiseCsmsState(state))).toEqual(state);
     expect(serialiseCsmsState(DEFAULT_CSMS_STATE)).toBe('');
-    expect(parseCsmsState('?source=1&certified=0&q=%20')).toEqual({ q: '', certified: false, source: true });
+    expect(parseCsmsState('?source=1&certified=0&q=%20')).toEqual({ ...DEFAULT_CSMS_STATE, source: true });
   });
 
   it('reads an entry with no query, as Back may restore, as the defaults', () => {

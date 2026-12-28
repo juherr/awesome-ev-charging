@@ -21,12 +21,15 @@ Pages:
 
 The projects directory renders the whole list server-side, so browsing works without
 JavaScript. Filtering needs it, and so does a filtered address such as
-`/resources/?pricing=paid`: without it, both directories show their default list and a
+`/resources/?pricing=paid`: without it, each directory shows its default list and a
 notice says so. A small script filters, sorts and keeps the URL query parameters
 (`q`, `protocol`, `category`, `version`, `language`, `host`, `pricing`, `source`,
 `deployment`, `state`, `sort`) in sync. That logic lives in the pure module
 `site/src/lib/filter.ts`. The resources page works the same way with `kind`, `pricing`,
-`source` and `deployment` (`site/src/lib/resources.ts`).
+`source` and `deployment` (`site/src/lib/resources.ts`), and the CSMS directory with `q`,
+`ocpp`, `deployment`, `certified`, `source` and `ocpi` (`site/src/lib/csms.ts`). There, a
+product deployed both ways answers to each model, OCPI is a checkbox because it is only ever
+attested or unknown, and the badge follows the CSMS `pricing` vocabulary (`isSold`).
 
 The curated facts, their filters and the rule of the 💲 **Commercial** badge are in
 `site/src/lib/facts.ts`, shared by both pages. The badge is derived from `pricing`, never

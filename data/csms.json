@@ -1904,7 +1904,7 @@
       "ocpp_versions": [
         "2.0.1"
       ],
-      "pricing": "On request",
+      "pricing": "Published",
       "pricing_url": "https://chargelab.co/pricing",
       "repo": null,
       "repo_url": null,
@@ -4995,7 +4995,7 @@
       "oca_company_url": null,
       "ocpi": null,
       "ocpp_versions": null,
-      "pricing": "On request",
+      "pricing": "Published",
       "pricing_url": "https://evpassport.com/pricing",
       "repo": null,
       "repo_url": null,
@@ -7644,7 +7644,7 @@
         "1.5",
         "1.6"
       ],
-      "pricing": "Price list",
+      "pricing": "Published",
       "pricing_url": "https://www.invisia.ch/produkte/invisia-pay/",
       "repo": null,
       "repo_url": null,

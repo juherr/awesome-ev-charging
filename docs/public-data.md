@@ -232,7 +232,9 @@ The fields are `docs_url`, `source_model`, `code_license`, `data_license`, `pric
 `license` of `projects.json`, which is what GitHub detects.
 
 **The 💲 of the Markdown is not a field.** Derive it: a resource or a project is
-commercial when `pricing` is `freemium` or `paid`. Its absence does not mean free.
+commercial when `pricing` is `freemium` or `paid`; a CSMS product, whose `pricing` has
+its own vocabulary, when it is `Price list` or `On request`. Its absence does not mean
+free.
 
 ## Determinism
 

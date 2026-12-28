@@ -19,6 +19,35 @@ test('combines filters, and keeps them on reload', async ({ page }) => {
   await expect(page.locator('#csms-count')).toHaveText(`${certifiedOpen.length} of ${csmsProducts.length} products`);
 });
 
+test('filters on OCPP version, OCPI and deployment', async ({ page }) => {
+  const saas = csmsProducts.filter((p) => ['saas', 'both'].includes(p.deployment ?? ''));
+  const saas16 = saas.filter((p) => p.ocpp_versions?.includes('1.6'));
+  await page.goto('csms/');
+  await page.getByLabel('Deployment').selectOption({ label: 'SaaS' });
+  await expect(page.locator(rows)).toHaveCount(saas.length);
+  await page.getByLabel('OCPP version').selectOption('1.6');
+  await expect(page.locator(rows)).toHaveCount(saas16.length);
+  await page.getByLabel('OCPI attested').check();
+  await expectQuery(page, '?ocpi=1&ocpp=1.6&deployment=saas');
+  const withOcpi = await page.locator(rows).count();
+  expect(withOcpi).toBeGreaterThan(0);
+  expect(withOcpi).toBeLessThan(saas16.length);
+
+  await page.reload();
+  await expect(page.locator(rows)).toHaveCount(withOcpi);
+  await page.getByRole('button', { name: 'Reset' }).click();
+  await expectQuery(page, '');
+  await expect(page.locator(rows)).toHaveCount(csmsProducts.length);
+});
+
+test('keeps unknown apart, and shows an unknown option of the address', async ({ page }) => {
+  await page.goto('csms/?ocpp=unknown');
+  await expect(page.locator(rows)).toHaveCount(csmsProducts.filter((p) => !p.ocpp_versions).length);
+  await page.goto('csms/?ocpp=9.9');
+  await expect(page.getByLabel('OCPP version')).toHaveValue('9.9');
+  await expect(page.locator(rows)).toHaveCount(0);
+});
+
 test('follows Back to an older address of the same page', async ({ page }) => {
   await page.goto('csms/?q=citrineos');
   const found = await page.locator(rows).count();
