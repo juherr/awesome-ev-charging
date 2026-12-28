@@ -97,6 +97,7 @@ README_MARKER_END = "<!-- END GENERATED PROJECTS -->"
 README_TOC_BEGIN = "<!-- BEGIN GENERATED TOC -->"
 README_TOC_END = "<!-- END GENERATED TOC -->"
 # Durable, committed LLM cache: full_name -> pushed_at, categories, description.
+# `pushed_at` is the repo's last push when the answer was recorded, not its latest.
 # Keeps expensive classifications across clones so only new/updated repos re-hit
 # the model. The bulky repos*.csv stay git-ignored.
 CLASSIFICATIONS_PATH = "classifications.csv"
@@ -1948,11 +1949,18 @@ def enrich(args):
           tag = "🏷️  classified"
       row["description"] = description or row.get("description", "")  # synthesized wins
       if cacheable:
-        cache[row["full_name"]] = {
+        entry = {
           "full_name": row["full_name"], "pushed_at": row["pushed_at"],
           "categories": row["categories"], "description": row["description"],
           "signals": signature,
         }
+        # `pushed_at` dates the answer. When nothing else in the entry moved,
+        # keep it: a code-only push would otherwise add a line to every refresh
+        # diff. The current date goes to the output row either way.
+        old = cache.get(row["full_name"], {})
+        if all(old.get(k) == v for k, v in entry.items() if k != "pushed_at"):
+          entry["pushed_at"] = old.get("pushed_at") or row["pushed_at"]
+        cache[row["full_name"]] = entry
         if paid:
           save_classifications(args.cache, cache)
       writer.writerow(row)

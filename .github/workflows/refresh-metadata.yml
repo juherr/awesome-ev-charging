@@ -134,7 +134,7 @@ jobs:
       - name: CSMS — refresh the OCA certificate mirror
         id: csms_fetch
         continue-on-error: true
-        run: mise exec -- python csms.py fetch --out csms-certificates.csv
+        run: mise exec -- python csms.py fetch --out csms-certificates.csv --report "$RUNNER_TEMP/certificate-report.md"
 
       - name: CSMS — re-render csms.md + data/csms.json
         id: csms_render
@@ -149,6 +149,7 @@ jobs:
           echo "::warning::CSMS refresh failed — leaving the committed catalogue untouched."
           git checkout -- csms-certificates.csv csms.md csms-features.md \
             data/csms.json data/manifest.json
+          rm -f "$RUNNER_TEMP/certificate-report.md"
 
       # After the CSMS steps (see above): adds its own `projects` entry to the
       # manifest the CSMS render left, or restored.
@@ -190,10 +191,11 @@ jobs:
       # steps put in the job summary and the PR body. The baseline
       # data/projects.json adds selection / dormant / to_refine movements to
       # it. Without one the report says they were not reported, so the flag
-      # is only passed when HEAD holds the file and `git show` can read it. The movements are informational: a baseline
-      # that cannot be read from HEAD is a warning and the run goes on
-      # without the flag; a missing fresh export or an unreadable file is a
-      # warning and a report line. None of them is ever a failure.
+      # is only passed when HEAD holds the file and `git show` can read it.
+      # The movements are informational: a baseline that cannot be read from
+      # HEAD is a warning and the run goes on without the flag; a missing
+      # fresh export or an unreadable file is a warning and a report line.
+      # None of them is ever a failure.
       #
       # pipefail: without it a failing `git show` would feed an empty baseline,
       # every repo would read as a newcomer and the guard would pass green.
@@ -257,6 +259,11 @@ jobs:
 
           EOF
             cat "$RUNNER_TEMP/classification-report.md"
+            # Absent when the CSMS steps failed and their changes were dropped.
+            if [ -f "$RUNNER_TEMP/certificate-report.md" ]; then
+              echo
+              cat "$RUNNER_TEMP/certificate-report.md"
+            fi
           } > "$RUNNER_TEMP/pr-body.md"
 
       - name: Open / update the refresh PR
