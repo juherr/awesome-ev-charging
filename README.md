@@ -409,7 +409,7 @@ The generated ISO 15118 category distinguishes communication stacks, EVCC/SECC s
 
 ## Testing & Conformance
 
-A simulator plays one side of the exchange, a test tool judges the other side, and only an official programme certifies. Most of these tools are in the generated listing; group names refer to the contents above.
+A simulator plays one side of the exchange, a test tool judges the other side, and only an official programme certifies. Most of these tools are in the generated listing below, where each protocol has its own groups.
 
 | Purpose                                                   | Where to look                                                                           |
 | --------------------------------------------------------- | --------------------------------------------------------------------------------------- |

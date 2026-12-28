@@ -80,9 +80,9 @@ say so in the issue and a maintainer will look.
 
 - Factual and neutral, one or two sentences. No "leading", "powerful" or
   "production-ready".
-- **No implied certification.** Only the official programmes certify: the Open
-  Charge Alliance for OCPP, the EVRoaming Foundation for OCPI, CharIN for its own
-  scope. An independent tool "tests" or "checks", whatever test cases it follows.
+- **No implied certification.** Only an official programme certifies or approves,
+  such as those of the Open Charge Alliance for OCPP or the EVRoaming Foundation
+  for OCPI. An independent tool "tests" or "checks", whatever test cases it follows.
 - Say when a tool depends on a proprietary service or needs an account.
 
 ### Say what you mean by "open" and "free"
@@ -93,7 +93,7 @@ hosted edition, and a free API can serve proprietary data.
 | Term | Meaning here |
 | --- | --- |
 | Open source | The code is under an [OSI-approved licence](https://opensource.org/licenses) |
-| Source-available | The code can be read, under a licence that is not OSI-approved, or without a licence |
+| Source-available | The code is publicly accessible, whatever its licence, as in the CSMS catalogue. Open source is a subset |
 | Closed source | The code is not published |
 | Open data | The data is under a licence that allows reuse and redistribution, such as CC0 or CC BY |
 | Proprietary data | The terms restrict reuse or redistribution, even when access is free |
@@ -161,7 +161,8 @@ generated listing. Add it by hand to the README section it belongs to, outside t
 If the entry links the root of a GitHub repository, also add that repository to
 `EXCLUDED_REPOS` in `pipeline.py`. `ingest` reads every GitHub link of the README
 and would otherwise list it a second time; `tests/test_editorial_policy.py` checks
-it. Run `npx markdownlint-cli2` and `npx awesome-lint` before you push.
+it. Run `npx markdownlint-cli2` before you push; the pull request checks run
+`awesome-lint`.
 
 ### Where the data lives
 
@@ -501,7 +502,10 @@ could fix is listed as an exact `(file, target)` pair in
   `csms-features.md`.
 - ✅ Of the data files, only commit `classifications.csv`, `csms.csv` and
   `csms-features.csv` (plus the generated `README.md`, `legacy-projects.md`,
-  `csms-certificates.csv`, `csms.md`, `csms-features.md` and `data/`).
+  `csms-certificates.csv`, `csms.md` and `csms-features.md`). A CSMS change also
+  commits `data/csms.json` and `data/manifest.json`. Leave `data/projects.json`
+  out: it is not published yet
+  ([#98](https://github.com/juherr/awesome-ev-charging/issues/98)).
 - ✅ Don't pass `--refresh` if you want to keep manual edits.
 - ✅ No source, no value — leave curated CSMS cells empty rather than guessing.
 - ✅ An empty cell means *unknown*, never *no*.
