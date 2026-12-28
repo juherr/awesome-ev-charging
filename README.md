@@ -1011,7 +1011,7 @@ Hosted APIs, open or commercial. Reuse follows the terms of each service and of 
 
 ## Charging services built on open protocols
 
-Consumer services that accept chargers of several brands over an open protocol, and that state publicly which versions they support. Other consumer services are [out of scope](CONTRIBUTING.md#scope).
+Consumer services that accept chargers of several brands over an open protocol, and that state publicly which versions they support. Other consumer services are out of scope.
 
 - [Pulsa](https://www.pulsa.eu/) 💲 - Peer-to-peer network where private and business hosts share their charger, and drivers reserve a time slot and pay per session. Hosts set the price and the opening hours. Accepts chargers of several brands over OCPP 1.6J and 2.0.1. Launching in the Netherlands, Belgium and Germany; the operator is Pulsa B.V.
 
