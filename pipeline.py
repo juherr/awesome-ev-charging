@@ -49,7 +49,7 @@ STARRED_LISTS = {
   ("juherr", "ev"),
   ("mateogreil", "ev-mobility"),
 }
-SELF_REPO = "juherr/awesome-ev-charging"  # its contributors' own repos get a promotion
+SELF_REPO = "juherr/awesome-ev-charging"
 EXCLUDED_REPOS = {
   SELF_REPO,
   "ocpi/ocpi",     # the OCPI spec itself — already linked in the Specifications section
@@ -541,7 +541,7 @@ CSV_FIELDS = [
   "topics", "topic_matches",
   "pushed_at", "days_since_push", "dormant", "archived", "created_at",
   "updated_at", "is_fork", "parent_full_name",
-  "starred_by", "promoted", "by_contributor", "source",
+  "starred_by", "promoted", "source",
 ]
 
 
@@ -682,7 +682,7 @@ def codeberg_record(full_name):
   if not obj:
     return None
   github_shaped = dict(forgejo_repo_as_github(obj), pushed_at=codeberg_last_commit(full_name, obj))
-  return build_repo_record(github_shaped, "codeberg", set(), set(), set())
+  return build_repo_record(github_shaped, "codeberg", set(), set())
 
 
 def fetch_codeberg_readme(full_name):
@@ -795,12 +795,6 @@ def get_starred_list_repos(user, slug, headers):
   return names
 
 
-def get_contributors(full_name, headers):
-  """Return the set of (lowercased) contributor logins of a repository."""
-  data = github_request_cached(f"{BASE_URL}/repos/{full_name}/contributors?per_page=100", headers=headers)
-  return {u["login"].lower() for u in (data or []) if u.get("login")}
-
-
 _README_NON_REPO = {"orgs", "stars", "sponsors", "topics", "search", "about",
                     "features", "marketplace", "settings", "apps", "collections"}
 _README_PATH_KW = {"tree", "blob", "releases", "wiki", "issues", "pull", "raw",
@@ -866,7 +860,7 @@ def _b(value):
   return "true" if value else "false"
 
 
-def build_repo_record(obj, source, matched_topics, starred_by, contributors):
+def build_repo_record(obj, source, matched_topics, starred_by):
   """Build one flat CSV record from a full GitHub repository object.
 
   Reads every field from `obj` (the /repos response) so topic-sourced and
@@ -890,7 +884,6 @@ def build_repo_record(obj, source, matched_topics, starred_by, contributors):
 
   license_name = (obj.get("license") or {}).get("name") or "N/A"
 
-  owner = obj.get("full_name", "").split("/", 1)[0].lower()
 
   return {
     "full_name": obj.get("full_name", ""),
@@ -913,7 +906,6 @@ def build_repo_record(obj, source, matched_topics, starred_by, contributors):
     "parent_full_name": parent_full_name,
     "starred_by": "|".join(sorted(starred_by)),
     "promoted": len(starred_by),
-    "by_contributor": _b(owner in contributors),
     "source": source,
   }
 
@@ -964,9 +956,6 @@ def ingest(args):
     print(f"⭐ Fetching starred repos for {user}...")
     user_starred[user] = get_starred_repos_for_user(user, headers)
 
-  contributors = get_contributors(SELF_REPO, headers)
-  print(f"👥 {len(contributors)} contributors of {SELF_REPO}")
-
   candidates = collect_candidates(headers)
   print(f"\n📥 Building records for {len(candidates)} candidate repositories...")
 
@@ -984,7 +973,7 @@ def ingest(args):
     seen.add(canonical.lower())
     starred_by = {u for u, starred in user_starred.items() if canonical in starred}
     source = "+".join(sorted(meta["sources"]))
-    records.append(build_repo_record(obj, source, meta["matched_topics"], starred_by, contributors))
+    records.append(build_repo_record(obj, source, meta["matched_topics"], starred_by))
 
   for full_name in sorted(CODEBERG_REPOS):
     if full_name.lower() in dropped:
@@ -1495,8 +1484,8 @@ def curation_movements(base, current):
   """Selection / dormant / to_refine moves between two `load_projects` exports.
 
   A repo moves when an input of `_curation` changes: its promotion score
-  (which STARRED_USERS starred it, contributor status or a Codeberg
-  source, never the star count), its `dormant` flag (push age, archived), or
+  (which STARRED_USERS starred it or a Codeberg source, never the star
+  count), its `dormant` flag (push age, archived), or
   deprecation wording in its description, which is the classifier's
   synthesized one unless REPO_OVERRIDES replaces it. Category labels are
   never compared, and these moves never fail the guard.
@@ -1966,17 +1955,18 @@ def enrich(args):
 # The curated view is driven by the two personal star lists. `juherr` is the
 # anchor; a repo's promotion score decides both its section and its rank:
 #    2  starred by juherr AND mateogreil            -> top of the selection
-#    1  starred by juherr only, OR owned by a
-#       contributor of this repo                    -> selection
+#    1  starred by juherr only                      -> selection
 #    0  starred by mateogreil only                  -> bottom of the selection
 #   -1  in neither list (topic discovery)           -> collapsed "To refine"
 # A repo listed in CODEBERG_REPOS scores at least 1: no Stars list can hold it.
+# Contributing to this list promotes nothing: a merged pull request says nothing
+# about its author's other projects.
 ANCHOR_USER = "juherr"
 SECOND_USER = "mateogreil"
 
 
 def _promotion(row):
-  """Promotion score: both=2, juherr-or-contributor=1, mateogreil only=0, neither=-1."""
+  """Promotion score: both=2, juherr only=1, mateogreil only=0, neither=-1."""
   starred = set(filter(None, row.get("starred_by", "").split("|")))
   if ANCHOR_USER in starred:
     base = 2 if SECOND_USER in starred else 1
@@ -1984,8 +1974,6 @@ def _promotion(row):
     base = 0
   else:
     base = -1
-  if row.get("by_contributor") == "true":
-    base = max(base, 1)  # a contributor's own project is worth at least 1
   if "codeberg" in (row.get("source") or "").split("+"):
     base = max(base, 1)  # listed by hand in CODEBERG_REPOS: no star can say so
   return base

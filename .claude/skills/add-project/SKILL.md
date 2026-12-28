@@ -174,7 +174,7 @@ grep -n "<owner>/<repo>" README.md legacy-projects.md
 ```
 
 The block a repo lands in (`Selection` vs collapsed `Dormant` / `To refine`) is
-decided by a promotion score (star lists / contributor status), not by you — so
+decided by a promotion score (the maintainers' star lists), not by you — so
 a low-star repo showing up under `To refine` is expected, not a bug.
 
 ### 6. Review the diff — only the new repo is classified
