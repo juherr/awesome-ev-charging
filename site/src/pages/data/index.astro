@@ -1,0 +1,156 @@
+---
+import Base from '../../layouts/Base.astro';
+import { dataVersion, getData } from '../../lib/data';
+import { getPayloadDates } from '../../lib/dates';
+import { CONTRACT_PATH, EXPORTS, MANIFEST_PATH, SCHEMA_DIR, directoryUrl, fileUrl, rawUrl } from '../../lib/exports';
+import { UNKNOWN_MARK, formatCount } from '../../lib/format';
+import { REPO_URL } from '../../lib/site';
+
+const { manifest } = getData();
+const version = dataVersion(manifest);
+const dates = getPayloadDates();
+---
+
+<Base
+  title="About the data"
+  description="The public JSON files behind this site: projects, CSMS products, resources and curated facts, with their schemas, versions and dates."
+>
+  <div class="container page">
+    <h1>About the data</h1>
+    <p class="lead">
+      The directories of this site are read from public JSON files, kept in the{' '}
+      <a href={REPO_URL}>repository</a> with their history. You can reuse them without parsing a page, and without a key.
+    </p>
+
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="files-caption">
+      <table>
+        <caption id="files-caption">The files this site was built from.</caption>
+        <thead>
+          <tr>
+            <th scope="col">File</th>
+            <th scope="col">Content</th>
+            <th scope="col">Records</th>
+            <th scope="col">Last changed</th>
+            <th scope="col">Version</th>
+            <th scope="col">Links</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            EXPORTS.map((e) => (
+              <tr>
+                <th scope="row">
+                  <a href={fileUrl(e.path)}>{e.title}</a>
+                </th>
+                <td>{e.content}</td>
+                <td class="mono">{formatCount(manifest.payloads[e.key]?.records ?? null)}</td>
+                <td class="mono nowrap">{dates[e.key] ?? UNKNOWN_MARK}</td>
+                <td class="mono">{version[e.key] ?? UNKNOWN_MARK}</td>
+                <td class="nowrap">
+                  <a href={rawUrl(e.path)} aria-label={`${e.title}: raw JSON`}>Raw JSON</a> ·{' '}
+                  <a href={fileUrl(e.schema)} aria-label={`${e.title}: schema`}>Schema</a>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="notes">
+      <li>
+        <strong>Last changed</strong> is the day (UTC) the file last changed in the repository, not the day each entry was
+        checked. Projects and CSMS products are refreshed once a month; the resources and facts carry their own check date.
+      </li>
+      <li>
+        <strong>Version</strong> is the start of the file’s SHA-256. The <a href={fileUrl(MANIFEST_PATH)}>manifest</a>{' '}
+        holds the full checksums and the record counts.
+      </li>
+      <li>
+        <strong>An absent value means unknown</strong>, never “no”. The <a href={fileUrl(CONTRACT_PATH)}>documentation</a>{' '}
+        describes every field, the versioning and some sample queries; the{' '}
+        <a href={directoryUrl(SCHEMA_DIR)}>JSON schemas</a> are kept with the data.
+      </li>
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .page {
+    padding-top: 40px;
+    padding-bottom: 56px;
+  }
+
+  h1 {
+    margin: 0 0 10px;
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .lead {
+    max-width: 760px;
+    margin: 0 0 24px;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--color-body-soft);
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+  }
+
+  table {
+    border-collapse: collapse;
+    min-width: 100%;
+    font-size: 14px;
+  }
+
+  caption {
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 13px;
+    color: var(--color-muted);
+  }
+
+  th,
+  td {
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+    border-top: 1px solid var(--color-line);
+  }
+
+  thead th {
+    font-weight: 600;
+    white-space: nowrap;
+    background: var(--color-ground);
+  }
+
+  tbody th {
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  td:nth-child(2) {
+    min-width: 220px;
+  }
+
+  .nowrap {
+    white-space: nowrap;
+  }
+
+  .notes {
+    max-width: 760px;
+    margin: 24px 0 0;
+    padding-left: 20px;
+    line-height: 1.55;
+  }
+
+  .notes li + li {
+    margin-top: 8px;
+  }
+</style>

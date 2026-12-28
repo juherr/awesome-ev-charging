@@ -1,7 +1,11 @@
 ---
 import { dataVersion, getData } from '../lib/data';
+import { getPayloadDates } from '../lib/dates';
+import { EXPORTS } from '../lib/exports';
 import { REPO_URL } from '../lib/site';
+import { url } from '../lib/url';
 
+const dates = getPayloadDates();
 const version = dataVersion(getData().manifest);
 const unknown = 'unknown';
 ---
@@ -9,12 +13,20 @@ const unknown = 'unknown';
 <footer class="container site-footer">
   <p>
     Generated from <a href={REPO_URL}>juherr/awesome-ev-charging</a>. The README and the catalogue
-    remain authoritative.
+    remain authoritative. <a href={url('data/')}>About the data</a>: JSON files, schemas and dates.
   </p>
-  <p class="mono version" title="Short SHA-256 of each payload, from data/manifest.json">
-    Data version · projects {version.projects ?? unknown} · csms {version.csms ?? unknown} · resources{' '}
-    {version.resources ?? unknown} · facts {version.project_facts ?? unknown}
-  </p>
+  <div class="mono version">
+    <p>Data last changed (version)</p>
+    <ul>
+      {
+        EXPORTS.map((e) => (
+          <li>
+            {e.short} {dates[e.key] ?? 'date unknown'} ({version[e.key] ?? unknown})
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 </footer>
 
 <style>
@@ -35,5 +47,14 @@ const unknown = 'unknown';
 
   .version {
     font-size: 13px;
+  }
+
+  .version ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
   }
 </style>
