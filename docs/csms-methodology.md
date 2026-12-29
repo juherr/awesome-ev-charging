@@ -192,7 +192,13 @@ filed under the CSMS product type — those are left alone.
 ## Column semantics
 
 **Product** links to the vendor's own site, or to the repository for a
-source-available project. **Company** links to the vendor's **OCA participant
+source-available project. **💲** after the product is derived from `pricing` (`Price
+list` or `On request`), never typed: it reports a verified paid offer, and does
+not sort open source from proprietary products. No marker means unverified, most often,
+or `Free (self-hosted)`: source-available software that can be run without paying, under
+a licence that may still restrict some uses. The BUSL-1.1 licence of EVtivity, for
+instance, asks for a commercial licence to run a multi-tenant SaaS. Read `license` and
+`notes` for that. **Company** links to the vendor's **OCA participant
 page** where the registry provides one (about half of the certificates); that page
 lists the vendor's certificates and postal address.
 

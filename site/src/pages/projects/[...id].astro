@@ -5,6 +5,7 @@ import CuratedFacts from '../../components/CuratedFacts.astro';
 import Base from '../../layouts/Base.astro';
 import { protocolLabel } from '../../lib/counts';
 import { getData, type Project } from '../../lib/data';
+import { isCommercial } from '../../lib/facts';
 import { CURATION_HELP, CURATION_LABELS, serialiseState, DEFAULT_STATE } from '../../lib/filter';
 import {
   UNKNOWN_MARK,
@@ -104,7 +105,7 @@ const description =
         <header class="head">
           <div class="state">
             <span class={`badge badge-${p.curation}`}>{CURATION_LABELS[p.curation]}</span>
-            <CommercialBadge facts={curated} />
+            <CommercialBadge commercial={isCommercial(curated)} />
             <span class="state-help">{CURATION_HELP[p.curation]}</span>
           </div>
           <h1 class="mono">{p.full_name}</h1>

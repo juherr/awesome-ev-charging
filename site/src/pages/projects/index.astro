@@ -2,7 +2,7 @@
 import CommercialBadge from '../../components/CommercialBadge.astro';
 import Base from '../../layouts/Base.astro';
 import { getData } from '../../lib/data';
-import { FACTS, FACT_KEYS, NO_FACTS, factOptions } from '../../lib/facts';
+import { FACTS, FACT_KEYS, NO_FACTS, factOptions, isCommercial } from '../../lib/facts';
 import {
   CURATIONS,
   CURATION_HELP,
@@ -225,7 +225,7 @@ const legacyUrl = `${REPO_URL}/blob/main/legacy-projects.md`;
                     {p.full_name}
                   </a>
                   <span class={`badge badge-${p.curation}`}>{CURATION_LABELS[p.curation]}</span>
-                  <CommercialBadge facts={p} />
+                  <CommercialBadge commercial={isCommercial(p)} />
                 </div>
                 <p class="card-desc">{p.description ?? 'Description unknown.'}</p>
                 <p class="card-meta mono">{cardMeta(p)}</p>

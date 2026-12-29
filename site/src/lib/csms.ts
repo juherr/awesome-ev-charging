@@ -7,6 +7,7 @@
  * certificate) and documented features (stated by the vendor) stay two lists.
  */
 import type { CsmsCertificate, CsmsDocumentedFeature, CsmsProduct } from './data';
+import { UNKNOWN, type Option } from './facts';
 import { words } from './filter';
 import { UNKNOWN_MARK } from './format';
 import { safeHref } from './safe-href';
@@ -113,6 +114,11 @@ export function deploymentLabel(deployment: string | null): string {
   return deployment === null ? UNKNOWN_MARK : (DEPLOYMENTS[deployment] ?? deployment);
 }
 
+/** Whether the 💲 marker applies: the rule of `csms.is_commercial` in Python. */
+export function isSold(p: Pick<CsmsProduct, 'pricing'>): boolean {
+  return p.pricing === 'Price list' || p.pricing === 'On request';
+}
+
 export function statusLabel(status: string | null): string {
   return status ? status[0].toUpperCase() + status.slice(1) : UNKNOWN_MARK;
 }
@@ -137,15 +143,60 @@ export interface CsmsFilterState {
   certified: boolean;
   /** Only products whose source is available. */
   source: boolean;
+  /** Only products for which a source attests OCPI. There is no opposite: the rest is unknown. */
+  ocpi: boolean;
+  /** An OCPP version, certified or claimed by the vendor, or `unknown`; null for any. */
+  ocpp: string | null;
+  /** `saas`, `self-hosted` or `unknown`; null for any. */
+  deployment: string | null;
 }
 
-export const DEFAULT_CSMS_STATE: CsmsFilterState = Object.freeze({ q: '', certified: false, source: false });
+export const DEFAULT_CSMS_STATE: CsmsFilterState = Object.freeze({
+  q: '',
+  certified: false,
+  source: false,
+  ocpi: false,
+  ocpp: null,
+  deployment: null,
+});
 
 /** What one table row carries for the filter (as data attributes in the page). */
 export interface CsmsFilterRow {
   text: string;
   certified: boolean;
   source: boolean;
+  ocpi: boolean;
+  /** Never empty: a product without a known value carries `unknown`. */
+  ocpp: string[];
+  deployment: string[];
+}
+
+/** The OCPP versions a product is filtered on. */
+export function ocppValues(p: Pick<CsmsProduct, 'ocpp_versions'>): string[] {
+  return p.ocpp_versions?.length ? p.ocpp_versions : [UNKNOWN];
+}
+
+/** `both` answers to each of the two models. */
+export function deploymentValues(p: Pick<CsmsProduct, 'deployment'>): string[] {
+  if (p.deployment === null) return [UNKNOWN];
+  return p.deployment === 'both' ? ['saas', 'self-hosted'] : [p.deployment];
+}
+
+const UNKNOWN_OPTION: Option = { value: UNKNOWN, label: 'Unknown' };
+
+/** The values present in `lists`, sorted, Unknown last. */
+function presentOptions(lists: string[][], compare: (a: string, b: string) => number, label: (v: string) => string) {
+  const present = new Set(lists.flat());
+  const known = [...present].filter((v) => v !== UNKNOWN).sort(compare);
+  return [...known.map((value) => ({ value, label: label(value) })), ...(present.has(UNKNOWN) ? [UNKNOWN_OPTION] : [])];
+}
+
+export function ocppOptions(products: readonly Pick<CsmsProduct, 'ocpp_versions'>[]): Option[] {
+  return presentOptions(products.map(ocppValues), compareVersions, (v) => `OCPP ${v}`);
+}
+
+export function deploymentOptions(products: readonly Pick<CsmsProduct, 'deployment'>[]): Option[] {
+  return presentOptions(products.map(deploymentValues), (a, b) => a.localeCompare(b, 'en'), deploymentLabel);
 }
 
 export function csmsSearchText(p: Pick<CsmsProduct, 'name' | 'company'>): string {
@@ -155,6 +206,9 @@ export function csmsSearchText(p: Pick<CsmsProduct, 'name' | 'company'>): string
 export function matchesCsms(row: CsmsFilterRow, state: CsmsFilterState): boolean {
   if (state.certified && !row.certified) return false;
   if (state.source && !row.source) return false;
+  if (state.ocpi && !row.ocpi) return false;
+  if (state.ocpp !== null && !row.ocpp.includes(state.ocpp)) return false;
+  if (state.deployment !== null && !row.deployment.includes(state.deployment)) return false;
   return words(state.q).every((w) => row.text.includes(w));
 }
 
@@ -164,6 +218,9 @@ export function parseCsmsState(query: string | URLSearchParams): CsmsFilterState
     q: (params.get('q') ?? '').trim(),
     certified: params.get('certified') === '1',
     source: params.get('source') === '1',
+    ocpi: params.get('ocpi') === '1',
+    ocpp: params.get('ocpp')?.trim() || null,
+    deployment: params.get('deployment')?.trim() || null,
   };
 }
 
@@ -172,5 +229,8 @@ export function serialiseCsmsState(state: CsmsFilterState): string {
   if (state.q.trim()) params.set('q', state.q.trim());
   if (state.certified) params.set('certified', '1');
   if (state.source) params.set('source', '1');
+  if (state.ocpi) params.set('ocpi', '1');
+  if (state.ocpp) params.set('ocpp', state.ocpp);
+  if (state.deployment) params.set('deployment', state.deployment);
   return params.toString();
 }

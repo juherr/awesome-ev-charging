@@ -876,6 +876,17 @@ def _link(label, url):
   return f"[{label}]({url})" if url else (label or "")
 
 
+# The `pricing` values of csms.csv. The first two say that the product is sold; a
+# `Published` page was not read, or does not say how the product is sold.
+SOLD_PRICING = ("Price list", "On request")
+PRICING_VOCAB = (*SOLD_PRICING, "Published", "Free (self-hosted)")
+
+
+def is_commercial(entry):
+  """Whether the 💲 marker applies. False covers an unknown price: it is no promise."""
+  return entry.get("pricing") in SOLD_PRICING
+
+
 def _display_name(entry):
   """What the product is called in both tables, falling back to the vendor.
 
@@ -939,7 +950,8 @@ def render_row(entry):
   return [
     # The product name carries the link to the vendor's own site, or to the
     # repository for a source-available project — one column, not two.
-    _link(_display_name(entry), site),
+    _link(_display_name(entry), site)
+    + (f" {pipeline.resources.COMMERCIAL_MARK}" if is_commercial(entry) else ""),
     # The registry gives an OCA participant page for most certified vendors; it
     # lists their certificates and postal address, so it earns the company link.
     _link(entry["company"], entry.get("company_link")),

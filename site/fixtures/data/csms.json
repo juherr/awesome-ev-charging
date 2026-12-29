@@ -1904,7 +1904,7 @@
       "ocpp_versions": [
         "2.0.1"
       ],
-      "pricing": "On request",
+      "pricing": "Published",
       "pricing_url": "https://chargelab.co/pricing",
       "repo": null,
       "repo_url": null,
@@ -1990,6 +1990,75 @@
       ],
       "status": "active",
       "website": "https://www.chargepanel.com/"
+    },
+    {
+      "api": null,
+      "api_docs": null,
+      "certificates": [],
+      "changelog": null,
+      "company": "RIOD Logic Pvt Ltd",
+      "company_founded": null,
+      "deployment": null,
+      "eichrecht": null,
+      "features_certified": [],
+      "features_documented": [
+        {
+          "feature": "OCPI Roaming",
+          "source_urls": [
+            "https://riod.energy/technology/charger360/cms"
+          ]
+        },
+        {
+          "feature": "Tariffs",
+          "source_urls": [
+            "https://riod.energy/technology/charger360/cms"
+          ]
+        },
+        {
+          "feature": "Payments",
+          "source_urls": [
+            "https://riod.energy/technology/charger360/cms"
+          ]
+        },
+        {
+          "feature": "Reporting",
+          "source_urls": [
+            "https://riod.energy/technology/charger360/cms"
+          ]
+        }
+      ],
+      "first_release": null,
+      "hq_city": null,
+      "hq_country": "India",
+      "id": "charger360-cms",
+      "iso15118": null,
+      "latest_version": null,
+      "latest_version_date": null,
+      "license": null,
+      "name": "Charger360 CMS",
+      "notes": "The management platform of the Charger360 range. Charger360 Gateway, which connects one charger to several platforms, is a separate layer. OCPI is stated without a version. The vendor offers private and on-premise deployment and does not name a default. It states that it has no public API and builds interfaces per customer.",
+      "oca_company_url": null,
+      "ocpi": true,
+      "ocpp_versions": [
+        "1.6",
+        "2.0.1"
+      ],
+      "pricing": "On request",
+      "pricing_url": "https://riod.energy/pricing",
+      "repo": null,
+      "repo_url": null,
+      "source_available": null,
+      "sources": [
+        "https://riod.energy/technology/charger360/cms",
+        "https://riod.energy/technology/charger360/product",
+        "https://riod.energy/technology/charger360/gateway",
+        "https://riod.energy/technology/charger360/solutions",
+        "https://riod.energy/ev-charging/cms/ev-charger-apis",
+        "https://riod.energy/about",
+        "https://riod.energy/pricing"
+      ],
+      "status": "active",
+      "website": "https://riod.energy/technology/charger360/cms"
     },
     {
       "api": null,
@@ -4502,6 +4571,44 @@
       "website": "https://www.efacec.com/"
     },
     {
+      "api": true,
+      "api_docs": "https://github.com/evcorehq/evcore/blob/HEAD/backend/internal/api/openapi.yaml",
+      "certificates": [],
+      "changelog": null,
+      "company": "EVCore",
+      "company_founded": null,
+      "deployment": "self-hosted",
+      "eichrecht": null,
+      "features_certified": [],
+      "features_documented": [],
+      "first_release": null,
+      "hq_city": null,
+      "hq_country": null,
+      "id": "evcorehq-evcore",
+      "iso15118": null,
+      "latest_version": null,
+      "latest_version_date": null,
+      "license": "MIT",
+      "name": "evcore",
+      "notes": "In development, before v1.0.0; OCPP 2.1 and OCPI are listed as next steps. One Linux package with the OCPP engine, the CSMS, Keycloak and PostgreSQL. Unrelated to EVcore CPMS by Efacec.",
+      "oca_company_url": null,
+      "ocpi": null,
+      "ocpp_versions": [
+        "1.6",
+        "2.0.1"
+      ],
+      "pricing": "Free (self-hosted)",
+      "pricing_url": null,
+      "repo": "evcorehq/evcore",
+      "repo_url": "https://github.com/evcorehq/evcore",
+      "source_available": true,
+      "sources": [
+        "https://github.com/evcorehq/evcore"
+      ],
+      "status": "active",
+      "website": null
+    },
+    {
       "api": null,
       "api_docs": null,
       "certificates": [],
@@ -4957,7 +5064,7 @@
       "oca_company_url": null,
       "ocpi": null,
       "ocpp_versions": null,
-      "pricing": "On request",
+      "pricing": "Published",
       "pricing_url": "https://evpassport.com/pricing",
       "repo": null,
       "repo_url": null,
@@ -5262,6 +5369,108 @@
       "api_docs": null,
       "certificates": [],
       "changelog": null,
+      "company": "EzDIS",
+      "company_founded": null,
+      "deployment": "saas",
+      "eichrecht": null,
+      "features_certified": [],
+      "features_documented": [
+        {
+          "feature": "Smart Charging",
+          "source_urls": [
+            "https://www.ezdis.net/en/manual/1.0/guides/ev-chargers"
+          ]
+        },
+        {
+          "feature": "Reservation",
+          "source_urls": [
+            "https://www.ezdis.net/en/manual/1.0/guides/ev-chargers"
+          ]
+        },
+        {
+          "feature": "Firmware Management",
+          "source_urls": [
+            "https://www.ezdis.net/en/free-ocpp-server"
+          ]
+        },
+        {
+          "feature": "OCPI Roaming",
+          "source_urls": [
+            "https://www.ezdis.net/en/free-ocpp-server"
+          ]
+        },
+        {
+          "feature": "Tariffs",
+          "source_urls": [
+            "https://www.ezdis.net/en/manual/1.0/guides/ev-chargers"
+          ]
+        },
+        {
+          "feature": "Payments",
+          "source_urls": [
+            "https://www.ezdis.net/en/manual/1.0/guides/ev-chargers"
+          ]
+        },
+        {
+          "feature": "Token Management",
+          "source_urls": [
+            "https://www.ezdis.net/en/manual/1.0/guides/ev-chargers"
+          ]
+        },
+        {
+          "feature": "Load Management",
+          "source_urls": [
+            "https://www.ezdis.net/en/manual/1.0/guides/ev-chargers"
+          ]
+        },
+        {
+          "feature": "Reporting",
+          "source_urls": [
+            "https://www.ezdis.net/en/manual/1.0/guides/ev-chargers"
+          ]
+        },
+        {
+          "feature": "Remote Commands",
+          "source_urls": [
+            "https://www.ezdis.net/en/manual/1.0/guides/ev-chargers"
+          ]
+        }
+      ],
+      "first_release": null,
+      "hq_city": null,
+      "hq_country": null,
+      "id": "ezdis",
+      "iso15118": null,
+      "latest_version": null,
+      "latest_version_date": null,
+      "license": null,
+      "name": "EzDIS",
+      "notes": "OCPI 2.2.1 and 2.3.0 in the CPO role. An MCP server gives AI assistants access to the chargers of an account; no REST API was found in the public documentation.",
+      "oca_company_url": null,
+      "ocpi": true,
+      "ocpp_versions": [
+        "1.6",
+        "2.0.1"
+      ],
+      "pricing": "Price list",
+      "pricing_url": "https://www.ezdis.net/en/free-ocpp-server",
+      "repo": null,
+      "repo_url": null,
+      "source_available": null,
+      "sources": [
+        "https://www.ezdis.net/en/free-ocpp-server",
+        "https://www.ezdis.net/en/manual/1.0/guides/ev-chargers",
+        "https://www.ezdis.net/en/ocpp.txt",
+        "https://www.ezdis.net/en/connect-ai-mcp"
+      ],
+      "status": "active",
+      "website": "https://www.ezdis.net/"
+    },
+    {
+      "api": null,
+      "api_docs": null,
+      "certificates": [],
+      "changelog": null,
       "company": "Easy Volt Brasil (EZVolt)",
       "company_founded": "2019",
       "deployment": "saas",
@@ -5425,6 +5634,94 @@
       "sources": [],
       "status": null,
       "website": null
+    },
+    {
+      "api": true,
+      "api_docs": "https://freeocpp.com/en/docs/api/",
+      "certificates": [],
+      "changelog": null,
+      "company": "FreeOCPP",
+      "company_founded": null,
+      "deployment": "saas",
+      "eichrecht": null,
+      "features_certified": [],
+      "features_documented": [
+        {
+          "feature": "Smart Charging",
+          "source_urls": [
+            "https://freeocpp.com/en/docs/shared-power-limit/"
+          ]
+        },
+        {
+          "feature": "Reservation",
+          "source_urls": [
+            "https://freeocpp.com/en/"
+          ]
+        },
+        {
+          "feature": "Firmware Management",
+          "source_urls": [
+            "https://freeocpp.com/en/"
+          ]
+        },
+        {
+          "feature": "Tariffs",
+          "source_urls": [
+            "https://freeocpp.com/en/"
+          ]
+        },
+        {
+          "feature": "Token Management",
+          "source_urls": [
+            "https://freeocpp.com/en/docs/rfid-authorization/"
+          ]
+        },
+        {
+          "feature": "Load Management",
+          "source_urls": [
+            "https://freeocpp.com/en/docs/shared-power-limit/"
+          ]
+        },
+        {
+          "feature": "Reporting",
+          "source_urls": [
+            "https://freeocpp.com/en/"
+          ]
+        },
+        {
+          "feature": "Remote Commands",
+          "source_urls": [
+            "https://freeocpp.com/en/"
+          ]
+        }
+      ],
+      "first_release": null,
+      "hq_city": null,
+      "hq_country": null,
+      "id": "freeocpp",
+      "iso15118": null,
+      "latest_version": null,
+      "latest_version_date": null,
+      "license": null,
+      "name": "FreeOCPP",
+      "notes": "Described by its operator as a hobby project. Stated to be free for up to 25 stations per account. OCPP 2.0.1 is announced as a beta for January 2027. The API is read-only.",
+      "oca_company_url": null,
+      "ocpi": null,
+      "ocpp_versions": [
+        "1.6"
+      ],
+      "pricing": null,
+      "pricing_url": null,
+      "repo": null,
+      "repo_url": null,
+      "source_available": null,
+      "sources": [
+        "https://freeocpp.com/en/",
+        "https://freeocpp.com/en/docs/",
+        "https://freeocpp.com/en/docs/api/"
+      ],
+      "status": "active",
+      "website": "https://freeocpp.com/en/"
     },
     {
       "api": true,
@@ -5650,7 +5947,7 @@
     },
     {
       "api": true,
-      "api_docs": null,
+      "api_docs": "https://greenfinops.io/developers",
       "certificates": [],
       "changelog": null,
       "company": "GreenFinOps SAS",
@@ -5723,7 +6020,9 @@
         "https://greenfinops.io/legal-notice",
         "https://greenfinops.io/solutions/ocpp",
         "https://greenfinops.io/technology",
-        "https://greenfinops.io/pricing"
+        "https://greenfinops.io/pricing",
+        "https://greenfinops.io/developers",
+        "https://greenfinops.io/developers/reference/ocpi"
       ],
       "status": "active",
       "website": "https://greenfinops.io/"
@@ -7414,7 +7713,7 @@
         "1.5",
         "1.6"
       ],
-      "pricing": "Price list",
+      "pricing": "Published",
       "pricing_url": "https://www.invisia.ch/produkte/invisia-pay/",
       "repo": null,
       "repo_url": null,
@@ -10373,6 +10672,77 @@
       ],
       "status": "active",
       "website": "https://parkl.net/"
+    },
+    {
+      "api": true,
+      "api_docs": null,
+      "certificates": [],
+      "changelog": null,
+      "company": "PHY Energy",
+      "company_founded": null,
+      "deployment": null,
+      "eichrecht": null,
+      "features_certified": [],
+      "features_documented": [
+        {
+          "feature": "OCPI Roaming",
+          "source_urls": [
+            "https://phy.energy/charge"
+          ]
+        },
+        {
+          "feature": "Tariffs",
+          "source_urls": [
+            "https://phy.energy/charge"
+          ]
+        },
+        {
+          "feature": "Payments",
+          "source_urls": [
+            "https://phy.energy/charge"
+          ]
+        },
+        {
+          "feature": "Load Management",
+          "source_urls": [
+            "https://phy.energy/charge"
+          ]
+        },
+        {
+          "feature": "Remote Commands",
+          "source_urls": [
+            "https://phy.energy/charge"
+          ]
+        }
+      ],
+      "first_release": null,
+      "hq_city": null,
+      "hq_country": null,
+      "id": "phy-charge",
+      "iso15118": null,
+      "latest_version": null,
+      "latest_version_date": null,
+      "license": null,
+      "name": "Phy Charge",
+      "notes": "OCPI 2.3.0, with South Africa as the stated roaming market. The public API reference covers the vendor's utility billing platform and does not name Phy Charge.",
+      "oca_company_url": null,
+      "ocpi": true,
+      "ocpp_versions": [
+        "1.6",
+        "2.0.1"
+      ],
+      "pricing": null,
+      "pricing_url": null,
+      "repo": null,
+      "repo_url": null,
+      "source_available": null,
+      "sources": [
+        "https://phy.energy/charge",
+        "https://phy.energy/docs/api/getting-started",
+        "https://phy.energy/docs/api/tariffs"
+      ],
+      "status": "active",
+      "website": "https://phy.energy/charge"
     },
     {
       "api": null,
