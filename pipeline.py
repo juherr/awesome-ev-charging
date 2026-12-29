@@ -137,6 +137,10 @@ ADDITIONAL_REPOS = {
   "enesismail/ocpp-go",
   # Monorepo whose packages/ocpi is a TypeScript OCPI library (#125).
   "OpenConditions/openconditions",
+  # Passive OCPP/OCPI traffic capture SDKs for EVPanda.
+  "evpanda-labs/evpanda-go",
+  "evpanda-labs/evpanda-node",
+  "evpanda-labs/evpanda-py",
 }
 # Repositories hosted on Codeberg (Forgejo), as owner/repo. Ingest reads them
 # from Codeberg's API, enrich reads their README there, and they render like any
@@ -309,6 +313,10 @@ SUBCATEGORY_ALIASES = {
 # (pipe-joined) form. Applied at render time, so it survives re-classification
 # and `enrich --refresh`.
 CATEGORY_OVERRIDES = {
+  # Capture SDKs, not protocol implementations; OCPI has no inspection category.
+  "evpanda-labs/evpanda-go": "OCPP > Message inspection|OCPI > Misc",
+  "evpanda-labs/evpanda-node": "OCPP > Message inspection|OCPI > Misc",
+  "evpanda-labs/evpanda-py": "OCPP > Message inspection|OCPI > Misc",
   # Specialist tooling: retain the protocol primary, distinguish inspection,
   # developer tests and security research from libraries and certification.
   "dspace-group/dsv2gshark": "iso15118 > Message inspection",
@@ -442,6 +450,20 @@ ACCEPTED_PROTOCOL_LOSSES = {
 # metadata from Codeberg's API rather than freezing it here, and drops the
 # GitHub mirror left behind under the same name.
 REPO_OVERRIDES = {
+  # Capture is version-agnostic: the README uses /ocpi/2.2/ as an example,
+  # not a supported-version declaration. Preserve the service dependency too.
+  "evpanda-labs/evpanda-go": {
+    "ocpi_versions": "",
+    "description": "Go SDK for passive OCPP and OCPI traffic capture, with bounded buffering and batched delivery to the EVPanda ingestion API (API key required).",
+  },
+  "evpanda-labs/evpanda-node": {
+    "ocpi_versions": "",
+    "description": "Node.js SDK for passive OCPP and OCPI traffic capture, with bounded buffering and batched delivery to the EVPanda ingestion API (API key required).",
+  },
+  "evpanda-labs/evpanda-py": {
+    "ocpi_versions": "",
+    "description": "Python SDK for passive OCPP and OCPI traffic capture, with bounded buffering and batched delivery to the EVPanda ingestion API (API key required).",
+  },
   # The generated description does not say what sets it apart from the
   # dormant upstream it forks (#38).
   "enesismail/ocpp-go": {
