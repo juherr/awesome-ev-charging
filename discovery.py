@@ -502,6 +502,27 @@ def _section(title, lines):
   return [f"## {title}", "", *(lines or ["None."]), ""]
 
 
+COVERAGE_SECTION = "Coverage across lists"
+
+
+def _coverage(results, source_names):
+  """How the lists overlap: what each one alone links, and the untracked shared candidates.
+
+  A candidate that several lists link is the first one to review. An `existing` one
+  only counts: the catalogue already has it.
+  """
+  lines = ["| Source | Candidates | Linked by no other list |", "| --- | --- | --- |"]
+  for name in source_names:
+    linked = [r for r in results if name in r.sources]
+    lines.append(f"| {name} | {len(linked)} | {sum(len(r.sources) == 1 for r in linked)} |")
+  shared = [r for r in results if len(r.sources) > 1]
+  lines += ["", f"{len(shared)} candidates are linked by several lists. Those to review:", ""]
+  review = sorted((r for r in shared if r.status not in ("existing", "excluded")),
+                  key=lambda r: (-len(r.sources), STATUSES.index(r.status), r.name.lower()))
+  return lines + ([f"- {f'<{r.name}>' if r.kind == 'url' else r.name}: {r.status} "
+                   f"(sources: {', '.join(r.sources)})" for r in review] or ["None."])
+
+
 HAND_LISTED_SECTION = "Hand-listed repositories to check"
 PAGES_SECTION = "Cited pages to check"
 
@@ -523,6 +544,9 @@ def render_report(results, source_names, failures, hand_listed=(), page_lines=No
   out += [f"| {n} | " + " | ".join(str(sum(n in r.sources for r in by[s])) for s in STATUSES) + " |"
           for n in sorted(source_names) if n not in failures]
   out.append("")
+  read = [n for n in sorted(source_names) if n not in failures]
+  if len(read) > 1:
+    out += _section(COVERAGE_SECTION, _coverage(results, read))
   out += _section("Failed sources", [f"- `{n}`: {failures[n]}" for n in sorted(failures)])
   out += _section(HAND_LISTED_SECTION, [f"- {name}: {problem}" for name, problem in hand_listed])
   if page_lines is not None:
@@ -549,7 +573,7 @@ def render_report(results, source_names, failures, hand_listed=(), page_lines=No
 ISSUE_MARKER = "<!-- discovery-report -->"
 ISSUE_BODY_LIMIT = 65536  # GitHub's maximum issue body length, in characters
 # Kept, in this order, when the whole report does not fit in the issue body.
-ISSUE_SECTIONS = ("Summary", HAND_LISTED_SECTION, PAGES_SECTION, "New", "Changed", "Unavailable")
+ISSUE_SECTIONS = ("Summary", COVERAGE_SECTION, HAND_LISTED_SECTION, PAGES_SECTION, "New", "Changed", "Unavailable")
 
 
 def _report_sections(report):

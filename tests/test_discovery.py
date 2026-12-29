@@ -537,9 +537,34 @@ def test_report_lists_each_status_with_its_fields(fork_http):
     ]:
         assert line in report
     headings = [l for l in report.splitlines() if l.startswith("## ")]
-    assert headings == ["## Summary", "## Failed sources",
+    assert headings == ["## Summary", "## Coverage across lists", "## Failed sources",
                         "## Hand-listed repositories to check", "## New", "## Changed",
                         "## Unavailable", "## Excluded", "## Existing"]
+
+
+def linked(status, name, *sources, kind="repo"):
+    return discovery.Result(status, kind, name, list(sources), {})
+
+
+def test_the_coverage_puts_the_most_linked_candidates_to_review_first():
+    results = [linked("new", "a/one", "x"), linked("new", "a/two", "x", "y"),
+               linked("changed", "a/three", "x", "y", "z"), linked("existing", "a/four", "x", "y"),
+               linked("excluded", "a/five", "x", "y"),
+               linked("new", "https://e.example", "y", "z", kind="url")]
+    report = discovery.render_report(results, ["z", "x", "y"], {})
+    section = report.split("## Coverage across lists\n\n")[1].split("\n\n## ")[0]
+    assert section.splitlines() == [
+        "| Source | Candidates | Linked by no other list |", "| --- | --- | --- |",
+        "| x | 5 | 1 |", "| y | 5 | 0 |", "| z | 2 | 0 |", "",
+        "5 candidates are linked by several lists. Those to review:", "",
+        "- a/three: changed (sources: x, y, z)",
+        "- a/two: new (sources: x, y)",
+        "- <https://e.example>: new (sources: y, z)"]
+
+
+def test_one_readable_list_has_no_coverage_to_compare():
+    report = discovery.render_report([linked("new", "a/one", "x")], ["x", "y"], {"y": "not found"})
+    assert discovery.COVERAGE_SECTION not in report
 
 
 def test_report_is_byte_identical_across_runs(fork_http):

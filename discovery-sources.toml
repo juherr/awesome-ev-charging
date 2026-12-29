@@ -11,3 +11,7 @@
 [[sources]]
 name = "andreibesleaga/awesome-ev-charging"
 repo = "andreibesleaga/awesome-ev-charging"
+
+[[sources]]
+name = "javierojan/awesome-ocpp"
+repo = "javierojan/awesome-ocpp"
