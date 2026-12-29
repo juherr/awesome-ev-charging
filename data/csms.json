@@ -17,6 +17,7 @@
       "company": "A-Pro Co. LTD.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -40,10 +41,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.aproele.com"
       ],
@@ -58,6 +61,9 @@
       "company": "ACEMO GmbH",
       "company_founded": null,
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -78,10 +84,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.acharge.de/ocpp-backend/"
       ],
@@ -105,6 +113,7 @@
       "company": "AHA Co., Ltd",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -131,10 +140,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -156,6 +167,7 @@
       "company": "AI-RIDER CORPORATION",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -183,10 +195,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.ai-rider.com"
       ],
@@ -210,6 +224,7 @@
       "company": "Alon Inc.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -233,10 +248,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -266,6 +283,7 @@
       "company": "Ampaway",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -291,10 +309,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.ampaway.com"
       ],
@@ -309,6 +329,9 @@
       "company": "Ampcontrol Technologies, Inc.",
       "company_founded": "2018",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -326,10 +349,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.ampcontrol.io/about-us",
         "https://www.cbinsights.com/company/ampcontrolio"
@@ -354,6 +379,7 @@
       "company": "Ampcontrol",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -376,10 +402,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -409,6 +437,9 @@
       "company": "Ampeco LTD",
       "company_founded": "2018",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -509,10 +540,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://tracxn.com/d/companies/ampeco/__slFYHs5RVK1D4QKIeJEv700fpROe1fGew7LWr81lXQE",
         "https://www.ampeco.com/",
@@ -538,6 +571,7 @@
       "company": "AmpUp",
       "company_founded": "2018",
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -565,10 +599,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.ampup.io"
       ],
@@ -592,6 +628,7 @@
       "company": "AmpUp Inc.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -615,10 +652,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -648,6 +687,7 @@
       "company": "ANHUI YIJIANENG DIGITAL TECHNOLOGY CO., LTD.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -676,10 +716,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -692,6 +734,9 @@
       "company": "apostoldevel",
       "company_founded": null,
       "deployment": "self-hosted",
+      "deployment_models": [
+        "self_hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -702,7 +747,7 @@
       "iso15118": null,
       "latest_version": null,
       "latest_version_date": null,
-      "license": null,
+      "license": "MIT",
       "name": "ocpp-cs",
       "notes": null,
       "oca_company_url": null,
@@ -711,12 +756,15 @@
         "1.6"
       ],
       "pricing": "Free (self-hosted)",
+      "pricing_model": "free",
       "pricing_url": null,
       "repo": "apostoldevel/ocpp-cs",
       "repo_url": "https://github.com/apostoldevel/ocpp-cs",
       "source_available": true,
+      "source_model": "open_source",
       "sources": [
-        "https://github.com/apostoldevel/ocpp-cs"
+        "https://github.com/apostoldevel/ocpp-cs",
+        "https://github.com/apostoldevel/ocpp-cs/blob/HEAD/LICENSE"
       ],
       "status": "active",
       "website": null
@@ -762,6 +810,7 @@
       "company": "Autel Digital Power Co., Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -793,10 +842,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.autelenergy.com"
       ],
@@ -836,6 +887,7 @@
       "company": "Autocrypt Co., Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -864,10 +916,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -880,6 +934,9 @@
       "company": "hpxix",
       "company_founded": null,
       "deployment": "self-hosted",
+      "deployment_models": [
+        "self_hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -890,7 +947,7 @@
       "iso15118": null,
       "latest_version": null,
       "latest_version_date": null,
-      "license": null,
+      "license": "Apache-2.0",
       "name": "Aviator",
       "notes": null,
       "oca_company_url": null,
@@ -899,12 +956,15 @@
         "2.0.1"
       ],
       "pricing": "Free (self-hosted)",
+      "pricing_model": "free",
       "pricing_url": null,
       "repo": "hpxix/Aviator-Beta",
       "repo_url": "https://github.com/hpxix/Aviator-Beta",
       "source_available": true,
+      "source_model": "open_source",
       "sources": [
-        "https://github.com/hpxix/Aviator-Beta"
+        "https://github.com/hpxix/Aviator-Beta",
+        "https://github.com/hpxix/Aviator-Beta/blob/HEAD/LICENSE"
       ],
       "status": "active",
       "website": null
@@ -917,6 +977,9 @@
       "company": "AXSO",
       "company_founded": "2019",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -937,10 +1000,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://axso.io/en/plateforme"
       ],
@@ -964,6 +1029,7 @@
       "company": "AXSO inc.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -986,10 +1052,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -1002,6 +1070,9 @@
       "company": "ocpp-balanz",
       "company_founded": null,
       "deployment": "self-hosted",
+      "deployment_models": [
+        "self_hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -1012,7 +1083,7 @@
       "iso15118": null,
       "latest_version": null,
       "latest_version_date": null,
-      "license": null,
+      "license": "MIT",
       "name": "Balanz",
       "notes": "CSMS or local controller with smart charging.",
       "oca_company_url": null,
@@ -1021,12 +1092,15 @@
         "1.6"
       ],
       "pricing": "Free (self-hosted)",
+      "pricing_model": "free",
       "pricing_url": null,
       "repo": "ocpp-balanz/balanz",
       "repo_url": "https://github.com/ocpp-balanz/balanz",
       "source_available": true,
+      "source_model": "open_source",
       "sources": [
-        "https://github.com/ocpp-balanz/balanz"
+        "https://github.com/ocpp-balanz/balanz",
+        "https://github.com/ocpp-balanz/balanz/blob/HEAD/LICENSE"
       ],
       "status": "active",
       "website": null
@@ -1039,6 +1113,9 @@
       "company": "ChargePoint",
       "company_founded": "2013",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [
@@ -1075,10 +1152,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.chargepoint.com/en-gb/products/software/be-energised",
         "https://siliconcanals.com/chargepoint-acquires-has-to-be-for-250m/"
@@ -1111,6 +1190,7 @@
       "company": "BIONEVER CO., LTD.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -1136,10 +1216,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -1161,6 +1243,7 @@
       "company": "Blokcert Technology Inc.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -1188,10 +1271,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -1204,6 +1289,9 @@
       "company": "Bloom Charge",
       "company_founded": null,
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -1221,10 +1309,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.bloom-charge.com/about/",
         "https://www.bloom-charge.com/solution/core-cpms-solution/"
@@ -1249,6 +1339,7 @@
       "company": "Blue Networks Co. Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -1272,10 +1363,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -1297,6 +1390,7 @@
       "company": "Blue Networks Co. Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -1323,10 +1417,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -1356,6 +1452,7 @@
       "company": "Botari Energy Co., Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -1383,10 +1480,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -1416,6 +1515,7 @@
       "company": "Brite Energy Partners",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -1443,10 +1543,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://bep.co.kr"
       ],
@@ -1470,6 +1572,7 @@
       "company": "Buzze Inc.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core"
@@ -1491,10 +1594,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -1516,6 +1621,7 @@
       "company": "CASTPRO CO., LTD",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -1542,10 +1648,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -1567,6 +1675,7 @@
       "company": "CHAEVI CO.,LTD.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -1589,10 +1698,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -1622,6 +1733,7 @@
       "company": "CHAEVI CO.,LTD",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -1649,10 +1761,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -1674,6 +1788,7 @@
       "company": "CHAEVI CO.,LTD",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -1700,10 +1815,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -1725,6 +1842,7 @@
       "company": "ChargeAngels",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -1747,10 +1865,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -1763,6 +1883,9 @@
       "company": "chargecloud GmbH",
       "company_founded": "2016",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -1780,10 +1903,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": "Published",
+      "pricing_model": null,
       "pricing_url": "https://www.chargecloud.com/de/preise",
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://openchargealliance.org/participants/chargecloud-gmbh/",
         "https://www.chargecloud.de/en-de/about-us/"
@@ -1799,6 +1924,9 @@
       "company": "chargeIQ GmbH",
       "company_founded": "2020",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -1818,10 +1946,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://chargeiq.de/en",
         "https://chargeiq.de/impressum",
@@ -1838,6 +1968,9 @@
       "company": "Chargekeeper",
       "company_founded": null,
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -1857,10 +1990,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.charge-keeper.com/en/features-logiciel"
       ],
@@ -1884,6 +2019,9 @@
       "company": "ChargeLab",
       "company_founded": null,
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [
         "Core"
@@ -1905,10 +2043,12 @@
         "2.0.1"
       ],
       "pricing": "Published",
+      "pricing_model": null,
       "pricing_url": "https://chargelab.co/pricing",
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://chargelab.co/about",
         "https://techcrunch.com/2022/05/19/chargelabs-software-layer-to-power-abbs-ev-chargers-in-north-america",
@@ -1925,6 +2065,9 @@
       "company": "Chargemap",
       "company_founded": "2015",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -1942,10 +2085,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://annuaire-entreprises.data.gouv.fr/entreprise/809844731",
         "https://www.chargemap-business.com/en/legal-notice"
@@ -1961,6 +2106,9 @@
       "company": "ChargePanel AB (publ)",
       "company_founded": null,
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -1981,10 +2129,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.chargepanel.com/csms-platform/"
       ],
@@ -1999,6 +2149,7 @@
       "company": "RIOD Logic Pvt Ltd",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [
@@ -2044,10 +2195,12 @@
         "2.0.1"
       ],
       "pricing": "On request",
+      "pricing_model": "sold",
       "pricing_url": "https://riod.energy/pricing",
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://riod.energy/technology/charger360/cms",
         "https://riod.energy/technology/charger360/product",
@@ -2077,6 +2230,7 @@
       "company": "ChargEV",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -2103,10 +2257,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -2119,6 +2275,9 @@
       "company": "Kempower Oyj",
       "company_founded": "2018",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -2136,10 +2295,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://kempower.com/solution/chargeye-ev-charging-management-software-solution/",
         "https://www.cbinsights.com/company/kempower"
@@ -2164,6 +2325,7 @@
       "company": "Charzin",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -2190,10 +2352,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -2215,6 +2379,10 @@
       "company": "S44 Energy",
       "company_founded": null,
       "deployment": "both",
+      "deployment_models": [
+        "hosted",
+        "self_hosted"
+      ],
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -2241,7 +2409,7 @@
       "iso15118": null,
       "latest_version": null,
       "latest_version_date": null,
-      "license": null,
+      "license": "Apache-2.0",
       "name": "CitrineOS",
       "notes": "Project documentation exists at citrineos.github.io but does not publish a REST/GraphQL API reference.",
       "oca_company_url": "https://openchargealliance.org/participants/s44-energy/",
@@ -2251,13 +2419,16 @@
         "2.0.1"
       ],
       "pricing": "Free (self-hosted)",
+      "pricing_model": "free",
       "pricing_url": null,
       "repo": "citrineos/citrineos-core",
       "repo_url": "https://github.com/citrineos/citrineos-core",
       "source_available": true,
+      "source_model": "open_source",
       "sources": [
         "https://lfenergy.org/projects/citrineos/",
-        "https://www.s44.team/resources/citrineos-earns-ocpp-2-0-1-certification-advancing-open-source-ev-charging"
+        "https://www.s44.team/resources/citrineos-earns-ocpp-2-0-1-certification-advancing-open-source-ev-charging",
+        "https://github.com/citrineos/citrineos-core/blob/HEAD/LICENSE"
       ],
       "status": "active",
       "website": "https://citrineos.github.io/"
@@ -2270,6 +2441,9 @@
       "company": "DEFA AS",
       "company_founded": "2013",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -2291,10 +2465,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://cloudcharge.tech/about/"
       ],
@@ -2309,6 +2485,9 @@
       "company": "Circontrol, S.A.",
       "company_founded": null,
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -2328,10 +2507,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://circontrol.com/ev-chargers/cosmos/"
       ],
@@ -2363,6 +2544,7 @@
       "company": "Costel Co., Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -2390,10 +2572,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -2431,6 +2615,7 @@
       "company": "Crocus Inc.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -2460,10 +2645,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -2493,6 +2680,9 @@
       "company": "Current Eco AS",
       "company_founded": "2013",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -2521,10 +2711,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.current.eco/about-us",
         "https://thehub.io/startups/current-eco-as",
@@ -2550,6 +2742,7 @@
       "company": "CUS Co., Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -2576,10 +2769,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -2609,6 +2804,7 @@
       "company": "DAVA Inc.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -2636,10 +2832,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -2669,6 +2867,7 @@
       "company": "Delta Electronics, Inc.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -2696,10 +2895,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.deltaww.com"
       ],
@@ -2731,6 +2932,7 @@
       "company": "DONG YANG E&P",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -2758,10 +2960,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -2783,6 +2987,7 @@
       "company": "Dongah Elecomm Corp.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -2810,10 +3015,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -2843,6 +3050,9 @@
       "company": "Driivz Ltd",
       "company_founded": "2013",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -2926,10 +3136,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.cbinsights.com/company/driivz",
         "https://driivz.com/",
@@ -2955,6 +3167,7 @@
       "company": "DURUSCO.EV Co., Inc.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -2982,10 +3195,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -3015,6 +3230,7 @@
       "company": "DynaChrg",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -3043,10 +3259,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -3059,6 +3277,9 @@
       "company": "e-flux",
       "company_founded": "2017",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -3076,10 +3297,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://tracxn.com/d/companies/e-flux/__woneSpDGBZCU-9PM4U_pSlElT3sISlk80wYjmnQK06U",
         "https://e-flux.io/en/about/we-are-road/"
@@ -3112,6 +3335,7 @@
       "company": "E&H energy Co. Ltd",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -3139,10 +3363,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -3164,6 +3390,7 @@
       "company": "e-TESS Co., Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -3190,10 +3417,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -3206,6 +3435,9 @@
       "company": "E-VO eMobility GmbH",
       "company_founded": null,
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -3226,10 +3458,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://e-vo.at/en/cpms/"
       ],
@@ -3261,6 +3495,7 @@
       "company": "E-wave Co., Ltd. (Formerly CS Technology)",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -3288,10 +3523,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -3313,6 +3550,7 @@
       "company": "E1",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -3336,10 +3574,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -3369,6 +3609,7 @@
       "company": "Easy Charger",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -3396,10 +3637,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -3421,6 +3664,7 @@
       "company": "EcarPlug",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -3447,10 +3691,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -3480,6 +3726,7 @@
       "company": "EcarPlug",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -3507,10 +3754,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -3523,6 +3772,9 @@
       "company": "eCarUp AG",
       "company_founded": null,
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -3540,10 +3792,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://web.ecarup.com/en/"
       ],
@@ -3558,6 +3812,9 @@
       "company": "Raquun IoT & Yazılım A.Ş.",
       "company_founded": "2021",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -3578,10 +3835,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://echargo.com/ozellikler/"
       ],
@@ -3596,6 +3855,9 @@
       "company": "eDRV",
       "company_founded": "2020",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -3616,10 +3878,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://docs.edrv.io/docs/introduction-api",
         "https://www.edrv.io/product",
@@ -3645,6 +3909,7 @@
       "company": "Eigen Digital Pte. Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -3672,10 +3937,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -3705,6 +3972,7 @@
       "company": "EL-Electric Co.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -3733,10 +4001,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -3749,6 +4019,9 @@
       "company": "Elinta Charge",
       "company_founded": "2018",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -3766,10 +4039,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://elintacharge.com/ev-chargers/elios-cloud/",
         "https://elintacharge.com/about-us/"
@@ -3785,6 +4060,9 @@
       "company": "Elocity Sp. z o.o.",
       "company_founded": "2017",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -3802,10 +4080,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://elo.city/obsluga-sieci",
         "https://elo.city/kontakt",
@@ -3831,6 +4111,7 @@
       "company": "ELOCITYTECH INC",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -3857,10 +4138,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -3898,6 +4181,7 @@
       "company": "Elvo Technology",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -3927,10 +4211,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -3943,6 +4229,9 @@
       "company": "eMabler",
       "company_founded": "2019",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -3960,10 +4249,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": "Price list",
+      "pricing_model": "sold",
       "pricing_url": "https://emabler.com/pricing",
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.electrive.com/2026/06/16/charging-platform-emabler-secures-e5-5-million-of-funding/",
         "https://www.eu-startups.com/2021/06/finnish-e-mobility-software-startup-emabler-raises-e630k-for-its-electric-vehicle-charging-solution/"
@@ -3979,6 +4270,9 @@
       "company": "Electric Miles Limited",
       "company_founded": null,
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -3996,10 +4290,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://electricmiles.com/"
       ],
@@ -4014,6 +4310,9 @@
       "company": "Eneliver Inc.",
       "company_founded": null,
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -4034,10 +4333,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://eneliver.com/cloud/"
       ],
@@ -4052,6 +4353,9 @@
       "company": "ENIO GmbH",
       "company_founded": "2013",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -4072,10 +4376,12 @@
         "2.0"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.enio.business/ueber-enio"
       ],
@@ -4090,6 +4396,9 @@
       "company": "EO Charging (Juuce Limited)",
       "company_founded": null,
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -4107,10 +4416,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.eocharging.com/eo-cloud"
       ],
@@ -4134,6 +4445,7 @@
       "company": "EpicCharging",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -4157,10 +4469,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -4182,6 +4496,7 @@
       "company": "eTreego Co., Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core"
@@ -4203,10 +4518,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -4219,6 +4536,9 @@
       "company": "Landis+Gyr EV Solutions (formerly Etrel)",
       "company_founded": "2007",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -4236,10 +4556,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.electrive.com/2025/02/11/landisgyr-withdraws-from-charging-infrastructure-business/",
         "https://sloveniatimes.com/42495/swiss-owned-ev-charging-business-to-be-wound-down",
@@ -4256,6 +4578,9 @@
       "company": "chethanbhatbs",
       "company_founded": null,
       "deployment": "self-hosted",
+      "deployment_models": [
+        "self_hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -4266,7 +4591,7 @@
       "iso15118": null,
       "latest_version": null,
       "latest_version_date": null,
-      "license": null,
+      "license": "MIT",
       "name": "EV Charging CMS",
       "notes": null,
       "oca_company_url": null,
@@ -4275,12 +4600,15 @@
         "1.6"
       ],
       "pricing": "Free (self-hosted)",
+      "pricing_model": "free",
       "pricing_url": null,
       "repo": "chethanbhatbs/CMS",
       "repo_url": "https://github.com/chethanbhatbs/CMS",
       "source_available": true,
+      "source_model": "open_source",
       "sources": [
-        "https://github.com/chethanbhatbs/CMS"
+        "https://github.com/chethanbhatbs/CMS",
+        "https://github.com/chethanbhatbs/CMS/blob/HEAD/LICENSE"
       ],
       "status": "active",
       "website": null
@@ -4302,6 +4630,9 @@
       "company": "EV Connect",
       "company_founded": "2009",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -4324,10 +4655,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.evconnect.com/our-company/",
         "https://pitchbook.com/profiles/company/56747-89"
@@ -4352,6 +4685,9 @@
       "company": "EV DOT ENERGY LTD",
       "company_founded": null,
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -4379,10 +4715,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://developers.ev.energy/"
       ],
@@ -4406,6 +4744,7 @@
       "company": "EV-SEP Co., Ltd",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -4432,10 +4771,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -4465,6 +4806,7 @@
       "company": "EVAR",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -4492,10 +4834,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -4508,6 +4852,9 @@
       "company": "EvCharge",
       "company_founded": null,
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -4525,10 +4872,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://evcharge.net/fr/"
       ],
@@ -4543,6 +4892,9 @@
       "company": "Efacec Electric Mobility",
       "company_founded": null,
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -4560,10 +4912,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.efacec.com/business/ev-chargers/"
       ],
@@ -4578,6 +4932,9 @@
       "company": "EVCore",
       "company_founded": null,
       "deployment": "self-hosted",
+      "deployment_models": [
+        "self_hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -4598,12 +4955,15 @@
         "2.0.1"
       ],
       "pricing": "Free (self-hosted)",
+      "pricing_model": "free",
       "pricing_url": null,
       "repo": "evcorehq/evcore",
       "repo_url": "https://github.com/evcorehq/evcore",
       "source_available": true,
+      "source_model": "open_source",
       "sources": [
-        "https://github.com/evcorehq/evcore"
+        "https://github.com/evcorehq/evcore",
+        "https://github.com/evcorehq/evcore/blob/HEAD/LICENSE"
       ],
       "status": "active",
       "website": null
@@ -4616,6 +4976,9 @@
       "company": "Everon (EVBox Group)",
       "company_founded": null,
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -4633,10 +4996,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.electrive.com/2021/02/04/evbox-group-launches-charge-management-platform/",
         "https://en.wikipedia.org/wiki/EVBox",
@@ -4670,6 +5035,7 @@
       "company": "Everon CO., Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -4697,10 +5063,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -4713,6 +5081,9 @@
       "company": "jagwarthegreat",
       "company_founded": null,
       "deployment": "self-hosted",
+      "deployment_models": [
+        "self_hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -4733,10 +5104,12 @@
         "2.0.1"
       ],
       "pricing": "Free (self-hosted)",
+      "pricing_model": "free",
       "pricing_url": null,
       "repo": "jagwarthegreat/EVerythingcharge",
       "repo_url": "https://github.com/jagwarthegreat/EVerythingcharge",
       "source_available": true,
+      "source_model": null,
       "sources": [
         "https://github.com/jagwarthegreat/EVerythingcharge"
       ],
@@ -4768,6 +5141,7 @@
       "company": "EvGateway",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -4795,10 +5169,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -4820,6 +5196,7 @@
       "company": "evMega Technology Limited",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -4844,10 +5221,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -4869,6 +5248,7 @@
       "company": "Evmode Korea, Inc.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -4895,10 +5275,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -4920,6 +5302,7 @@
       "company": "Evnest",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -4946,10 +5329,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -4971,6 +5356,7 @@
       "company": "EVoke Systems Inc",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -4994,10 +5380,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -5010,6 +5398,9 @@
       "company": "Evoltsoft Technologies Pvt. Ltd.",
       "company_founded": "2023",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -5030,10 +5421,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.evoltsoft.com/ocpp"
       ],
@@ -5048,6 +5441,9 @@
       "company": "EVPassport, Inc.",
       "company_founded": "2020",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -5065,10 +5461,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": "Published",
+      "pricing_model": null,
       "pricing_url": "https://evpassport.com/pricing",
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.northleafcapital.com/news/northleaf-commits-200-million-evpassport-open-api-driven-electric-vehicle-charging-platform",
         "https://www.builtinla.com/company/evpassport"
@@ -5117,6 +5515,7 @@
       "company": "EVSIS Co., Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -5146,10 +5545,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -5162,6 +5563,9 @@
       "company": "ruslan-hut",
       "company_founded": null,
       "deployment": "self-hosted",
+      "deployment_models": [
+        "self_hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -5181,10 +5585,12 @@
         "1.6"
       ],
       "pricing": "Free (self-hosted)",
+      "pricing_model": "free",
       "pricing_url": null,
       "repo": "ruslan-hut/evsys",
       "repo_url": "https://github.com/ruslan-hut/evsys",
       "source_available": true,
+      "source_model": null,
       "sources": [
         "https://github.com/ruslan-hut/evsys"
       ],
@@ -5199,6 +5605,9 @@
       "company": "EVtivity",
       "company_founded": null,
       "deployment": "self-hosted",
+      "deployment_models": [
+        "self_hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [
@@ -5311,10 +5720,12 @@
         "2.1"
       ],
       "pricing": "Free (self-hosted)",
+      "pricing_model": "free",
       "pricing_url": null,
       "repo": "EVtivity/evtivity-csms",
       "repo_url": "https://github.com/EVtivity/evtivity-csms",
       "source_available": true,
+      "source_model": "source_available",
       "sources": [
         "https://github.com/EVtivity/evtivity-csms",
         "https://github.com/EVtivity/evtivity-csms/blob/main/LICENSE.md",
@@ -5334,6 +5745,9 @@
       "company": "EVSE Australia Pty Ltd",
       "company_founded": null,
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -5354,10 +5768,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://exploren.com.au/public-ocpp-ev-charging/"
       ],
@@ -5372,6 +5788,9 @@
       "company": "EzDIS",
       "company_founded": null,
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [
@@ -5453,10 +5872,12 @@
         "2.0.1"
       ],
       "pricing": "Price list",
+      "pricing_model": "sold",
       "pricing_url": "https://www.ezdis.net/en/free-ocpp-server",
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.ezdis.net/en/free-ocpp-server",
         "https://www.ezdis.net/en/manual/1.0/guides/ev-chargers",
@@ -5474,6 +5895,9 @@
       "company": "Easy Volt Brasil (EZVolt)",
       "company_founded": "2019",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -5491,10 +5915,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://ezvolt.com.br/solucao/sistema-de-gestao-e-app/"
       ],
@@ -5518,6 +5944,7 @@
       "company": "FII USA INC",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -5544,10 +5971,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -5560,6 +5989,9 @@
       "company": "Fink IT-Solutions GmbH & Co. KG",
       "company_founded": null,
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -5577,10 +6009,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.emobilitycloud.de/charging-infrastructure.html"
       ],
@@ -5604,6 +6038,7 @@
       "company": "Flipturn",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -5627,10 +6062,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -5643,6 +6080,9 @@
       "company": "FreeOCPP",
       "company_founded": null,
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [
@@ -5711,10 +6151,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://freeocpp.com/en/",
         "https://freeocpp.com/en/docs/",
@@ -5748,6 +6190,9 @@
       "company": "Fuuse Ltd",
       "company_founded": "2016",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -5776,10 +6221,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://fuuse.io/",
         "https://developer.fuuse.io",
@@ -5814,6 +6261,7 @@
       "company": "G-CONNECT",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -5841,10 +6289,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -5866,6 +6316,7 @@
       "company": "GAIAS",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -5889,10 +6340,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -5914,6 +6367,7 @@
       "company": "GENERAL SECURITY SRL",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -5937,10 +6391,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -5953,6 +6409,9 @@
       "company": "GreenFinOps SAS",
       "company_founded": null,
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [
@@ -6011,10 +6470,12 @@
         "2.1"
       ],
       "pricing": "Price list",
+      "pricing_model": "sold",
       "pricing_url": "https://greenfinops.io/pricing",
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://greenfinops.io/",
         "https://greenfinops.io/legal-notice",
@@ -6035,6 +6496,9 @@
       "company": "DJBenson",
       "company_founded": null,
       "deployment": "self-hosted",
+      "deployment_models": [
+        "self_hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -6054,10 +6518,12 @@
         "1.6"
       ],
       "pricing": "Free (self-hosted)",
+      "pricing_model": "free",
       "pricing_url": null,
       "repo": "DJBenson/GivEVC-OCPPv2",
       "repo_url": "https://github.com/DJBenson/GivEVC-OCPPv2",
       "source_available": true,
+      "source_model": null,
       "sources": [
         "https://github.com/DJBenson/GivEVC-OCPPv2"
       ],
@@ -6081,6 +6547,7 @@
       "company": "GNRGY LTD",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -6107,10 +6574,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -6132,6 +6601,7 @@
       "company": "Graviti AI",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -6156,10 +6626,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -6189,6 +6661,7 @@
       "company": "Green Power",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -6217,10 +6690,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -6242,6 +6717,9 @@
       "company": "GreenFlux Assets B.V.",
       "company_founded": "2011",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -6264,10 +6742,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://developer.greenflux.com/docs/api-overview",
         "https://www.greenflux.com/"
@@ -6292,6 +6772,9 @@
       "company": "Greenlots",
       "company_founded": null,
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -6318,10 +6801,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.electrive.com/2021/11/03/newmotion-greenlots-rebranded-as-shell-recharge-solutions/"
       ],
@@ -6336,6 +6821,9 @@
       "company": "gregszalay",
       "company_founded": null,
       "deployment": "self-hosted",
+      "deployment_models": [
+        "self_hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -6346,7 +6834,7 @@
       "iso15118": null,
       "latest_version": null,
       "latest_version_date": null,
-      "license": null,
+      "license": "MIT",
       "name": "ocpp-csms",
       "notes": null,
       "oca_company_url": null,
@@ -6355,12 +6843,15 @@
         "2.0.1"
       ],
       "pricing": "Free (self-hosted)",
+      "pricing_model": "free",
       "pricing_url": null,
       "repo": "gregszalay/ocpp-csms",
       "repo_url": "https://github.com/gregszalay/ocpp-csms",
       "source_available": true,
+      "source_model": "open_source",
       "sources": [
-        "https://github.com/gregszalay/ocpp-csms"
+        "https://github.com/gregszalay/ocpp-csms",
+        "https://github.com/gregszalay/ocpp-csms/blob/HEAD/LICENSE"
       ],
       "status": "active",
       "website": null
@@ -6390,6 +6881,7 @@
       "company": "Gridwiz Inc.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -6417,10 +6909,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -6442,6 +6936,7 @@
       "company": "GS Caltex Corporation",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -6468,10 +6963,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -6493,6 +6990,7 @@
       "company": "Halo Energy Limited",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -6519,10 +7017,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.halo-e.co"
       ],
@@ -6546,6 +7046,7 @@
       "company": "HANMAUM",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -6572,10 +7073,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -6597,6 +7100,7 @@
       "company": "HANMAUM",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -6620,10 +7124,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -6645,6 +7151,7 @@
       "company": "HANSOL MS Co., Ltd",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -6668,10 +7175,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -6701,6 +7210,7 @@
       "company": "Hanwha Solutions Corporation",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -6728,10 +7238,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -6744,6 +7256,9 @@
       "company": "HeyCharge GmbH",
       "company_founded": "2020",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -6761,10 +7276,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.heycharge.com/products/cpms"
       ],
@@ -6796,6 +7313,7 @@
       "company": "HKD Green Tech UG",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -6823,10 +7341,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -6856,6 +7376,7 @@
       "company": "HUMAX EV",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -6883,10 +7404,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -6908,6 +7431,7 @@
       "company": "Hyundai Autoever",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -6935,10 +7459,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -6968,6 +7494,7 @@
       "company": "Hyundai Kefico",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -6995,10 +7522,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -7028,6 +7557,7 @@
       "company": "Hyundai Motor Company",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -7055,10 +7585,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -7096,6 +7628,7 @@
       "company": "I-Charge Solutions International Co. Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -7124,10 +7657,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -7157,6 +7692,7 @@
       "company": "I-ON Communications",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -7184,10 +7720,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -7209,6 +7747,7 @@
       "company": "ICAPIA LLC.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -7232,10 +7771,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -7265,6 +7806,7 @@
       "company": "iMarketKorea Inc.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -7292,10 +7834,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -7317,6 +7861,7 @@
       "company": "Impactware Technology Solutions Pvt. Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -7343,10 +7888,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -7376,6 +7923,7 @@
       "company": "InCharge Energy",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -7404,10 +7952,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -7429,6 +7979,7 @@
       "company": "Incheon International Airport Corporation",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -7451,10 +8002,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -7484,6 +8037,7 @@
       "company": "Inpply Inc.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -7511,10 +8065,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -7536,6 +8092,7 @@
       "company": "Inscobee Inc.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -7562,10 +8119,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -7587,6 +8146,7 @@
       "company": "Instituto Tecnológico de la Energía (ITE)",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -7613,10 +8173,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.ite.es"
       ],
@@ -7648,6 +8210,7 @@
       "company": "Instituto Tecnológico de la Energía (ITE)",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -7676,10 +8239,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.ite.es"
       ],
@@ -7694,6 +8259,9 @@
       "company": "Invisia AG",
       "company_founded": "2015",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -7714,10 +8282,12 @@
         "1.6"
       ],
       "pricing": "Published",
+      "pricing_model": null,
       "pricing_url": "https://www.invisia.ch/produkte/invisia-pay/",
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.invisia.ch/system-status/",
         "https://www.invisia.ch/produkte/invisia-server/",
@@ -7735,6 +8305,9 @@
       "company": "IONAGE Technologies",
       "company_founded": null,
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -7752,10 +8325,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.ionage.in/for-business"
       ],
@@ -7787,6 +8362,7 @@
       "company": "Jeju Electric Vehicle Service Co., Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -7814,10 +8390,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -7847,6 +8425,7 @@
       "company": "JoongAng Control Co., Ltd",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -7874,10 +8453,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -7890,6 +8471,9 @@
       "company": "Lanshark",
       "company_founded": null,
       "deployment": "self-hosted",
+      "deployment_models": [
+        "self_hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -7900,7 +8484,7 @@
       "iso15118": null,
       "latest_version": null,
       "latest_version_date": null,
-      "license": null,
+      "license": "MIT",
       "name": "jtech-grid-control",
       "notes": null,
       "oca_company_url": null,
@@ -7909,12 +8493,15 @@
         "1.6"
       ],
       "pricing": "Free (self-hosted)",
+      "pricing_model": "free",
       "pricing_url": null,
       "repo": "Lansharkza/jtech-grid-control",
       "repo_url": "https://github.com/Lansharkza/jtech-grid-control",
       "source_available": true,
+      "source_model": "open_source",
       "sources": [
-        "https://github.com/Lansharkza/jtech-grid-control"
+        "https://github.com/Lansharkza/jtech-grid-control",
+        "https://github.com/Lansharkza/jtech-grid-control/blob/HEAD/LICENSE"
       ],
       "status": "active",
       "website": null
@@ -7936,6 +8523,7 @@
       "company": "JUBIX CO., LTD.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core"
@@ -7957,10 +8545,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -7990,6 +8580,7 @@
       "company": "Kazam EV Tech Pvt. Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -8017,10 +8608,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.kazam.in"
       ],
@@ -8052,6 +8645,7 @@
       "company": "KEPCO KDN",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -8079,10 +8673,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.kdn.com"
       ],
@@ -8106,6 +8702,7 @@
       "company": "Klinelex Co., Ltd",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -8128,10 +8725,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -8161,6 +8760,7 @@
       "company": "Klinelex Co., Ltd",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -8188,10 +8788,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -8221,6 +8823,7 @@
       "company": "Koolsign Co., Ltd",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -8248,10 +8851,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -8273,6 +8878,7 @@
       "company": "Korea Electric Vehicle Solutions.Co., Ltd",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -8299,10 +8905,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -8324,6 +8932,7 @@
       "company": "Korea Electrotechnology Research Institute (KERI)",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -8350,10 +8959,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -8375,6 +8986,7 @@
       "company": "Korea Environment Corporation",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -8397,10 +9009,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -8422,6 +9036,7 @@
       "company": "Korea Environment Corporation",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -8448,10 +9063,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -8481,6 +9098,7 @@
       "company": "Korea Land & Housing Corporation",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -8508,10 +9126,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -8524,6 +9144,9 @@
       "company": "Last Mile Solutions",
       "company_founded": "2007",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -8541,10 +9164,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.lastmilesolutions.com/"
       ],
@@ -8576,6 +9201,7 @@
       "company": "LG Electronics",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -8603,10 +9229,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -8636,6 +9264,7 @@
       "company": "LG HelloVision",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -8663,10 +9292,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -8696,6 +9327,7 @@
       "company": "LG Uplus",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -8723,10 +9355,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -8748,6 +9382,7 @@
       "company": "LG Uplus VoltUp Corp.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -8775,10 +9410,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -8808,6 +9445,7 @@
       "company": "Lineworld Co.,Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -8835,10 +9473,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -8868,6 +9508,7 @@
       "company": "LITE-ON SINGAPORE Pte. Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -8895,10 +9536,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.liteon.com"
       ],
@@ -8922,6 +9565,7 @@
       "company": "LITE-ON SINGAPORE Pte. Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -8945,10 +9589,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.liteon.com"
       ],
@@ -8963,6 +9609,9 @@
       "company": "Llocer",
       "company_founded": null,
       "deployment": "self-hosted",
+      "deployment_models": [
+        "self_hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -8973,7 +9622,7 @@
       "iso15118": null,
       "latest_version": null,
       "latest_version_date": null,
-      "license": null,
+      "license": "LGPL-2.1-only",
       "name": "llocer_cso",
       "notes": null,
       "oca_company_url": null,
@@ -8982,12 +9631,15 @@
         "1.6"
       ],
       "pricing": "Free (self-hosted)",
+      "pricing_model": "free",
       "pricing_url": null,
       "repo": "Llocer/llocer_cso",
       "repo_url": "https://github.com/Llocer/llocer_cso",
       "source_available": true,
+      "source_model": "open_source",
       "sources": [
-        "https://github.com/Llocer/llocer_cso"
+        "https://github.com/Llocer/llocer_cso",
+        "https://github.com/Llocer/llocer_cso/blob/HEAD/LICENSE"
       ],
       "status": "active",
       "website": null
@@ -9017,6 +9669,7 @@
       "company": "LS E-Link Co.,Ltd",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -9044,10 +9697,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -9069,6 +9724,7 @@
       "company": "LUOYANG GRASEN POWER TECHNOLOGY CO., LTD.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -9096,10 +9752,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -9129,6 +9787,7 @@
       "company": "Lynkwell",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -9156,10 +9815,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -9172,6 +9833,9 @@
       "company": "Thoughtworks",
       "company_founded": null,
       "deployment": "self-hosted",
+      "deployment_models": [
+        "self_hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -9182,7 +9846,7 @@
       "iso15118": null,
       "latest_version": null,
       "latest_version_date": null,
-      "license": null,
+      "license": "Apache-2.0",
       "name": "MaEVe",
       "notes": "Experimental EV charge station management system.",
       "oca_company_url": null,
@@ -9192,12 +9856,15 @@
         "2.0.1"
       ],
       "pricing": "Free (self-hosted)",
+      "pricing_model": "free",
       "pricing_url": null,
       "repo": "thoughtworks/maeve-csms",
       "repo_url": "https://github.com/thoughtworks/maeve-csms",
       "source_available": true,
+      "source_model": "open_source",
       "sources": [
-        "https://github.com/thoughtworks/maeve-csms"
+        "https://github.com/thoughtworks/maeve-csms",
+        "https://github.com/thoughtworks/maeve-csms/blob/HEAD/LICENSE"
       ],
       "status": "active",
       "website": null
@@ -9219,6 +9886,7 @@
       "company": "ManageOn",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -9241,10 +9909,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -9266,6 +9936,7 @@
       "company": "ManageOn",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -9292,10 +9963,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -9308,6 +9981,9 @@
       "company": "eliodecolli",
       "company_founded": null,
       "deployment": "self-hosted",
+      "deployment_models": [
+        "self_hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -9318,7 +9994,7 @@
       "iso15118": null,
       "latest_version": null,
       "latest_version_date": null,
-      "license": null,
+      "license": "Apache-2.0",
       "name": "Medinilla",
       "notes": null,
       "oca_company_url": null,
@@ -9327,12 +10003,15 @@
         "1.6"
       ],
       "pricing": "Free (self-hosted)",
+      "pricing_model": "free",
       "pricing_url": null,
       "repo": "eliodecolli/Medinilla",
       "repo_url": "https://github.com/eliodecolli/Medinilla",
       "source_available": true,
+      "source_model": "open_source",
       "sources": [
-        "https://github.com/eliodecolli/Medinilla"
+        "https://github.com/eliodecolli/Medinilla",
+        "https://github.com/eliodecolli/Medinilla/blob/HEAD/LICENSE"
       ],
       "status": "active",
       "website": null
@@ -9362,6 +10041,7 @@
       "company": "MIRAE C&L CO.,LTD.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -9389,10 +10069,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -9414,6 +10096,7 @@
       "company": "Mirae-SD",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -9441,10 +10124,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -9457,6 +10142,9 @@
       "company": "Etecnic Energia i Mobilitat",
       "company_founded": null,
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -9474,10 +10162,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://etecnic.es/noticias/vive-etecnic/swetecnic/mobility-smart-manager-software-de-gestion-para-puntos-de-recarga/"
       ],
@@ -9492,6 +10182,9 @@
       "company": "MobilyGreen (Groupe PARERA)",
       "company_founded": "2015",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -9512,10 +10205,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://parera-mobilite.fr/logiciel-de-supervision-de-bornes-de-recharge/"
       ],
@@ -9547,6 +10242,7 @@
       "company": "Moderntec",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -9574,10 +10270,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -9590,6 +10288,9 @@
       "company": "Monta",
       "company_founded": "2020",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [
@@ -9650,10 +10351,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": "Price list",
+      "pricing_model": "sold",
       "pricing_url": "https://monta.com/en/pricing/",
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.eu-startups.com/2022/09/copenhagen-based-monta-raises-e30-million-to-power-europes-ev-charging-ecosystem/",
         "https://monta.com/en-us/press/danish-ev-charging-platform-monta-expands-to-the-u-s-to-support-global-growth-of-charging-infrastructure-market/",
@@ -9670,6 +10373,9 @@
       "company": "FlipSoftware",
       "company_founded": null,
       "deployment": "self-hosted",
+      "deployment_models": [
+        "self_hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -9680,7 +10386,7 @@
       "iso15118": null,
       "latest_version": null,
       "latest_version_date": null,
-      "license": null,
+      "license": "MIT",
       "name": "Moov.olt",
       "notes": null,
       "oca_company_url": null,
@@ -9689,12 +10395,15 @@
         "1.6"
       ],
       "pricing": "Free (self-hosted)",
+      "pricing_model": "free",
       "pricing_url": null,
       "repo": "FlipSoftware/moovolt-csms",
       "repo_url": "https://github.com/FlipSoftware/moovolt-csms",
       "source_available": true,
+      "source_model": "open_source",
       "sources": [
-        "https://github.com/FlipSoftware/moovolt-csms"
+        "https://github.com/FlipSoftware/moovolt-csms",
+        "https://github.com/FlipSoftware/moovolt-csms/blob/HEAD/LICENSE"
       ],
       "status": "active",
       "website": null
@@ -9716,6 +10425,7 @@
       "company": "Motrex EV",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -9739,10 +10449,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -9764,6 +10476,7 @@
       "company": "NamBoo Solution",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -9790,10 +10503,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -9831,6 +10546,7 @@
       "company": "NEC Corporation",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -9859,10 +10575,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.nec.com"
       ],
@@ -9886,6 +10604,7 @@
       "company": "NEXT GENERATION TECHNOLOGIES SRL",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -9913,10 +10632,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -9938,6 +10659,7 @@
       "company": "Nexthing",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -9964,10 +10686,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -9997,6 +10721,7 @@
       "company": "Nice TCM Co., Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -10024,10 +10749,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -10049,6 +10776,7 @@
       "company": "NiceInfra Co., Ltd",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core"
@@ -10070,10 +10798,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -10095,6 +10825,7 @@
       "company": "Ningbo Sanxing Smart Electric Co., Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -10121,10 +10852,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -10146,6 +10879,7 @@
       "company": "NongHyup Agribusiness Group Inc.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -10173,10 +10907,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -10206,6 +10942,7 @@
       "company": "Noodoe Inc.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -10234,10 +10971,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.noodoe.com"
       ],
@@ -10261,6 +11000,7 @@
       "company": "Numocity Technologies Pvt Ltd.",
       "company_founded": "2018",
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -10288,10 +11028,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.numocity.com"
       ],
@@ -10306,6 +11048,9 @@
       "company": "Dallmann Consulting",
       "company_founded": null,
       "deployment": "self-hosted",
+      "deployment_models": [
+        "self_hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -10316,7 +11061,7 @@
       "iso15118": null,
       "latest_version": null,
       "latest_version_date": null,
-      "license": null,
+      "license": "GPL-3.0-or-later",
       "name": "OCPP.Core",
       "notes": null,
       "oca_company_url": null,
@@ -10326,12 +11071,15 @@
         "2.0"
       ],
       "pricing": "Free (self-hosted)",
+      "pricing_model": "free",
       "pricing_url": null,
       "repo": "dallmann-consulting/OCPP.Core",
       "repo_url": "https://github.com/dallmann-consulting/OCPP.Core",
       "source_available": true,
+      "source_model": "open_source",
       "sources": [
-        "https://github.com/dallmann-consulting/OCPP.Core"
+        "https://github.com/dallmann-consulting/OCPP.Core",
+        "https://github.com/dallmann-consulting/OCPP.Core/blob/HEAD/LICENSE"
       ],
       "status": "active",
       "website": null
@@ -10344,6 +11092,9 @@
       "company": "davbauer",
       "company_founded": null,
       "deployment": "self-hosted",
+      "deployment_models": [
+        "self_hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -10354,7 +11105,7 @@
       "iso15118": null,
       "latest_version": null,
       "latest_version_date": null,
-      "license": null,
+      "license": "CC-BY-NC-4.0",
       "name": "OCPP Manager",
       "notes": null,
       "oca_company_url": null,
@@ -10363,12 +11114,15 @@
         "1.6"
       ],
       "pricing": "Free (self-hosted)",
+      "pricing_model": "free",
       "pricing_url": null,
       "repo": "davbauer/ocpp-manager",
       "repo_url": "https://github.com/davbauer/ocpp-manager",
       "source_available": true,
+      "source_model": "source_available",
       "sources": [
-        "https://github.com/davbauer/ocpp-manager"
+        "https://github.com/davbauer/ocpp-manager",
+        "https://github.com/davbauer/ocpp-manager/blob/HEAD/LICENSE.md"
       ],
       "status": "active",
       "website": null
@@ -10390,6 +11144,7 @@
       "company": "OMNISYSTEM CO., LTD.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -10417,10 +11172,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -10433,6 +11190,9 @@
       "company": "SAP Labs France",
       "company_founded": null,
       "deployment": "self-hosted",
+      "deployment_models": [
+        "self_hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -10443,7 +11203,7 @@
       "iso15118": null,
       "latest_version": null,
       "latest_version_date": null,
-      "license": null,
+      "license": "Apache-2.0",
       "name": "Open e-Mobility",
       "notes": "Backend of the Open e-Mobility platform; ev-dashboard is its frontend.",
       "oca_company_url": null,
@@ -10452,12 +11212,15 @@
         "1.6"
       ],
       "pricing": "Free (self-hosted)",
+      "pricing_model": "free",
       "pricing_url": null,
       "repo": "sap-labs-france/ev-server",
       "repo_url": "https://github.com/sap-labs-france/ev-server",
       "source_available": true,
+      "source_model": "open_source",
       "sources": [
-        "https://github.com/sap-labs-france/ev-server"
+        "https://github.com/sap-labs-france/ev-server",
+        "https://github.com/sap-labs-france/ev-server/blob/HEAD/LICENSE"
       ],
       "status": "active",
       "website": null
@@ -10470,6 +11233,9 @@
       "company": "GraphDefined",
       "company_founded": null,
       "deployment": "self-hosted",
+      "deployment_models": [
+        "self_hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -10480,7 +11246,7 @@
       "iso15118": null,
       "latest_version": null,
       "latest_version_date": null,
-      "license": null,
+      "license": "AGPL-3.0-only",
       "name": "OpenChargingCloud CSMS",
       "notes": null,
       "oca_company_url": null,
@@ -10491,12 +11257,15 @@
         "2.1"
       ],
       "pricing": "Free (self-hosted)",
+      "pricing_model": "free",
       "pricing_url": null,
       "repo": "OpenChargingCloud/CSMS",
       "repo_url": "https://github.com/OpenChargingCloud/CSMS",
       "source_available": true,
+      "source_model": "open_source",
       "sources": [
-        "https://github.com/OpenChargingCloud/CSMS"
+        "https://github.com/OpenChargingCloud/CSMS",
+        "https://github.com/OpenChargingCloud/CSMS/blob/HEAD/LICENSE"
       ],
       "status": "active",
       "website": null
@@ -10509,6 +11278,9 @@
       "company": "OpenCPO",
       "company_founded": null,
       "deployment": "self-hosted",
+      "deployment_models": [
+        "self_hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -10521,7 +11293,7 @@
       "latest_version_date": null,
       "license": null,
       "name": "OpenCPO",
-      "notes": null,
+      "notes": "Licence unclear: the LICENSE file is headed Apache License 2.0, but its text differs from the standard one.",
       "oca_company_url": null,
       "ocpi": null,
       "ocpp_versions": [
@@ -10529,12 +11301,15 @@
         "2.0.1"
       ],
       "pricing": "Free (self-hosted)",
+      "pricing_model": "free",
       "pricing_url": null,
       "repo": "opencpo/opencpo",
       "repo_url": "https://github.com/opencpo/opencpo",
       "source_available": true,
+      "source_model": null,
       "sources": [
-        "https://github.com/opencpo/opencpo"
+        "https://github.com/opencpo/opencpo",
+        "https://github.com/opencpo/opencpo/blob/HEAD/LICENSE"
       ],
       "status": "active",
       "website": null
@@ -10547,6 +11322,9 @@
       "company": "Optimile",
       "company_founded": "2016",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -10564,10 +11342,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.electrive.com/2026/05/05/dkv-mobility-acquires-optimile/",
         "https://optimile.eu/press/optimile-joins-the-dkv-mobility-group-and-accelerates-its-mission-to-drive-an-electric-future/",
@@ -10601,6 +11381,7 @@
       "company": "Parkingcloud Co., Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -10628,10 +11409,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -10644,6 +11427,9 @@
       "company": "Parkl",
       "company_founded": "2016",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -10661,10 +11447,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://parkl.net/",
         "https://www.vestbee.com/insights/articles/parkl-secures-4",
@@ -10681,6 +11469,7 @@
       "company": "PHY Energy",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [
@@ -10732,10 +11521,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://phy.energy/charge",
         "https://phy.energy/docs/api/getting-started",
@@ -10761,6 +11552,7 @@
       "company": "Pline Motors Co., Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -10787,10 +11579,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -10803,6 +11597,9 @@
       "company": "Plugchoice",
       "company_founded": null,
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -10822,10 +11619,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://plugchoice.com/en/platform/management"
       ],
@@ -10857,6 +11656,7 @@
       "company": "Pluglink Inc.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -10884,10 +11684,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -10917,6 +11719,7 @@
       "company": "PMGROW",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -10944,10 +11747,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -10969,6 +11774,7 @@
       "company": "Powercube Korea Co., Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -10995,10 +11801,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -11020,6 +11828,9 @@
       "company": "Powerfill Technologies Ltd",
       "company_founded": null,
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -11043,10 +11854,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://powerfill.io/certification",
         "https://powerfill.io/docs/api"
@@ -11062,6 +11875,9 @@
       "company": "PowerFlex",
       "company_founded": null,
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -11081,10 +11897,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.powerflex.com/product/powerflex-x"
       ],
@@ -11108,6 +11926,7 @@
       "company": "PowerFlex Systems",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core"
@@ -11129,10 +11948,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -11145,6 +11966,9 @@
       "company": "Powerland",
       "company_founded": null,
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -11162,10 +11986,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.powerland.be/en/blog/artikel/cpo-msp-ocpp-explained"
       ],
@@ -11197,6 +12023,7 @@
       "company": "ProRanked LLC",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -11222,10 +12049,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -11247,6 +12076,7 @@
       "company": "PSTEC Co., Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -11270,10 +12100,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -11295,6 +12127,7 @@
       "company": "PT. Tiar Namura Inovasi",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -11318,10 +12151,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -11343,6 +12178,7 @@
       "company": "PUMPKIN Co., Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -11365,10 +12201,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -11414,6 +12252,7 @@
       "company": "PUMPKIN Co., Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -11441,10 +12280,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -11466,6 +12307,7 @@
       "company": "QCharge LLC",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -11492,10 +12334,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -11517,6 +12361,7 @@
       "company": "RAB Lighting Inc.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -11540,10 +12385,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.rablighting.com"
       ],
@@ -11575,6 +12422,7 @@
       "company": "Redeng Co., Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -11602,10 +12450,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -11618,6 +12468,9 @@
       "company": "reev GmbH",
       "company_founded": "2018",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -11635,10 +12488,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://siliconcanals.com/munich-based-reev-secures-10m/",
         "https://www.munich-startup.de/en/startups-and-ecosystem/reev",
@@ -11664,6 +12519,7 @@
       "company": "ReliON",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -11689,10 +12545,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -11714,6 +12572,7 @@
       "company": "Rewaltek (Shenzhen) Technology Co.,Ltd",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -11740,10 +12599,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -11765,6 +12626,7 @@
       "company": "Rivian",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -11787,10 +12649,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -11820,6 +12684,7 @@
       "company": "Samsung EVC",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -11847,10 +12712,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -11872,6 +12739,7 @@
       "company": "SEL SYSTEM Co.,Ltd",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -11894,10 +12762,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -11919,6 +12789,7 @@
       "company": "SemaConnect Inc",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -11945,10 +12816,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -11970,6 +12843,7 @@
       "company": "SeonKwang System Co., Ltd",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -11996,10 +12870,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -12029,6 +12905,7 @@
       "company": "Seoul Energy Cooperation",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -12056,10 +12933,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -12081,6 +12960,7 @@
       "company": "SEVASA Co., Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -12105,10 +12985,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -12130,6 +13012,7 @@
       "company": "SG Safety Corp.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -12157,10 +13040,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -12182,6 +13067,7 @@
       "company": "Shenzhen EN Plus Tech Co., Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -12204,10 +13090,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.en-plustech.com"
       ],
@@ -12239,6 +13127,7 @@
       "company": "Shenzhen Infypower Co., Ltd",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -12268,10 +13157,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -12301,6 +13192,7 @@
       "company": "Shinsegae I&C",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -12328,10 +13220,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -12353,6 +13247,7 @@
       "company": "Siemens AG",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -12379,10 +13274,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.siemens.com/global/en/products/energy/emobility/depotfinity.html"
       ],
@@ -12397,6 +13294,9 @@
       "company": "Sintio AG",
       "company_founded": "2020",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -12414,10 +13314,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.sintio.com/",
         "https://docs.sintio.app/"
@@ -12474,6 +13376,7 @@
       "company": "SK Electlink Co., Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -12505,10 +13408,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -12530,6 +13435,7 @@
       "company": "SK electlink Co., Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -12552,10 +13458,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -12577,6 +13485,7 @@
       "company": "SK Electlink Co., Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -12603,10 +13512,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -12628,6 +13539,7 @@
       "company": "SK Energy",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -12654,10 +13566,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -12679,6 +13593,7 @@
       "company": "SK Signet Inc.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -12705,10 +13620,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -12730,6 +13647,7 @@
       "company": "Smart Business & Technologies Solutions SRL",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -12753,10 +13671,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -12786,6 +13706,7 @@
       "company": "Smartport Technology Co., Ltd",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -12813,10 +13734,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -12838,6 +13761,7 @@
       "company": "SOFTBERRY",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -12864,10 +13788,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -12889,6 +13815,7 @@
       "company": "Solidstudio sp. z o.o.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -12916,10 +13843,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -12932,6 +13861,9 @@
       "company": "Solutera Teknoloji ve Bilişim Çözümleri",
       "company_founded": null,
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -12952,10 +13884,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.solucharger.com/ocpp/"
       ],
@@ -12987,6 +13921,7 @@
       "company": "Speel Co., Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -13014,10 +13949,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -13030,6 +13967,9 @@
       "company": "Spirii",
       "company_founded": "2019",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -13047,10 +13987,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.cbinsights.com/company/spirii-1"
       ],
@@ -13090,6 +14032,7 @@
       "company": "Starcharge Energy Pte. Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -13117,10 +14060,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -13142,6 +14087,7 @@
       "company": "STARCHARGE ENERGY PTE. LTD.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -13166,10 +14112,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -13191,6 +14139,7 @@
       "company": "STARKOFF Co.,Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -13218,10 +14167,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -13251,6 +14202,7 @@
       "company": "Starkoff Co., Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -13278,10 +14230,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -13294,6 +14248,9 @@
       "company": "SteVe Community",
       "company_founded": null,
       "deployment": "self-hosted",
+      "deployment_models": [
+        "self_hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [
@@ -13329,7 +14286,7 @@
       "iso15118": null,
       "latest_version": null,
       "latest_version_date": null,
-      "license": null,
+      "license": "GPL-3.0-or-later",
       "name": "SteVe",
       "notes": "Longest-running open-source CSMS (since 2013). Not itself OCA-certified: Powerfill's certified backend is a separate product, see the powerfill row.",
       "oca_company_url": null,
@@ -13340,12 +14297,15 @@
         "1.6"
       ],
       "pricing": "Free (self-hosted)",
+      "pricing_model": "free",
       "pricing_url": null,
       "repo": "steve-community/steve",
       "repo_url": "https://github.com/steve-community/steve",
       "source_available": true,
+      "source_model": "open_source",
       "sources": [
-        "https://github.com/steve-community/steve"
+        "https://github.com/steve-community/steve",
+        "https://github.com/steve-community/steve/blob/HEAD/LICENSE.txt"
       ],
       "status": "active",
       "website": null
@@ -13367,6 +14327,7 @@
       "company": "STRAFFIC Co. LTD.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -13393,10 +14354,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -13426,6 +14389,7 @@
       "company": "Strides Digital Pte. Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -13453,10 +14417,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -13469,6 +14435,9 @@
       "company": "Strom Energy",
       "company_founded": null,
       "deployment": "self-hosted",
+      "deployment_models": [
+        "self_hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -13479,7 +14448,7 @@
       "iso15118": null,
       "latest_version": null,
       "latest_version_date": null,
-      "license": null,
+      "license": "MIT",
       "name": "Strom",
       "notes": null,
       "oca_company_url": null,
@@ -13488,12 +14457,15 @@
         "1.6"
       ],
       "pricing": "Free (self-hosted)",
+      "pricing_model": "free",
       "pricing_url": null,
       "repo": "stromenergy/strom",
       "repo_url": "https://github.com/stromenergy/strom",
       "source_available": true,
+      "source_model": "open_source",
       "sources": [
-        "https://github.com/stromenergy/strom"
+        "https://github.com/stromenergy/strom",
+        "https://github.com/stromenergy/strom/blob/HEAD/LICENSE"
       ],
       "status": "active",
       "website": null
@@ -13523,6 +14495,7 @@
       "company": "SUNGMIN, Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -13550,10 +14523,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -13575,6 +14550,9 @@
       "company": "Switch EV Ltd",
       "company_founded": "2020",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -13597,10 +14575,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.electrive.com/2025/03/24/uk-believ-takes-over-switch-ev/",
         "https://find-and-update.company-information.service.gov.uk/company/14928375"
@@ -13633,6 +14613,7 @@
       "company": "SWTCH Energy Inc.",
       "company_founded": "2016",
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -13660,10 +14641,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://swtchenergy.com"
       ],
@@ -13687,6 +14670,7 @@
       "company": "T-Power Pty Ltd",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -13709,10 +14693,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -13742,6 +14728,7 @@
       "company": "Tardis Technology",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -13769,10 +14756,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.tardistechnology.com"
       ],
@@ -13804,6 +14793,7 @@
       "company": "Tardis Technology",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -13832,10 +14822,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.tardistechnology.com"
       ],
@@ -13867,6 +14859,7 @@
       "company": "TBU Inc.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -13894,10 +14887,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -13919,6 +14914,7 @@
       "company": "TBU Inc.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core"
@@ -13940,10 +14936,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -13965,6 +14963,7 @@
       "company": "Teison Energy Technology Co.,Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -13989,10 +14988,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -14014,6 +15015,7 @@
       "company": "The Meta-Energy",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -14040,10 +15042,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -14065,6 +15069,7 @@
       "company": "The Mobility House",
       "company_founded": "2009",
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -14087,10 +15092,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.mobilityhouse.com"
       ],
@@ -14105,6 +15112,9 @@
       "company": "Tridens",
       "company_founded": "2007",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -14122,10 +15132,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://tridenstechnology.com/company/",
         "https://tridenstechnology.com/ev-charge-api-docs/"
@@ -14150,6 +15162,7 @@
       "company": "Trism Inc.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -14173,10 +15186,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -14206,6 +15221,7 @@
       "company": "TSCT Co, Ltd",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -14233,10 +15249,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -14266,6 +15284,7 @@
       "company": "UNIEV Inc.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -14293,10 +15312,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -14318,6 +15339,7 @@
       "company": "UnitConnect",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -14341,10 +15363,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -14366,6 +15390,7 @@
       "company": "UNIVERSITY-INDUSTRY COOPERATION GROUP OF KYUNG HEE UNIVERSITY",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Advanced Security"
@@ -14387,10 +15412,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -14412,6 +15439,7 @@
       "company": "Uplusit Inc.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -14438,10 +15466,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -14463,6 +15493,7 @@
       "company": "VAMPIRE PAY SRL",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -14486,10 +15517,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -14511,6 +15544,7 @@
       "company": "Vattenfall InCharge",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -14535,10 +15569,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://incharge.vattenfall.nl/en"
       ],
@@ -14562,6 +15598,7 @@
       "company": "Vattenfall",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -14584,10 +15621,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -14600,6 +15639,9 @@
       "company": "vaylens GmbH (KOSTAL Group)",
       "company_founded": "2022",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -14621,10 +15663,12 @@
         "2.x"
       ],
       "pricing": "Price list",
+      "pricing_model": "sold",
       "pricing_url": "https://vaylens.com/pricing",
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://vaylens.com/legal-notice",
         "https://vaylens.com/company/news/compleo-charging-software-becomes-vaylens",
@@ -14653,6 +15697,7 @@
       "company": "VEV PLATFORM SERVICES FRANCE",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -14680,10 +15725,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -14696,6 +15743,9 @@
       "company": "Liikennevirta Oy (Virta)",
       "company_founded": "2013",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -14713,10 +15763,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://smartcommuting.eu/liikennevirta-oy/",
         "https://tracxn.com/d/companies/virta/__g2u0AVZ4vzjcqrtvWdmSeWRxcfAGUcQMW_Ebxdyhuts",
@@ -14733,6 +15785,9 @@
       "company": "Voltbras Eletropostos Agenciamento LTDA",
       "company_founded": null,
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -14750,10 +15805,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://voltbras.com/a-solucao/"
       ],
@@ -14768,6 +15825,9 @@
       "company": null,
       "company_founded": null,
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [
@@ -14812,10 +15872,12 @@
         "1.6"
       ],
       "pricing": "On request",
+      "pricing_model": "sold",
       "pricing_url": "https://voltmint.com/pricing",
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://voltmint.com/",
         "https://voltmint.com/features/ocpp",
@@ -14845,6 +15907,7 @@
       "company": "Voltra Energy Inc.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -14868,10 +15931,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -14884,6 +15949,9 @@
       "company": "Waybler AB",
       "company_founded": "2015",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -14903,10 +15971,12 @@
         "1.6"
       ],
       "pricing": "On request",
+      "pricing_model": "sold",
       "pricing_url": "https://waybler.com/en/products/waybler-connect",
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://waybler.com/en/products/connect",
         "https://api.waybler.com/swagger/v7/swagger.json",
@@ -14933,6 +16003,7 @@
       "company": "WELLBIOTECEVC Co., Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -14959,10 +16030,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -15000,6 +16073,7 @@
       "company": "Wevo Energy",
       "company_founded": "2021",
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -15028,10 +16102,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://wevo.energy"
       ],
@@ -15055,6 +16131,7 @@
       "company": "WINGSIDE Inc.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -15077,10 +16154,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -15093,6 +16172,9 @@
       "company": "Wirelane GmbH",
       "company_founded": "2016",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -15110,10 +16192,12 @@
       "ocpi": null,
       "ocpp_versions": null,
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://wirelane.com/en/products/software"
       ],
@@ -15137,6 +16221,7 @@
       "company": "Wizit Energy CO., LTD.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -15160,10 +16245,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -15193,6 +16280,7 @@
       "company": "WONIK PNE Co., Ltd. (Formerly PNE Systems)",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -15220,10 +16308,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -15269,6 +16359,7 @@
       "company": "Woojin Electric Machinery Co., Ltd.",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -15296,10 +16387,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -15312,6 +16405,9 @@
       "company": "WROOM SRL SB",
       "company_founded": null,
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -15332,10 +16428,12 @@
         "2.0.1"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.wroom.tech/wroom-cpms/"
       ],
@@ -15350,6 +16448,9 @@
       "company": "yuncitys",
       "company_founded": null,
       "deployment": "self-hosted",
+      "deployment_models": [
+        "self_hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -15362,19 +16463,22 @@
       "latest_version_date": null,
       "license": null,
       "name": "YunCharge",
-      "notes": null,
+      "notes": "Licence unclear: the LICENSE file is EPL-1.0, the README badge says GPL 3.0.",
       "oca_company_url": null,
       "ocpi": null,
       "ocpp_versions": [
         "1.6"
       ],
       "pricing": "Free (self-hosted)",
+      "pricing_model": "free",
       "pricing_url": null,
       "repo": "yuncitys/YunCharging",
       "repo_url": "https://github.com/yuncitys/YunCharging",
       "source_available": true,
+      "source_model": null,
       "sources": [
-        "https://github.com/yuncitys/YunCharging"
+        "https://github.com/yuncitys/YunCharging",
+        "https://github.com/yuncitys/YunCharging/blob/HEAD/LICENSE"
       ],
       "status": "active",
       "website": null
@@ -15396,6 +16500,7 @@
       "company": "YWMobile Co., Ltd",
       "company_founded": null,
       "deployment": null,
+      "deployment_models": null,
       "eichrecht": null,
       "features_certified": [
         "Core",
@@ -15422,10 +16527,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [],
       "status": null,
       "website": null
@@ -15438,6 +16545,9 @@
       "company": "ZEROVA Technologies (Phihong group)",
       "company_founded": "2022",
       "deployment": "saas",
+      "deployment_models": [
+        "hosted"
+      ],
       "eichrecht": null,
       "features_certified": [],
       "features_documented": [],
@@ -15457,10 +16567,12 @@
         "1.6"
       ],
       "pricing": null,
+      "pricing_model": null,
       "pricing_url": null,
       "repo": null,
       "repo_url": null,
       "source_available": null,
+      "source_model": null,
       "sources": [
         "https://www.zerovatech.com/zh-hant/category_faq/management-solution/"
       ],
@@ -15468,5 +16580,5 @@
       "website": "https://www.zerovatech.com/"
     }
   ],
-  "schema_version": "1.0"
+  "schema_version": "1.1"
 }

@@ -7,7 +7,7 @@
   "additionalProperties": false,
   "required": ["schema_version", "resources"],
   "properties": {
-    "schema_version": {"const": "1.0"},
+    "schema_version": {"const": "1.1"},
     "resources": {"type": "array", "items": {"$ref": "#/$defs/resource"}}
   },
   "$defs": {

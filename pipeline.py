@@ -2172,7 +2172,7 @@ def _curation(row):
 
 # --- Public JSON export ------------------------------------------------------
 
-PUBLIC_SCHEMA_VERSION = "1.0"
+PUBLIC_SCHEMA_VERSION = "1.1"
 PROJECTS_EXPORT = "projects.json"
 RESOURCES_EXPORT = "resources.json"
 PROJECT_FACTS_EXPORT = "project-facts.json"
@@ -2276,7 +2276,7 @@ def _relative(path, start="."):
 def write_manifest(export_dir, key, payload_path, input_paths, record_count):
   """Record one payload in `export_dir/manifest.json`, keeping the other entries.
 
-  `manifest.json` is `{"schema_version": "1.0", "payloads": {key: entry}}`, one
+  `manifest.json` is `{"schema_version": "1.1", "payloads": {key: entry}}`, one
   entry per payload (`projects`, `csms`, `resources`,
   `project_facts`), so each render refreshes its own
   entry only. An entry is `{"file", "sha256", "records", "inputs"}`: `file` is

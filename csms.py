@@ -882,6 +882,16 @@ SOLD_PRICING = ("Price list", "On request")
 PRICING_VOCAB = (*SOLD_PRICING, "Published", "Free (self-hosted)")
 
 
+# The same facts in the words of resources.csv, for the export only: csms.csv and
+# the Markdown keep their own. `sold` is not a word of resources.csv: a price list or
+# a quote shows that the product is sold, not whether a free plan exists, so it
+# stands for `freemium` or `paid`. A `Published` page says nothing on its own.
+PRICING_MODELS = {**dict.fromkeys(SOLD_PRICING, "sold"),
+                  "Free (self-hosted)": "free", "Published": None}
+DEPLOYMENT_MODELS = {"saas": ["hosted"], "self-hosted": ["self_hosted"],
+                     "both": ["hosted", "self_hosted"]}
+
+
 def is_commercial(entry):
   """Whether the 💲 marker applies. False covers an unknown price: it is no promise."""
   return entry.get("pricing") in SOLD_PRICING
@@ -1040,6 +1050,37 @@ def _flag(entry, field):
                    f"empty (an empty cell means unknown, never `N`).")
 
 
+def _mapped(entry, field, models):
+  """The resources.csv word for a curated cell; a value outside `models` fails."""
+  value = _text(entry.get(field))
+  if value is None:
+    return None
+  if value not in models:
+    slug = entry.get("slug") or entry["product"]
+    raise SystemExit(f"{slug}: {field} is {value!r}; use one of {', '.join(models)}, "
+                     f"or leave the cell empty (unknown).")
+  return models[value]
+
+
+def _source_model(entry):
+  """`open_source` or `source_available`, decided by the licence of public code.
+
+  Null without a recorded licence: a public repository alone does not say which.
+  Never `closed_source`: that no code was found proves nothing.
+  """
+  license_ = _text(entry.get("license"))
+  if license_ is None:
+    return None
+  if license_ not in pipeline.resources.LICENSES:
+    slug = entry.get("slug") or entry["product"]
+    raise SystemExit(f"{slug}: license is {license_!r}, which is not in LICENSES "
+                     f"(resources.py).")
+  if not entry.get("source_available"):
+    return None
+  return ("open_source" if license_ in pipeline.resources.OSI_LICENSES
+          else "source_available")
+
+
 def derived_id(key):
   """A stable id for a product no curated row names, from its merge key.
 
@@ -1088,6 +1129,9 @@ def product_record(key, entry):
     "repo": repo,
     "repo_url": f"https://github.com/{repo}" if repo else None,
     "source_available": True if entry.get("source_available") else None,
+    "source_model": _source_model(entry),
+    "pricing_model": _mapped(entry, "pricing", PRICING_MODELS),
+    "deployment_models": _mapped(entry, "deployment", DEPLOYMENT_MODELS),
     "ocpp_versions": sorted(entry["versions"], key=lambda v: (_version_key(v), v)) or None,
     "certificates": [
       _certificate_record(c) for c in sorted(

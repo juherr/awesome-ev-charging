@@ -507,7 +507,9 @@ the product lacks it.
 - **`source_available` is `Y` when the source code is publicly accessible.** It
   is not a licence statement — source-available is not the same as open source
   under an OSI-approved licence. Track the licence separately in the `license`
-  column. There is no `N`.
+  column, read from the licence file of the repository: an SPDX identifier from the
+  lists in `resources.py`. Leave it empty when there is no licence file, or when
+  the repository contradicts itself, and say so in `notes`. There is no `N`.
 - **Spotted the same product twice?** The registry certifies a product *and
   software version*, so one platform can appear under several designations.
   A trailing dotted version is stripped automatically; anything else needs an

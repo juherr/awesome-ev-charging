@@ -115,8 +115,8 @@ export function deploymentLabel(deployment: string | null): string {
 }
 
 /** Whether the 💲 marker applies: the rule of `csms.is_commercial` in Python. */
-export function isSold(p: Pick<CsmsProduct, 'pricing'>): boolean {
-  return p.pricing === 'Price list' || p.pricing === 'On request';
+export function isSold(p: Pick<CsmsProduct, 'pricing_model'>): boolean {
+  return p.pricing_model === 'sold';
 }
 
 export function statusLabel(status: string | null): string {

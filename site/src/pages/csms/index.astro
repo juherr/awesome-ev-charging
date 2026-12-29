@@ -21,6 +21,7 @@ import {
   sourceRef,
   statusLabel,
 } from '../../lib/csms';
+import { SOURCE_LABELS } from '../../lib/facts';
 import { UNKNOWN_MARK } from '../../lib/format';
 import { safeHref } from '../../lib/safe-href';
 import { CONTRIBUTING_URL, REPO_URL } from '../../lib/site';
@@ -49,6 +50,7 @@ function facts(p: CsmsProduct): { label: string; value: string; href?: string | 
     { label: 'First release', value: p.first_release },
     { label: 'Latest version', value: latest },
     { label: 'Licence', value: p.license },
+    { label: 'Source model', value: p.source_model && SOURCE_LABELS[p.source_model] },
     { label: 'Pricing', value: p.pricing ?? (p.pricing_url ? 'Published' : null), href: safeHref(p.pricing_url) },
     { label: 'Changelog', value: p.changelog ? 'Published' : null, href: safeHref(p.changelog) },
     { label: 'ISO 15118', value: p.iso15118 ? 'Yes' : null },

@@ -66,6 +66,10 @@ export interface CsmsProduct {
   repo: string | null;
   repo_url: string | null;
   source_available: true | null;
+  source_model: Exclude<SourceModel, 'closed_source'> | null;
+  /** `sold` is `freemium` or `paid`: the source does not say which. */
+  pricing_model: 'free' | 'sold' | null;
+  deployment_models: Exclude<Deployment, 'local'>[] | null;
   ocpp_versions: string[] | null;
   certificates: CsmsCertificate[];
   features_certified: string[];

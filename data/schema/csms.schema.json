@@ -7,7 +7,7 @@
   "additionalProperties": false,
   "required": ["schema_version", "products"],
   "properties": {
-    "schema_version": {"const": "1.0"},
+    "schema_version": {"const": "1.1"},
     "products": {"type": "array", "items": {"$ref": "#/$defs/product"}}
   },
   "$defs": {
@@ -43,7 +43,7 @@
       "additionalProperties": false,
       "required": [
         "id", "name", "company", "oca_company_url", "website", "repo", "repo_url",
-        "source_available", "ocpp_versions", "certificates", "features_certified",
+        "source_available", "source_model", "pricing_model", "deployment_models", "ocpp_versions", "certificates", "features_certified",
         "features_documented", "ocpi", "iso15118", "eichrecht", "api", "api_docs",
         "pricing", "pricing_url", "changelog", "hq_country", "hq_city",
         "company_founded", "first_release", "latest_version", "latest_version_date",
@@ -58,6 +58,19 @@
         "repo": {"description": "GitHub owner/name.", "$ref": "#/$defs/nullableString"},
         "repo_url": {"$ref": "#/$defs/nullableString"},
         "source_available": {"$ref": "#/$defs/statedOrUnknown"},
+        "source_model": {
+          "description": "Derived from `license`, for public code only. null when the licence is unknown.",
+          "enum": ["open_source", "source_available", null]
+        },
+        "pricing_model": {
+          "description": "`pricing` in the words of resources.json. `sold` means `freemium` or `paid`: the source does not say which.",
+          "enum": ["free", "sold", null]
+        },
+        "deployment_models": {
+          "description": "`deployment` in the words of resources.json.",
+          "type": ["array", "null"], "minItems": 1, "uniqueItems": true,
+          "items": {"enum": ["hosted", "self_hosted"]}
+        },
         "ocpp_versions": {"type": ["array", "null"], "minItems": 1, "items": {"type": "string"}},
         "certificates": {"type": "array", "items": {"$ref": "#/$defs/certificate"}},
         "features_certified": {

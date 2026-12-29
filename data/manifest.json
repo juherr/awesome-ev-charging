@@ -5,10 +5,10 @@
       "inputs": {
         "csms-certificates.csv": "da70b284072505ac176581c6f027b2250e3d4dfb3aea133915c44f63a82f614c",
         "csms-features.csv": "b23b86e4b95b28768eff333db386a940ed254843a18a94d5ef6d4ad22452088c",
-        "csms.csv": "e88aafac07eef697cb6d4101287d16bba05d66f76760be1e71576be25e24a23d"
+        "csms.csv": "0b45d09a7ed54314c27edaea8af2db1688f583f8dd7726d5a29debbd3cf66ce5"
       },
       "records": 299,
-      "sha256": "8001de5e952f2f49d5942cddf3ebff4cc24b287fdce3058d2f4c5f35a6f81f93"
+      "sha256": "4707247b9f80839de786fc24c96e6c161f2c98182bcbe8019749213878bde2df"
     },
     "project_facts": {
       "file": "project-facts.json",
@@ -16,7 +16,7 @@
         "resources.csv": "e8cc6ac21b0357ca94bce6b165a05dec14e15c593d63a5292344c0603b443208"
       },
       "records": 25,
-      "sha256": "9f47f145ec02a997ea2e2b627caee1c07f773f20f3bbeccbc9c97f1180acf1c4"
+      "sha256": "6c64c4f6b7c7853e25907e50b165250a375fb61b2816aef59d219d2203dbdad8"
     },
     "projects": {
       "file": "projects.json",
@@ -24,7 +24,7 @@
         "repos.enriched.csv": "aa3873bb2513c847a819688b35c29cbb9dea08c461faabdaa54ecca9c09f9bd1"
       },
       "records": 651,
-      "sha256": "f862460906fa7ecf35a62dbe4af3d8219975860972989e8d9f6ed4dcdf3961e1"
+      "sha256": "04653a199a2cf9eec0cd7ec1d7918f9eb1d3e56f7f7f29ea451430b2c5b74f2f"
     },
     "resources": {
       "file": "resources.json",
@@ -32,8 +32,8 @@
         "resources.csv": "e8cc6ac21b0357ca94bce6b165a05dec14e15c593d63a5292344c0603b443208"
       },
       "records": 28,
-      "sha256": "94e8b405945391e8c3091decebc5ec96380fdf2637e994fa7ebbca6986949c11"
+      "sha256": "d55f3f80d54a7f4e16d24e80a2b8923e802c5b914516985b346cef2b11486e10"
     }
   },
-  "schema_version": "1.0"
+  "schema_version": "1.1"
 }

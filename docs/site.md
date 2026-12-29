@@ -30,7 +30,7 @@ notice says so. A small script filters, sorts and keeps the URL query parameters
 `source` and `deployment` (`site/src/lib/resources.ts`), and the CSMS directory with `q`,
 `ocpp`, `deployment`, `certified`, `source` and `ocpi` (`site/src/lib/csms.ts`). There, a
 product deployed both ways answers to each model, OCPI is a checkbox because it is only ever
-attested or unknown, and the badge follows the CSMS `pricing` vocabulary (`isSold`).
+attested or unknown, and the badge follows `pricing_model` (`isSold`).
 
 The curated facts, their filters and the rule of the 💲 **Paid offer** badge are in
 `site/src/lib/facts.ts`, shared by both pages. The badge is derived from `pricing`, never

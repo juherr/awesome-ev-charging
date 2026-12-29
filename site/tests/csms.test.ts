@@ -134,9 +134,9 @@ describe('labels', () => {
 });
 
 describe('isSold', () => {
-  it('follows csms.is_commercial: a price list or a quote, nothing else', () => {
-    const sold = ['Price list', 'On request', 'Published', 'Free (self-hosted)', null].filter((pricing) => isSold({ pricing }));
-    expect(sold).toEqual(['Price list', 'On request']);
+  it('follows csms.is_commercial: only a product known to be sold', () => {
+    const sold = (['sold', 'free', null] as const).filter((pricing_model) => isSold({ pricing_model }));
+    expect(sold).toEqual(['sold']);
   });
 });
 
