@@ -184,12 +184,38 @@ def test_free_text_columns_are_copied():
 
 
 @pytest.mark.parametrize("pricing, model", [
-  ("Free (self-hosted)", "free"), ("Price list", "sold"), ("On request", "sold"),
+  ("Free (self-hosted)", "free_self_hosted"), ("Price list", "sold"), ("On request", "sold"),
   ("Published", None), ("", None)])
 def test_a_price_is_exported_in_comparable_words(pricing, model):
   record = only(vendors=[vendor(slug="x", product="X", company="C", pricing=pricing)])
   assert record["pricing_model"] == model
   assert record["pricing"] == (pricing or None)
+
+
+def test_a_free_edition_of_a_hosted_product_does_not_claim_the_whole_offer_is_free():
+  record = only(vendors=[vendor(slug="x", product="X", company="C", deployment="both",
+                                pricing="Free (self-hosted)")])
+  assert record["deployment_models"] == ["hosted", "self_hosted"]
+  assert record["pricing_model"] == "free_self_hosted"
+
+
+def test_a_known_paid_offer_wins_over_a_free_self_hosted_edition():
+  """The CSV rule: such a product takes the value of its paid offer, and the marker."""
+  entry = vendor(slug="x", product="X", company="C", deployment="both",
+                 source_available="Y", license="MIT", pricing="Price list")
+  record = only(vendors=[entry])
+  assert (record["source_model"], record["pricing_model"]) == ("open_source", "sold")
+  assert csms.is_commercial(entry)
+
+
+def test_an_or_later_licence_cites_its_grant():
+  """The GPL text alone never says that later versions apply."""
+  rows = [row for row in csms.read_csv(os.path.join(ROOT, csms.VENDORS_PATH))
+          if row["license"].endswith("-or-later")]
+  assert rows
+  for row in rows:
+    files = [source for source in row["sources"].split() if "/blob/" in source]
+    assert len(files) >= 2, f"{row['slug']}: cite the notice beside the licence file"
 
 
 def test_every_price_of_the_vocabulary_has_a_model():

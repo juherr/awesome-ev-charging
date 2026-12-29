@@ -150,7 +150,7 @@ One record per product, sorted by `id`.
 | `repo`, `repo_url` | string or null | The curated GitHub `owner/name` and its URL |
 | `source_available` | `true` or null | A public repository was found. `null` is unverified |
 | `source_model` | `open_source`, `source_available` or null | Decided by `license`, for public code only: `open_source` needs an OSI-approved licence. `null` when the licence is unknown, never `closed_source` |
-| `pricing_model` | `free`, `sold` or null | `pricing` in comparable words (see below) |
+| `pricing_model` | `free_self_hosted`, `sold` or null | What `pricing` is evidence of (see below). `free_self_hosted` does not mean that no paid offer exists |
 | `deployment_models` | non-empty array or null | `deployment` in the words of `resources.json`: `hosted`, `self_hosted` |
 | `ocpp_versions` | non-empty array or null | Certified versions plus the versions the vendor claims (`ocpp_claimed`). Not a certification list: read `certificates` for that |
 | `certificates` | array | Every OCA certificate: `number`, `ocpp_version`, the raw `type` (e.g. `Core + S + C`), `software_version`, registration `date`, `url` |
@@ -178,12 +178,19 @@ and `deployment_models` state the same facts in the words of `resources.json` an
 | `csms.csv` | Export |
 | --- | --- |
 | `deployment`: `saas`, `self-hosted`, `both` | `deployment_models`: `["hosted"]`, `["self_hosted"]`, `["hosted", "self_hosted"]` |
-| `pricing`: `Free (self-hosted)` | `pricing_model`: `free` |
+| `pricing`: `Free (self-hosted)` | `pricing_model`: `free_self_hosted` |
 | `pricing`: `Price list`, `On request` | `pricing_model`: `sold` |
 | `pricing`: `Published` | `pricing_model`: `null` |
 
-`sold` exists in this file only. The source shows that the product is sold, not whether a
-free plan exists, so it stands for `freemium` or `paid`. `license` is an SPDX identifier
+Both `pricing_model` values exist in this file only, because each states less than a word of
+`resources.json`:
+
+- `sold` is evidence of a paid offer, whether or not a free edition exists beside it. It
+  stands for `freemium` or `paid`.
+- `free_self_hosted` is about one edition: the one you host yourself costs nothing. Whether
+  a hosted or commercial offer exists beside it is unknown, so do not read it as `free`.
+
+A product with both a free edition and a known paid offer is `sold`. `license` is an SPDX identifier
 from the lists of `resources.py`, like `code_license`.
 
 ### Certified versus documented features

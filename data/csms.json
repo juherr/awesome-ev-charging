@@ -756,7 +756,7 @@
         "1.6"
       ],
       "pricing": "Free (self-hosted)",
-      "pricing_model": "free",
+      "pricing_model": "free_self_hosted",
       "pricing_url": null,
       "repo": "apostoldevel/ocpp-cs",
       "repo_url": "https://github.com/apostoldevel/ocpp-cs",
@@ -956,7 +956,7 @@
         "2.0.1"
       ],
       "pricing": "Free (self-hosted)",
-      "pricing_model": "free",
+      "pricing_model": "free_self_hosted",
       "pricing_url": null,
       "repo": "hpxix/Aviator-Beta",
       "repo_url": "https://github.com/hpxix/Aviator-Beta",
@@ -1092,7 +1092,7 @@
         "1.6"
       ],
       "pricing": "Free (self-hosted)",
-      "pricing_model": "free",
+      "pricing_model": "free_self_hosted",
       "pricing_url": null,
       "repo": "ocpp-balanz/balanz",
       "repo_url": "https://github.com/ocpp-balanz/balanz",
@@ -2419,7 +2419,7 @@
         "2.0.1"
       ],
       "pricing": "Free (self-hosted)",
-      "pricing_model": "free",
+      "pricing_model": "free_self_hosted",
       "pricing_url": null,
       "repo": "citrineos/citrineos-core",
       "repo_url": "https://github.com/citrineos/citrineos-core",
@@ -4600,7 +4600,7 @@
         "1.6"
       ],
       "pricing": "Free (self-hosted)",
-      "pricing_model": "free",
+      "pricing_model": "free_self_hosted",
       "pricing_url": null,
       "repo": "chethanbhatbs/CMS",
       "repo_url": "https://github.com/chethanbhatbs/CMS",
@@ -4955,7 +4955,7 @@
         "2.0.1"
       ],
       "pricing": "Free (self-hosted)",
-      "pricing_model": "free",
+      "pricing_model": "free_self_hosted",
       "pricing_url": null,
       "repo": "evcorehq/evcore",
       "repo_url": "https://github.com/evcorehq/evcore",
@@ -5104,7 +5104,7 @@
         "2.0.1"
       ],
       "pricing": "Free (self-hosted)",
-      "pricing_model": "free",
+      "pricing_model": "free_self_hosted",
       "pricing_url": null,
       "repo": "jagwarthegreat/EVerythingcharge",
       "repo_url": "https://github.com/jagwarthegreat/EVerythingcharge",
@@ -5585,7 +5585,7 @@
         "1.6"
       ],
       "pricing": "Free (self-hosted)",
-      "pricing_model": "free",
+      "pricing_model": "free_self_hosted",
       "pricing_url": null,
       "repo": "ruslan-hut/evsys",
       "repo_url": "https://github.com/ruslan-hut/evsys",
@@ -5720,7 +5720,7 @@
         "2.1"
       ],
       "pricing": "Free (self-hosted)",
-      "pricing_model": "free",
+      "pricing_model": "free_self_hosted",
       "pricing_url": null,
       "repo": "EVtivity/evtivity-csms",
       "repo_url": "https://github.com/EVtivity/evtivity-csms",
@@ -6518,7 +6518,7 @@
         "1.6"
       ],
       "pricing": "Free (self-hosted)",
-      "pricing_model": "free",
+      "pricing_model": "free_self_hosted",
       "pricing_url": null,
       "repo": "DJBenson/GivEVC-OCPPv2",
       "repo_url": "https://github.com/DJBenson/GivEVC-OCPPv2",
@@ -6843,7 +6843,7 @@
         "2.0.1"
       ],
       "pricing": "Free (self-hosted)",
-      "pricing_model": "free",
+      "pricing_model": "free_self_hosted",
       "pricing_url": null,
       "repo": "gregszalay/ocpp-csms",
       "repo_url": "https://github.com/gregszalay/ocpp-csms",
@@ -8493,7 +8493,7 @@
         "1.6"
       ],
       "pricing": "Free (self-hosted)",
-      "pricing_model": "free",
+      "pricing_model": "free_self_hosted",
       "pricing_url": null,
       "repo": "Lansharkza/jtech-grid-control",
       "repo_url": "https://github.com/Lansharkza/jtech-grid-control",
@@ -9631,7 +9631,7 @@
         "1.6"
       ],
       "pricing": "Free (self-hosted)",
-      "pricing_model": "free",
+      "pricing_model": "free_self_hosted",
       "pricing_url": null,
       "repo": "Llocer/llocer_cso",
       "repo_url": "https://github.com/Llocer/llocer_cso",
@@ -9856,7 +9856,7 @@
         "2.0.1"
       ],
       "pricing": "Free (self-hosted)",
-      "pricing_model": "free",
+      "pricing_model": "free_self_hosted",
       "pricing_url": null,
       "repo": "thoughtworks/maeve-csms",
       "repo_url": "https://github.com/thoughtworks/maeve-csms",
@@ -10003,7 +10003,7 @@
         "1.6"
       ],
       "pricing": "Free (self-hosted)",
-      "pricing_model": "free",
+      "pricing_model": "free_self_hosted",
       "pricing_url": null,
       "repo": "eliodecolli/Medinilla",
       "repo_url": "https://github.com/eliodecolli/Medinilla",
@@ -10395,7 +10395,7 @@
         "1.6"
       ],
       "pricing": "Free (self-hosted)",
-      "pricing_model": "free",
+      "pricing_model": "free_self_hosted",
       "pricing_url": null,
       "repo": "FlipSoftware/moovolt-csms",
       "repo_url": "https://github.com/FlipSoftware/moovolt-csms",
@@ -11071,7 +11071,7 @@
         "2.0"
       ],
       "pricing": "Free (self-hosted)",
-      "pricing_model": "free",
+      "pricing_model": "free_self_hosted",
       "pricing_url": null,
       "repo": "dallmann-consulting/OCPP.Core",
       "repo_url": "https://github.com/dallmann-consulting/OCPP.Core",
@@ -11079,7 +11079,8 @@
       "source_model": "open_source",
       "sources": [
         "https://github.com/dallmann-consulting/OCPP.Core",
-        "https://github.com/dallmann-consulting/OCPP.Core/blob/HEAD/LICENSE"
+        "https://github.com/dallmann-consulting/OCPP.Core/blob/HEAD/LICENSE",
+        "https://github.com/dallmann-consulting/OCPP.Core/blob/HEAD/OCPP.Core.Server/Program.cs"
       ],
       "status": "active",
       "website": null
@@ -11114,7 +11115,7 @@
         "1.6"
       ],
       "pricing": "Free (self-hosted)",
-      "pricing_model": "free",
+      "pricing_model": "free_self_hosted",
       "pricing_url": null,
       "repo": "davbauer/ocpp-manager",
       "repo_url": "https://github.com/davbauer/ocpp-manager",
@@ -11212,7 +11213,7 @@
         "1.6"
       ],
       "pricing": "Free (self-hosted)",
-      "pricing_model": "free",
+      "pricing_model": "free_self_hosted",
       "pricing_url": null,
       "repo": "sap-labs-france/ev-server",
       "repo_url": "https://github.com/sap-labs-france/ev-server",
@@ -11257,7 +11258,7 @@
         "2.1"
       ],
       "pricing": "Free (self-hosted)",
-      "pricing_model": "free",
+      "pricing_model": "free_self_hosted",
       "pricing_url": null,
       "repo": "OpenChargingCloud/CSMS",
       "repo_url": "https://github.com/OpenChargingCloud/CSMS",
@@ -11293,7 +11294,7 @@
       "latest_version_date": null,
       "license": null,
       "name": "OpenCPO",
-      "notes": "Licence unclear: the LICENSE file is headed Apache License 2.0, but its text differs from the standard one.",
+      "notes": "Licence unclear: the LICENSE file is headed Apache License 2.0, but its sections 1, 3, 4, 7, 8 and 9 drop or reword terms of the standard text, such as the indemnity of section 9. The README and the NOTICE say Apache 2.0.",
       "oca_company_url": null,
       "ocpi": null,
       "ocpp_versions": [
@@ -11301,7 +11302,7 @@
         "2.0.1"
       ],
       "pricing": "Free (self-hosted)",
-      "pricing_model": "free",
+      "pricing_model": "free_self_hosted",
       "pricing_url": null,
       "repo": "opencpo/opencpo",
       "repo_url": "https://github.com/opencpo/opencpo",
@@ -14297,7 +14298,7 @@
         "1.6"
       ],
       "pricing": "Free (self-hosted)",
-      "pricing_model": "free",
+      "pricing_model": "free_self_hosted",
       "pricing_url": null,
       "repo": "steve-community/steve",
       "repo_url": "https://github.com/steve-community/steve",
@@ -14305,7 +14306,8 @@
       "source_model": "open_source",
       "sources": [
         "https://github.com/steve-community/steve",
-        "https://github.com/steve-community/steve/blob/HEAD/LICENSE.txt"
+        "https://github.com/steve-community/steve/blob/HEAD/LICENSE.txt",
+        "https://github.com/steve-community/steve/blob/HEAD/LICENSE-HEADER.txt"
       ],
       "status": "active",
       "website": null
@@ -14457,7 +14459,7 @@
         "1.6"
       ],
       "pricing": "Free (self-hosted)",
-      "pricing_model": "free",
+      "pricing_model": "free_self_hosted",
       "pricing_url": null,
       "repo": "stromenergy/strom",
       "repo_url": "https://github.com/stromenergy/strom",
@@ -16470,7 +16472,7 @@
         "1.6"
       ],
       "pricing": "Free (self-hosted)",
-      "pricing_model": "free",
+      "pricing_model": "free_self_hosted",
       "pricing_url": null,
       "repo": "yuncitys/YunCharging",
       "repo_url": "https://github.com/yuncitys/YunCharging",

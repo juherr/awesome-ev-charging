@@ -885,9 +885,11 @@ PRICING_VOCAB = (*SOLD_PRICING, "Published", "Free (self-hosted)")
 # The same facts in the words of resources.csv, for the export only: csms.csv and
 # the Markdown keep their own. `sold` is not a word of resources.csv: a price list or
 # a quote shows that the product is sold, not whether a free plan exists, so it
-# stands for `freemium` or `paid`. A `Published` page says nothing on its own.
+# stands for `freemium` or `paid`. `free_self_hosted` is about that one edition, and is
+# never `free`: nobody checked whether a hosted or commercial offer exists beside it.
+# A `Published` page says nothing on its own.
 PRICING_MODELS = {**dict.fromkeys(SOLD_PRICING, "sold"),
-                  "Free (self-hosted)": "free", "Published": None}
+                  "Free (self-hosted)": "free_self_hosted", "Published": None}
 DEPLOYMENT_MODELS = {"saas": ["hosted"], "self-hosted": ["self_hosted"],
                      "both": ["hosted", "self_hosted"]}
 

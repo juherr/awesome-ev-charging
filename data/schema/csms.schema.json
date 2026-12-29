@@ -63,8 +63,8 @@
           "enum": ["open_source", "source_available", null]
         },
         "pricing_model": {
-          "description": "`pricing` in the words of resources.json. `sold` means `freemium` or `paid`: the source does not say which.",
-          "enum": ["free", "sold", null]
+          "description": "What `pricing` is evidence of. `sold`: a paid offer exists, whether or not a free edition does. `free_self_hosted`: the edition you host yourself is free; other offers are unknown.",
+          "enum": ["free_self_hosted", "sold", null]
         },
         "deployment_models": {
           "description": "`deployment` in the words of resources.json.",

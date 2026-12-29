@@ -510,6 +510,12 @@ the product lacks it.
   column, read from the licence file of the repository: an SPDX identifier from the
   lists in `resources.py`. Leave it empty when there is no licence file, or when
   the repository contradicts itself, and say so in `notes`. There is no `N`.
+  - A filled-in copyright line, or another change to the appendix of the Apache
+    licence, changes no term: record the licence. A change to the numbered sections
+    does, so leave the cell empty.
+  - The text of the GPL, LGPL or AGPL does not say whether later versions apply. Use
+    `-or-later` only when a notice of the project grants it, and cite that notice in
+    `sources`. Otherwise use `-only`.
 - **Spotted the same product twice?** The registry certifies a product *and
   software version*, so one platform can appear under several designations.
   A trailing dotted version is stripped automatically; anything else needs an
@@ -520,7 +526,8 @@ the product lacks it.
   quote, or sells it without a figure), `Published` (page exists, but it was not
   read or does not say how the product is sold), `Free (self-hosted)`
   (source-available software). The first two mark the product 💲, so use them only
-  when the page itself shows that the product is sold.
+  when the page itself shows that the product is sold. A product with both a free
+  self-hosted edition and a paid offer takes the value of the paid offer.
 - The hand-authored prose in `docs/csms-methodology.md` quotes a few figures from
   the registry (certificate counts, the share of Korean certificates). Nothing
   regenerates those — re-check them after a `csms.py fetch` that moves the
