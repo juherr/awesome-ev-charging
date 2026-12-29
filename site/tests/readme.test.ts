@@ -148,6 +148,21 @@ Inline <img src=x onerror="alert(3)"> and <A HREF="javascript:alert(4)">y</A> he
     expect(html).toContain('Inline &lt;img src=x onerror=&quot;alert(3)&quot;&gt; and');
   });
 
+  it('drops a comment, and keeps as text what follows one on its line', () => {
+    const md = `## Specifications
+
+<!-- BEGIN GENERATED RESOURCES: roaming_hub -->
+- [Hub](https://hub.example.com) <!-- inline -->
+<!-- END GENERATED RESOURCES: roaming_hub -->
+
+<!-- a --><img src=x onerror="alert(1)">
+`;
+    const { html } = renderReadmeSection(md, 'Specifications');
+    expect(html).toContain('<a href="https://hub.example.com">Hub</a>');
+    expect(html).not.toMatch(/GENERATED|inline|<img/);
+    expect(html).toContain('&lt;img src=x');
+  });
+
   it('gives nested headings their own GitHub ids without shifting the top-level ones', () => {
     const md = `## Specifications
 

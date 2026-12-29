@@ -83,7 +83,7 @@ def test_fixture_covers_the_curated_facts_the_site_renders():
   resources, facts = (json.loads((FIXTURE_DATA / f"{name}.json").read_text(encoding="utf-8"))[key]
                       for name, key in (("resources", "resources"),
                                         ("project-facts", "project_facts")))
-  assert {r["kind"] for r in resources} == {"tool", "certification", "dataset", "api"}
+  assert {r["kind"] for r in resources} == {"tool", "certification", "dataset", "api", "roaming_hub"}
   assert {r["pricing"] for r in resources} == {"free", "freemium", "paid", None}
   assert any(r["status"] == "discontinued" for r in resources)
   assert any(r["links"] for r in resources)

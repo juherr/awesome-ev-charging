@@ -14,6 +14,7 @@ from datetime import datetime, timedelta, timezone
 import pytest
 
 import pipeline
+import resources
 from export_helpers import render, row as enriched_row, write_csv
 
 # The autouse `no_network` fixture stubs this; its own tests need the real one.
@@ -1472,6 +1473,34 @@ def test_an_entry_predating_the_signals_column_is_still_reused(tmp_path):
                                  cache=[cached("acme/charger", "OCPP > Server")])
     assert enriched[0]["categories"] == "OCPP > Server"
     assert cache["acme/charger"]["signals"], "a reused entry is stamped for the next run"
+
+
+def test_a_curated_price_survives_a_full_reclassification(tmp_path, monkeypatch):
+    """`enrich --refresh` rewrites the cached answer, never the price or its 💲."""
+    facts = dict.fromkeys(resources.FIELDS, "")
+    facts.update(id="acme-charger", repo="acme/charger", kind="project", pricing="paid",
+                 pricing_url="https://acme.example/pricing", checked_at="2026-12-28",
+                 sources="https://acme.example/pricing")
+    curated = tmp_path / "resources.csv"
+    with open(curated, "w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, resources.FIELDS)
+        writer.writeheader()
+        writer.writerow(facts)
+    before, prices = curated.read_bytes(), resources.project_prices
+    monkeypatch.setattr(resources, "RESOURCES_PATH", str(curated))
+    monkeypatch.setattr(resources, "project_prices", lambda: prices(str(curated)))
+
+    enriched, cache = run_enrich(
+        tmp_path, [repo(html_url="https://github.com/acme/charger", starred_by="juherr", promoted="1")],
+        lambda row, readme: ("An OCPI library.", [("OCPI", "Libraries")]),
+        cache=[cached("acme/charger", "OCPP > Server")], refresh=True)
+    assert cache["acme/charger"]["categories"] == "OCPI > Libraries"
+
+    lines = [(render(tmp_path, enriched, name=name) / "README.md").read_text(encoding="utf-8")
+             for name in ("first", "second")]
+    assert "[acme/charger](https://github.com/acme/charger) 💲 - An OCPI library" in lines[0]
+    assert lines[0] == lines[1]
+    assert curated.read_bytes() == before
 
 
 @pytest.mark.parametrize("signals", ["", "matching"])

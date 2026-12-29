@@ -36,7 +36,7 @@ export const EXPORTS: readonly PublicExport[] = [
     title: 'Resources',
     path: 'data/resources.json',
     schema: 'data/schema/resources.schema.json',
-    content: 'Hosted test tools, official programmes, datasets and data APIs.',
+    content: 'Hosted test tools, official programmes, datasets, data APIs and roaming hubs.',
   },
   {
     key: 'project_facts',

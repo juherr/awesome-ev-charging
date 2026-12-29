@@ -13,7 +13,7 @@ value is already resolved in the committed files.
 | --- | --- | --- |
 | `data/projects.json` | The project listing: every repository the pipeline renders, in all three curation blocks | [`projects.schema.json`](../data/schema/projects.schema.json) |
 | [`data/csms.json`](../data/csms.json) | The CSMS catalogue: OCA-certified and curated products | [`csms.schema.json`](../data/schema/csms.schema.json) |
-| [`data/resources.json`](../data/resources.json) | Resources outside the project listing: hosted test tools, official programmes, datasets and data APIs | [`resources.schema.json`](../data/schema/resources.schema.json) |
+| [`data/resources.json`](../data/resources.json) | Resources outside the project listing: hosted test tools, official programmes, datasets, data APIs and roaming hubs | [`resources.schema.json`](../data/schema/resources.schema.json) |
 | [`data/project-facts.json`](../data/project-facts.json) | Curated facts about projects of `projects.json`: licence, price, deployment | [`project-facts.schema.json`](../data/schema/project-facts.schema.json) |
 | [`data/manifest.json`](../data/manifest.json) | Checksums, record counts and input checksums of the payloads | — |
 
@@ -192,7 +192,7 @@ date: none exists for it, so none is invented.
 | --- | --- | --- |
 | `id` | string | The curated slug. It survives a rename of the resource |
 | `name`, `url` | string | The title and the canonical link |
-| `kind` | `tool`, `certification`, `dataset` or `api` | What it is. `certification` is an official programme, or the official page that explains one |
+| `kind` | `tool`, `certification`, `dataset`, `api` or `roaming_hub` | What it is. `certification` is an official programme, or the official page that explains one |
 | `status` | `active` or `discontinued` | A discontinued resource is no longer in `README.md` |
 | `docs_url` | string or null | The public technical documentation |
 | `repo` | string or null | `owner/repo`, when the resource is a GitHub repository, usually a dataset. The project listing skips that repository: if `projects.json` still has it, the next project render drops it |
@@ -283,6 +283,8 @@ share it.
 - A new optional field is a **minor** bump (`1.1`).
 - Removing or renaming a field, changing its type, or changing what a value
   means is a **major** bump (`2.0`).
+- A new `kind` in `resources.json` does not bump it: keep a default for a value you do not
+  know.
 
 The schema files live next to the data and change in the same commit. The
 schemas are strict (`additionalProperties: false`, `schema_version` pinned to

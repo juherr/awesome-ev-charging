@@ -153,7 +153,7 @@ and open a pull request.
 A hosted tool, a documentation site, a dataset or an API has no row in the
 generated project listing. Where it goes depends on what it is:
 
-- A test tool, an official certification programme, a dataset or a data API is a
+- A test tool, an official certification programme, a dataset, a data API or a roaming hub is a
   row of [`resources.csv`](resources.csv), described below. That includes a GitHub
   repository whose purpose is the dataset.
 - A specification, a regulation or a standard is written by hand in the matching
@@ -171,7 +171,7 @@ README blocks, `data/resources.json` and `data/project-facts.json`, offline and 
 | `name`, `url` | The title and the link of the README entry |
 | `docs_url` | The public technical documentation |
 | `repo` | `owner/repo`, only when `url` links that GitHub repository: the entry *is* the repository, usually a dataset, and the generated listing skips it |
-| `kind` | The README section: `tool` (Inspection and developer tests), `certification` (an official programme, or the official page that explains one), `dataset` (under an open licence) or `api`. `project` is the exception described below |
+| `kind` | The README section: `tool` (Inspection and developer tests), `certification` (an official programme, or the official page that explains one), `dataset` (under an open licence), `api` or `roaming_hub` (a platform that connects CPOs and eMSPs). `project` is the exception described below |
 | `categories` | `Main > Sub` labels of `CATEGORY_TREE`, separated by `\|` |
 | `description` | The README text, written as the [editorial policy](#how-descriptions-are-written) asks. Inline Markdown links are allowed |
 | `source_model` | `open_source`, `source_available` (public code without an OSI-approved licence) or `closed_source` |

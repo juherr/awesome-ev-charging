@@ -5,12 +5,13 @@
 import type { Resource, ResourceKind } from './data';
 import { FACT_KEYS, matchesFacts, type FactsState, type FilterFacts } from './facts';
 
-/** The sections of the page, in the order of the README. */
+/** The sections of the page: the order of the README, then the hubs, which are no developer tool. */
 export const KINDS: readonly { kind: ResourceKind; id: string; title: string }[] = [
   { kind: 'tool', id: 'hosted-test-tools', title: 'Hosted test tools' },
   { kind: 'certification', id: 'official-programmes', title: 'Official programmes' },
   { kind: 'dataset', id: 'open-datasets', title: 'Datasets' },
   { kind: 'api', id: 'data-apis', title: 'Data APIs' },
+  { kind: 'roaming_hub', id: 'roaming-hubs', title: 'Roaming hubs' },
 ];
 
 export type FilterResource = Pick<Resource, 'id' | 'kind'> & FilterFacts;

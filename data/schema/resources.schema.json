@@ -30,7 +30,7 @@
       "properties": {
         "id": {"description": "Curated slug; stable and unique.", "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
         "name": {"$ref": "#/$defs/text"},
-        "kind": {"enum": ["tool", "certification", "dataset", "api"]},
+        "kind": {"enum": ["tool", "certification", "dataset", "api", "roaming_hub"]},
         "status": {"enum": ["active", "discontinued"]},
         "url": {"$ref": "#/$defs/url"},
         "docs_url": {"$ref": "#/$defs/nullableUrl"},

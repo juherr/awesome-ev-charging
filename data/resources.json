@@ -93,6 +93,36 @@
           "sub": "Misc"
         }
       ],
+      "checked_at": "2026-12-29",
+      "code_license": null,
+      "data_license": null,
+      "deployment": [
+        "hosted"
+      ],
+      "description": "Roaming hub for North America, founded in Canada in 2013, over OCPI. No upfront integration cost; the hub adds a roaming fee to each session",
+      "docs_url": null,
+      "id": "chargehub-passport-hub",
+      "kind": "roaming_hub",
+      "links": [],
+      "name": "ChargeHub Passport Hub",
+      "pricing": "paid",
+      "pricing_url": "https://chargehub.com/en/faq-business",
+      "repo": null,
+      "source_model": null,
+      "sources": [
+        "https://chargehub.com/en/ev-business-solutions/passport-ev-roaming-hub",
+        "https://chargehub.com/en/faq-business"
+      ],
+      "status": "active",
+      "url": "https://chargehub.com/en/ev-business-solutions/passport-ev-roaming-hub"
+    },
+    {
+      "categories": [
+        {
+          "main": "OCPI",
+          "sub": "Misc"
+        }
+      ],
       "checked_at": "2026-12-28",
       "code_license": null,
       "data_license": null,
@@ -154,6 +184,65 @@
     {
       "categories": [
         {
+          "main": "OCPI",
+          "sub": "Misc"
+        }
+      ],
+      "checked_at": "2026-12-29",
+      "code_license": null,
+      "data_license": null,
+      "deployment": [
+        "hosted"
+      ],
+      "description": "Roaming hub founded in France in 2026 on a cooperative model: it charges fees and returns part of the profit to its members. Its site states neither the amounts nor the protocols",
+      "docs_url": null,
+      "id": "co-op-ev",
+      "kind": "roaming_hub",
+      "links": [],
+      "name": "CO-OP ev",
+      "pricing": "paid",
+      "pricing_url": "https://www.co-opev.com/",
+      "repo": null,
+      "source_model": null,
+      "sources": [
+        "https://www.co-opev.com/"
+      ],
+      "status": "active",
+      "url": "https://www.co-opev.com/"
+    },
+    {
+      "categories": [
+        {
+          "main": "OCPI",
+          "sub": "Misc"
+        }
+      ],
+      "checked_at": "2026-12-29",
+      "code_license": null,
+      "data_license": null,
+      "deployment": [
+        "hosted"
+      ],
+      "description": "Roaming hub founded in Germany in 2014, over OCPI and OCHP. Public price list with an onboarding fee, a maintenance fee and, for some roles, a fee per transaction",
+      "docs_url": null,
+      "id": "e-clearing-net",
+      "kind": "roaming_hub",
+      "links": [],
+      "name": "e-clearing.net",
+      "pricing": "paid",
+      "pricing_url": "https://www.e-clearing.net/pricing",
+      "repo": null,
+      "source_model": null,
+      "sources": [
+        "https://www.e-clearing.net/roaming",
+        "https://www.e-clearing.net/pricing"
+      ],
+      "status": "active",
+      "url": "https://www.e-clearing.net/"
+    },
+    {
+      "categories": [
+        {
           "main": "Other",
           "sub": "Maps & route planning"
         }
@@ -180,6 +269,38 @@
       ],
       "status": "active",
       "url": "https://www.elek.ro/dezvoltatori/"
+    },
+    {
+      "categories": [
+        {
+          "main": "OCPI",
+          "sub": "Misc"
+        }
+      ],
+      "checked_at": "2026-12-29",
+      "code_license": null,
+      "data_license": null,
+      "deployment": [
+        "hosted"
+      ],
+      "description": "Roaming hub founded in Germany in 2024, over OCPI 2.1.1, 2.2.1 and 2.3.0; the CPO and the eMSP sign their agreements with each other. The connection is free, and the vendor plans to earn from optional services such as financial clearing",
+      "docs_url": "https://docs.enapi.com/articles/5167194318-ocpi-2-3-0",
+      "id": "enapi",
+      "kind": "roaming_hub",
+      "links": [],
+      "name": "eNAPI",
+      "pricing": "free",
+      "pricing_url": "https://support.enapi.com/articles/9406928004-commercial-fa",
+      "repo": null,
+      "source_model": null,
+      "sources": [
+        "https://enapi.com/value",
+        "https://enapi.com/product/roaming",
+        "https://support.enapi.com/articles/9406928004-commercial-fa",
+        "https://docs.enapi.com/articles/5167194318-ocpi-2-3-0"
+      ],
+      "status": "active",
+      "url": "https://enapi.com/"
     },
     {
       "categories": [
@@ -398,6 +519,70 @@
       ],
       "status": "active",
       "url": "https://www.ezdis.net/en/free-ocpp-server/ocpp-test-server"
+    },
+    {
+      "categories": [
+        {
+          "main": "EMIP",
+          "sub": "Misc"
+        },
+        {
+          "main": "OCPI",
+          "sub": "Misc"
+        }
+      ],
+      "checked_at": "2026-12-29",
+      "code_license": null,
+      "data_license": null,
+      "deployment": [
+        "hosted"
+      ],
+      "description": "Roaming hub founded in France in 2013, over eMIP, which it develops, and OCPI 2.1.1 and 2.2.1. Sold by subscription, with fees set in an order form and no public price list",
+      "docs_url": "https://www.gireve.com/fr/telechargement/",
+      "id": "gireve",
+      "kind": "roaming_hub",
+      "links": [],
+      "name": "Gireve",
+      "pricing": "paid",
+      "pricing_url": "https://www.gireve.com/wp-content/uploads/2024/09/Gireve_Sales_CTR_General-Terms-and-Conditions_1.0.0_RestrictSales_en.pdf",
+      "repo": null,
+      "source_model": null,
+      "sources": [
+        "https://www.gireve.com/fr/telechargement/",
+        "https://www.gireve.com/wp-content/uploads/2024/09/Gireve_Sales_CTR_General-Terms-and-Conditions_1.0.0_RestrictSales_en.pdf"
+      ],
+      "status": "active",
+      "url": "https://gireve.com/"
+    },
+    {
+      "categories": [
+        {
+          "main": "OICP",
+          "sub": "Misc"
+        }
+      ],
+      "checked_at": "2026-12-29",
+      "code_license": null,
+      "data_license": null,
+      "deployment": [
+        "hosted"
+      ],
+      "description": "Roaming hub founded in Germany in 2012, which runs the intercharge network and develops OICP. Connecting a CPO has a setup fee and a monthly fee; the plans for an eMSP are not priced publicly",
+      "docs_url": null,
+      "id": "hubject",
+      "kind": "roaming_hub",
+      "links": [],
+      "name": "Hubject",
+      "pricing": "paid",
+      "pricing_url": "https://www.hubject.com/pricing",
+      "repo": null,
+      "source_model": null,
+      "sources": [
+        "https://www.hubject.com/pricing",
+        "https://hubject.com/products/intercharge-emp"
+      ],
+      "status": "active",
+      "url": "https://hubject.com/"
     },
     {
       "categories": [

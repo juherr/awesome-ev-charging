@@ -6,3 +6,4 @@ chargebridge-ocpp-gateway,,,,chargebridge/ocpp-gateway,project,,,source_availabl
 ocpi-tools-ocpi-node,,,https://ocpi-tools.example.com/docs,ocpi-tools/ocpi-node,project,,,open_source,MIT,,free,,local|self_hosted,,https://evidence.example.com/ocpi-tools-ocpi-node,2026-12-28
 old-dataset,Old Dataset,https://old.example.com,,,dataset,Other > Analytics & data,Discontinued dataset that no page lists,,,,,,,discontinued,https://evidence.example.com/old-dataset,2026-12-28
 open-charge-dataset,Open Charge Dataset,https://github.com/open-charge-example/dataset,,open-charge-example/dataset,dataset,Other > Analytics & data,Free dataset published in a repository,,,CC0-1.0,free,,,active,https://evidence.example.com/open-charge-dataset,2026-12-28
+roam-example-hub,Roam Example Hub,https://hub.example.com,,,roaming_hub,OCPI > Misc,Roaming hub whose price nobody has checked,,,,,,hosted,active,https://evidence.example.com/roam-example-hub,2026-12-28

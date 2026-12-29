@@ -26,7 +26,7 @@ REQUIRED = ["id", "name", "url", "kind", "categories", "description", "status",
 # The controlled vocabularies. An empty cell is allowed wherever the column is
 # not in REQUIRED, and always means unknown, never "no".
 VOCABULARY = {
-  "kind": ["tool", "certification", "dataset", "api", "project"],
+  "kind": ["tool", "certification", "dataset", "api", "roaming_hub", "project"],
   "source_model": ["open_source", "source_available", "closed_source"],
   "pricing": ["free", "freemium", "paid"],
   "deployment": ["hosted", "self_hosted", "local"],
