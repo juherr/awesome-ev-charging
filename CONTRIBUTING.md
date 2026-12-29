@@ -188,11 +188,21 @@ A hosted service and the code behind it are two entries. The Open Charge Map API
 row here, and its server, `openchargemap/ocm-system`, stays a project of the generated
 listing. Such a row leaves `repo` empty and cites the repository in `sources`.
 
+A row has one price for all its `deployment` values. When the hosted edition has another
+price than the one you host yourself, do not mix them: give the hosted service its own
+row, if it is in scope by itself, and keep only the other `deployment` values on the
+first row. A `project` row describes the published code, so an enterprise edition or a
+commercial licence sold beside it goes in no column. A time-limited trial is not a free
+edition.
+
 A `project` row is not an entry. It adds verified facts to a repository that the
 generated listing already has: fill `repo`, the facts, `sources` and `checked_at`, and
 leave `name`, `url`, `categories`, `description` and `status` empty. Use it when GitHub
 does not detect the licence, or to record a price or a deployment. Read the licence
-file: a public repository is not evidence of an open-source licence.
+file: a public repository is not evidence of an open-source licence. When the code is
+under a choice of licences, record one of them. When its licence has no SPDX identifier,
+fill `source_model` and leave `code_license` empty, or use `proprietary` if the terms
+forbid reuse.
 
 **The 💲 marker** is derived from `pricing` (`freemium` or `paid`), so never type it in a
 description. It is about the listed resource, not its vendor: free software with a paid
