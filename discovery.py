@@ -460,19 +460,23 @@ def _text_links(line):
   out = []
   for part in re.split(r"(<https?://[^>\s]+>)", line):
     if part.startswith("<http"):
-      out.append(f"`{part[1:-1]}`" if _ISSUE_URL_RE.search(part) else part)
+      out.append(_span(part[1:-1]) if _ISSUE_URL_RE.search(part) else part)
     else:
       # `_text` trims, and the spaces around a link belong to the line.
       out.append(re.sub(r"\S(?:.*\S)?", lambda m: _text(m[0]), part))
   return "".join(out)
 
 
+def _span(text):
+  """A code span that the backticks of `text` cannot close."""
+  ticks = "`" * (max((len(m) for m in re.findall(r"`+", text)), default=0) + 1)
+  pad = " " if text.startswith("`") or text.endswith("`") else ""
+  return f"{ticks}{pad}{text}{pad}{ticks}"
+
+
 def _code(line):
   """A source line as a code span, its list marker dropped, link syntax kept."""
-  line = re.sub(r"^(?:[-*+]|\d+\.)\s+", "", line)
-  ticks = "`" * (max((len(m) for m in re.findall(r"`+", line)), default=0) + 1)
-  pad = " " if line.startswith("`") or line.endswith("`") else ""
-  return f"{ticks}{pad}{line}{pad}{ticks}"
+  return _span(re.sub(r"^(?:[-*+]|\d+\.)\s+", "", line))
 
 
 def _field(label, value):

@@ -264,7 +264,7 @@ the bot pings no one and links no other issue. The job's token holds
 | Hand-listed, `now <owner/name>` | [Check the destination again](#hand-listed-repositories), then update the README link and `HAND_LISTED_REPOS` to its current name |
 | Hand-listed, `not found` | Replace or remove the README entry, and update `HAND_LISTED_REPOS` |
 | Hand-listed, `lookup failed` | Nothing to do now; check again at the next run |
-| Cited page, `Gone` | Look for the new address or another source. Without one, empty the cells it supports, or set `status` to `discontinued` in `resources.csv` |
+| Cited page, `Gone` | Look for the new address or another source. Without one, in `resources.csv` and `csms.csv`, empty the cells it supports, or set `status` to `discontinued` if the resource or the product is gone; in `csms-features.csv`, delete the row, which cannot stay without a source |
 | Cited page, `Moved` | Read the new page. If it still supports the cells, replace the address, and update `checked_at` in `resources.csv` |
 | Row not checked for a year | Read its sources again, then update `checked_at` |
 | Failed source | Check the entry of `discovery-sources.toml`; remove a source that is gone for good |

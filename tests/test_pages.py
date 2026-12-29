@@ -1,6 +1,9 @@
-"""The check of the pages the curated CSVs cite. `requests.get` is stubbed: no network."""
+"""The check of the pages the curated CSVs cite. `_Session.get` is stubbed: no network,
+except one test that serves a redirect on the loopback interface."""
 
+import http.server
 import socket
+import threading
 from datetime import date
 
 import pytest
@@ -27,14 +30,17 @@ def web(monkeypatch):
   """`{url: Answer or exception}`; an address that is not listed answers 200."""
   answers, calls = {}, []
 
-  def get(url, **kwargs):
+  def get(session, url, **kwargs):
     calls.append((url, kwargs))
     answer = answers.get(url, Answer(200))
     if isinstance(answer, Exception):
       raise answer
     return answer
 
-  monkeypatch.setattr(pages.requests, "get", get)
+  monkeypatch.setattr(pages._Session, "get", get)
+  for name in ("http_proxy", "https_proxy", "all_proxy"):
+    monkeypatch.delenv(name, raising=False)
+    monkeypatch.delenv(name.upper(), raising=False)
   answers["calls"] = calls
   return answers
 
@@ -78,6 +84,58 @@ def test_only_a_missing_page_or_host_is_gone(web, answer, expected):
 def test_a_redirect_is_a_move_when_it_is_permanent_or_ends_on_a_home_page(web, code, target, status):
   web[PAGE] = Answer(code, target)
   assert pages.check(PAGE)[0] == status
+
+
+def test_a_name_that_fails_behind_a_proxy_says_nothing_of_the_page(web, monkeypatch):
+  web[PAGE] = unknown_host(socket.EAI_NONAME)
+  monkeypatch.setenv("https_proxy", "http://proxy.example:3128")
+  assert pages.check(PAGE) == ("uncertain", "ConnectionError")
+
+
+def test_a_permanent_change_of_scheme_does_not_make_the_next_redirect_permanent(web):
+  web["http://a.example/docs"] = Answer(301, "https://a.example/docs")
+  web["https://a.example/docs"] = Answer(302, "/en/docs")
+  assert pages.check("http://a.example/docs") == ("ok", "")
+  web["https://a.example/docs"] = Answer(301, "/en/docs")
+  assert pages.check("http://a.example/docs") == ("moved", "https://a.example/en/docs")
+
+
+@pytest.mark.parametrize("source, target, status", [
+  ("http://a.example:8080/x", "http://a.example:9090/x", "moved"),
+  ("http://a.example:80/x", "https://a.example:443/x", "ok"),
+  ("http://a.example/x", "https://a.example/x", "ok")])
+def test_only_a_default_port_is_no_part_of_the_address(web, source, target, status):
+  web[source] = Answer(301, target)
+  assert pages.check(source)[0] == status
+
+
+def test_the_body_of_a_redirect_is_never_read():
+  """The server announces a body and never sends it: reading it would time out."""
+  done = threading.Event()
+
+  class Handler(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+      self.send_response(301)
+      self.send_header("Location", "/new")
+      self.send_header("Content-Length", "1000")
+      self.end_headers()
+      done.wait(5)
+
+    def log_message(self, *args):
+      pass
+
+  with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    session = pages._Session()
+    session.trust_env = False
+    try:
+      with session.get(f"http://127.0.0.1:{server.server_port}/", timeout=(2, 1), stream=True,
+                       allow_redirects=False) as response:
+        assert response.status_code == 301
+        assert response.headers["Location"] == "/new"
+    finally:
+      done.set()
+      server.shutdown()
 
 
 def test_the_end_of_a_redirect_decides(web):
@@ -157,6 +215,13 @@ def test_a_page_stays_a_link_but_never_references_an_issue():
   report = discovery.render_report([], [], {}, page_lines=lines)
   assert lines[0] in report
   assert "- Gone (404): `https://github.com/a/b/issues/1` in @\u200bx" in report
+
+
+def test_a_redirect_target_cannot_leave_its_code_span(web):
+  url = "https://github.com/a/b/issues/1`@victim"
+  assert discovery._text_links(f"- Moved: <{url}>") == f"- Moved: ``{url}``"
+  web[PAGE] = Answer(301, "https://b.example/a`@victim <x>")
+  assert pages.check(PAGE) == ("moved", "https://b.example/a%60@victim%20%3Cx%3E")
 
 
 def test_the_command_line_checks_the_pages_only_on_request(tmp_path, monkeypatch):

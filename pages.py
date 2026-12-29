@@ -27,6 +27,7 @@ from datetime import date, timedelta
 from urllib.parse import urljoin, urlsplit
 
 import requests
+from requests.utils import get_environ_proxies, requote_uri, select_proxy
 
 import resources
 
@@ -72,10 +73,23 @@ def collect(root="."):
 
 def _address(url):
   """What makes two URLs the same page here: not the scheme, `www.`, the case of
-  the host, a trailing slash or the fragment."""
+  the host, a default port, a trailing slash or the fragment."""
   parts = urlsplit(url)
   host = (parts.hostname or "").removeprefix("www.")
-  return host, parts.path.rstrip("/"), parts.query
+  port = None if parts.port == {"http": 80, "https": 443}.get(parts.scheme) else parts.port
+  return host, port, parts.path.rstrip("/"), parts.query
+
+
+class _Session(requests.Session):
+  """A session that stops at the headers. Even with `allow_redirects=False`, requests
+  prepares the next request of a redirect, and reads its whole body to do so."""
+
+  def get_redirect_target(self, resp):
+    return None
+
+
+def _has_proxy(url):
+  return bool(select_proxy(url, get_environ_proxies(url)))
 
 
 def _host_is_unknown(error):
@@ -98,17 +112,21 @@ def check(url):
   current, permanent = url, False
   try:
     for _ in range(MAX_REDIRECTS + 1):
-      with requests.get(current, headers=HEADERS, timeout=TIMEOUT, stream=True,
-                        allow_redirects=False) as response:
+      with _Session() as session, session.get(
+          current, headers=HEADERS, timeout=TIMEOUT, stream=True,
+          allow_redirects=False) as response:
         code, location = response.status_code, response.headers.get("Location")
       if code not in (301, 302, 303, 307, 308) or not location:
         break
-      permanent = permanent or code in (301, 308)
-      current = urljoin(current, location)
+      target = urljoin(current, location)
+      # A permanent change of scheme alone does not make a later detour permanent.
+      permanent = permanent or (code in (301, 308) and _address(target) != _address(current))
+      current = target
     else:
       return UNCERTAIN, "too many redirects"
   except (requests.RequestException, ValueError) as error:
-    if _host_is_unknown(error):
+    # Behind a proxy, the name that failed here is the proxy's, never the page's.
+    if _host_is_unknown(error) and not _has_proxy(current):
       return GONE, f"{urlsplit(current).hostname} does not exist"
     return UNCERTAIN, type(error).__name__
   if code in (404, 410):
@@ -116,9 +134,9 @@ def check(url):
   if not 200 <= code < 300:
     return UNCERTAIN, str(code)
   old, new = _address(url), _address(current)
-  to_home = bool(old[1]) and not new[1]
+  to_home = bool(old[2]) and not new[2]
   if old != new and (permanent or to_home):
-    return MOVED, current
+    return MOVED, requote_uri(current)  # the site chose it: no space, < > or backtick
   return OK, ""
 
 
