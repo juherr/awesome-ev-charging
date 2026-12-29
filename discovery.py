@@ -20,6 +20,7 @@ import os
 import pathlib
 import re
 import sys
+import traceback
 import tomllib
 from dataclasses import dataclass, field
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
@@ -634,6 +635,15 @@ def run(sources, tracked, headers, page_lines=None):
                        page_lines), bool(texts)
 
 
+def _page_lines():
+  """The lines of `pages.run`. The candidates are published whatever happens to it."""
+  try:
+    return pages.run()
+  except Exception as error:  # noqa: BLE001 - a side check never costs the report
+    traceback.print_exc()
+    return [f"- The check failed ({type(error).__name__}), the job log has the details"]
+
+
 def main(argv=None):
   """CLI entry point. Writes only `--report`, `--issue-body` when given, and the
   disposable HTTP cache.
@@ -658,7 +668,7 @@ def main(argv=None):
   except ConfigError as e:
     print(f"error: {e}", file=sys.stderr)
     return 2
-  page_lines = pages.run() if args.check_pages else None
+  page_lines = _page_lines() if args.check_pages else None
   report, read = run(sources, tracked, pipeline.auth_headers(args.token), page_lines)
   os.makedirs(os.path.dirname(args.report) or ".", exist_ok=True)
   with open(args.report, "w", encoding="utf-8", newline="") as f:

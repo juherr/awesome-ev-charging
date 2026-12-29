@@ -187,7 +187,7 @@ the CSV files: each finding is a page to read.
 | --- | --- | --- |
 | Gone | 404 or 410, or a host name that does not exist, twice in a row | The report |
 | Moved | A permanent redirect (301, 308) to another address, or any redirect of an inner page to a home page | The report |
-| Uncertain | A refusal (403, 429), a timeout, a TLS or a server error, too many redirects | The job log only |
+| Uncertain | A refusal (403, 429), a timeout, a TLS or a server error, too many redirects, a redirect to an address that is not http(s) | The job log only |
 
 Many of these sites refuse automated reading, so an uncertain page says nothing.
 It also changes from one week to the next, which would edit the rolling issue for
@@ -195,7 +195,12 @@ no reason. A change of scheme, `www.` or trailing slash is not a move. A site th
 answers 200 with a "not found" text is not detected.
 
 The section also lists the active rows of `resources.csv` whose `checked_at` is
-more than a year old. `csms.csv` has no such date.
+more than a year old, missing, not a `YYYY-MM-DD` date, or in the future.
+`csms.csv` has no such date.
+
+The check never costs the report: after ten minutes it opens no other page and the
+section says that it is incomplete, and if it fails the section says so. The job log
+gives its duration.
 
 ## Report
 
@@ -208,7 +213,8 @@ bytes and a re-run adds nothing to review. Sections:
 - **Failed sources**: name and reason.
 - **Hand-listed repositories to check**: name and problem (see above).
 - **Cited pages to check**, with `--check-pages` only: each page that is gone or
-  moved, with the cells that hold it, then the rows not checked for a year.
+  moved, with the cells that hold it, then the rows of `resources.csv` to
+  read again.
 - **New**: per repository, its canonical link, sources, description, archived
   flag, last push, licence (SPDX id), related tracked projects (tracked
   repositories with the same name under another owner, a possible duplicate)

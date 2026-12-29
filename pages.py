@@ -20,6 +20,7 @@ import errno
 import os
 import re
 import socket
+import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
@@ -39,9 +40,13 @@ PAGE_FIELDS = {
   "csms-features.csv": ("slug", ["source_url"]),
 }
 OK, GONE, MOVED, UNCERTAIN = "ok", "gone", "moved", "uncertain"
+NOT_OPENED = "not opened, out of time"
 TIMEOUT = (10, 20)  # seconds to connect, then between two packets
 WORKERS = 8
 MAX_REDIRECTS = 10
+# Seconds after which no other page is opened: the report must come out well within the
+# 30 minutes of the weekly job.
+TIME_BUDGET = 600
 # A row of resources.csv is worth reading again after this long.
 STALE_AFTER = timedelta(days=365)
 # No contact address and no GitHub token: these are third-party sites.
@@ -119,6 +124,8 @@ def check(url):
       if code not in (301, 302, 303, 307, 308) or not location:
         break
       target = urljoin(current, location)
+      if urlsplit(target).scheme not in ("http", "https"):
+        return UNCERTAIN, "redirect to an address that is not http(s)"
       # A permanent change of scheme alone does not make a later detour permanent.
       permanent = permanent or (code in (301, 308) and _address(target) != _address(current))
       current = target
@@ -140,10 +147,13 @@ def check(url):
   return OK, ""
 
 
-def _check_host(urls):
+def _check_host(urls, deadline):
   """One host at a time, one page at a time. A page that looks gone is asked twice."""
   outcomes = {}
   for url in urls:
+    if time.monotonic() >= deadline:
+      outcomes[url] = (UNCERTAIN, NOT_OPENED)
+      continue
     status, detail = check(url)
     if status == GONE:
       status, detail = check(url)
@@ -157,19 +167,37 @@ def check_all(places):
   for url in places:
     hosts[urlsplit(url).hostname].append(url)
   outcomes = {}
+  deadline = time.monotonic() + TIME_BUDGET
   with ThreadPoolExecutor(WORKERS) as pool:
-    for result in pool.map(_check_host, hosts.values()):
+    for result in pool.map(lambda urls: _check_host(urls, deadline), hosts.values()):
       outcomes.update(result)
   return [Page(url, tuple(where), *outcomes[url]) for url, where in places.items()]
 
 
+def _checked_on(text, today):
+  """The date of a `checked_at` cell, or None when it is not a past YYYY-MM-DD date."""
+  try:
+    day = date.fromisoformat(text)
+  except ValueError:
+    return None
+  return day if day.isoformat() == text and day <= today else None
+
+
 def stale_rows(today, path=resources.RESOURCES_PATH):
-  """`(id, checked_at)` of the active rows not read for `STALE_AFTER`, oldest first."""
-  limit = (today - STALE_AFTER).isoformat()
+  """`(id, reason)` of the active rows to read again: first those whose `checked_at`
+  says nothing, then those not read for `STALE_AFTER`, oldest first."""
+  unusable, stale = [], []
   with open(path, newline="", encoding="utf-8") as f:
-    rows = [(row["id"], row["checked_at"]) for row in csv.DictReader(f)
-            if row["status"] != "discontinued" and row["checked_at"] < limit]
-  return sorted(rows, key=lambda row: (row[1], row[0]))
+    for row in csv.DictReader(f):
+      if row["status"] == "discontinued":
+        continue
+      text = row["checked_at"] or ""
+      day = _checked_on(text, today)
+      if day is None:
+        unusable.append((row["id"], f"Unusable check date ({text})" if text else "No check date"))
+      elif day < today - STALE_AFTER:
+        stale.append((day, row["id"]))
+  return sorted(unusable) + [(id_, f"Not checked since {day}") for day, id_ in sorted(stale)]
 
 
 def report_lines(pages, stale):
@@ -182,16 +210,19 @@ def report_lines(pages, stale):
   for page in pages:
     if page.status == MOVED:
       lines.append(f"- Moved: <{page.url}> to <{page.detail}> in {', '.join(page.where)}")
-  lines += [f"- Not checked since {checked_at}: `{id_}` in resources.csv"
-            for id_, checked_at in stale]
+  if any(page.detail == NOT_OPENED for page in pages):
+    lines.append("- Incomplete: some pages were not opened in time, the job log lists them")
+  lines += [f"- {reason}: `{id_}` in resources.csv" for id_, reason in stale]
   return lines
 
 
 def run(root=".", today=None):
   """Check every page; log the uncertain ones and return the report lines."""
+  start = time.monotonic()
   pages = check_all(collect(root))
+  seconds = time.monotonic() - start
   uncertain = [page for page in pages if page.status == UNCERTAIN]
-  print(f"🔗 {len(pages)} pages checked, {len(uncertain)} uncertain")
+  print(f"🔗 {len(pages)} pages checked in {seconds:.0f} s, {len(uncertain)} uncertain")
   for page in uncertain:
     print(f"   {page.detail}: {page.url}")
   return report_lines(pages, stale_rows(today or date.today(),

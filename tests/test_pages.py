@@ -2,6 +2,7 @@
 except one test that serves a redirect on the loopback interface."""
 
 import http.server
+import io
 import socket
 import threading
 from datetime import date
@@ -148,6 +149,27 @@ def test_the_end_of_a_redirect_decides(web):
   assert pages.check(PAGE) == ("uncertain", "too many redirects")
 
 
+@pytest.mark.parametrize("code", [301, 302])
+@pytest.mark.parametrize("target", [
+  "file:///tmp/x", "ftp://a.example/x", "mailto:a@a.example", "http://[broken",
+  "https://a.example:port/x"])
+def test_a_redirect_to_no_web_address_is_uncertain(monkeypatch, code, target):
+  """Through the real `get`: only the answers to the cited page are stubbed."""
+  opened = []
+
+  def send(adapter, request, **kwargs):
+    opened.append(request.url)
+    response = requests.Response()
+    response.raw = io.BytesIO()
+    response.status_code, response.url, response.request = code, request.url, request
+    response.headers["Location"] = target
+    return response
+
+  monkeypatch.setattr(requests.adapters.HTTPAdapter, "send", send)
+  assert pages.check(PAGE)[0] == "uncertain"
+  assert opened == [PAGE]
+
+
 def test_a_page_is_read_with_a_timeout_and_no_token(web):
   pages.check(PAGE)
   (_, kwargs), = web["calls"]
@@ -159,6 +181,15 @@ def test_a_page_gone_once_is_asked_again(web, monkeypatch):
   outcomes = iter([("gone", "404"), ("ok", "")])
   monkeypatch.setattr(pages, "check", lambda url: next(outcomes))
   assert pages.check_all({PAGE: ["x"]}) == [pages.Page(PAGE, ("x",), "ok")]
+
+
+def test_no_page_is_opened_once_the_time_is_spent(web, monkeypatch):
+  monkeypatch.setattr(pages, "TIME_BUDGET", 0)
+  found = pages.check_all({PAGE: ["x"]})
+  assert web["calls"] == []
+  assert found[0].status == "uncertain"
+  assert pages.report_lines(found, []) == [
+    "- Incomplete: some pages were not opened in time, the job log lists them"]
 
 
 @pytest.fixture
@@ -194,6 +225,21 @@ def test_the_report_names_the_cells_and_leaves_the_uncertain_pages_to_the_log(we
     "- Not checked since 2025-01-01: `lab` in resources.csv"]
   assert "403: https://b.example/" in capsys.readouterr().out
   assert pages.stale_rows(date(2026, 1, 1), root / "resources.csv") == []
+
+
+def test_a_check_date_that_says_nothing_is_reported(tmp_path):
+  path = tmp_path / "resources.csv"
+  dates = {"blank": "", "short": "2025-1-2", "compact": "20250102", "future": "2026-01-03",
+           "late": "2024-12-31", "today": "2026-01-02", "year": "2025-01-02"}
+  path.write_text("id,status,checked_at\n" + "".join(
+    f"{id_},active,{day}\n" for id_, day in dates.items()) + "off,discontinued,\n",
+    encoding="utf-8")
+  assert pages.stale_rows(date(2026, 1, 2), path) == [
+    ("blank", "No check date"),
+    ("compact", "Unusable check date (20250102)"),
+    ("future", "Unusable check date (2026-01-03)"),
+    ("short", "Unusable check date (2025-1-2)"),
+    ("late", "Not checked since 2024-12-31")]
 
 
 def test_the_committed_files_have_the_columns_the_check_reads():
@@ -235,3 +281,17 @@ def test_the_command_line_checks_the_pages_only_on_request(tmp_path, monkeypatch
   assert report.read_text(encoding="utf-8") == "None"
   discovery.main([*args, "--check-pages"])
   assert report.read_text(encoding="utf-8") == "['- a page']"
+
+
+def test_the_report_comes_out_when_the_page_check_fails(tmp_path, monkeypatch, capsys):
+  def fail():
+    raise RuntimeError("boom")
+
+  monkeypatch.setattr(discovery, "load_sources", lambda path: [])
+  monkeypatch.setattr(discovery, "load_tracked", lambda: None)
+  monkeypatch.setattr(discovery, "run", lambda *args: (args[-1][0], True))
+  monkeypatch.setattr(pages, "run", fail)
+  report = tmp_path / "report.md"
+  assert discovery.main(["--sources", "x", "--report", str(report), "--check-pages"]) == 0
+  assert "The check failed (RuntimeError)" in report.read_text(encoding="utf-8")
+  assert "boom" in capsys.readouterr().err
