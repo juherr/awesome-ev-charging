@@ -29,6 +29,11 @@ every status rule (aliases merged by canonical name, the stale side of a
 `changed`), the report's fields and byte-identical re-runs, and the CLI's exit
 codes and that it writes nothing but `--report`.
 
+`tests/test_pages.py` covers `pages.py` with `requests.get` stubbed: which answers
+mean gone, moved or uncertain, the end of a redirect, the second request before a
+page is called gone, the cells collected from the three CSVs, and the section of
+the discovery report.
+
 `tests/test_vendored_assets.py` pins every vendored third-party file under
 `ocpp/`, `ocpi/`, `oicp/`, `emi3/`, `eichrecht/`, `nemo/` and `oscp/` with the
 SHA-256 manifest `tests/vendored_assets.sha256` (`shasum -a 256` format, so
