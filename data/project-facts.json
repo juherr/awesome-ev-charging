@@ -87,6 +87,57 @@
       ]
     },
     {
+      "checked_at": "2026-12-29",
+      "code_license": "MIT",
+      "data_license": null,
+      "deployment": [
+        "local"
+      ],
+      "docs_url": "https://github.com/evpanda-labs/evpanda-go#readme",
+      "pricing": null,
+      "pricing_url": null,
+      "project_id": "evpanda-labs/evpanda-go",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/evpanda-labs/evpanda-go#readme",
+        "https://github.com/evpanda-labs/evpanda-go/blob/master/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-29",
+      "code_license": "MIT",
+      "data_license": null,
+      "deployment": [
+        "local"
+      ],
+      "docs_url": "https://github.com/evpanda-labs/evpanda-node#readme",
+      "pricing": null,
+      "pricing_url": null,
+      "project_id": "evpanda-labs/evpanda-node",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/evpanda-labs/evpanda-node#readme",
+        "https://github.com/evpanda-labs/evpanda-node/blob/master/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-29",
+      "code_license": "MIT",
+      "data_license": null,
+      "deployment": [
+        "local"
+      ],
+      "docs_url": "https://github.com/evpanda-labs/evpanda-py#readme",
+      "pricing": null,
+      "pricing_url": null,
+      "project_id": "evpanda-labs/evpanda-py",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/evpanda-labs/evpanda-py#readme",
+        "https://github.com/evpanda-labs/evpanda-py/blob/master/LICENSE"
+      ]
+    },
+    {
       "checked_at": "2026-12-28",
       "code_license": "Apache-2.0",
       "data_license": null,

@@ -250,6 +250,7 @@ Roaming platforms (hubs) that interconnect CPOs and eMSPs:
 - [CO-OP ev](https://www.co-opev.com/) 💲 - Roaming hub founded in France in 2026 on a cooperative model: it charges fees and returns part of the profit to its members. Its site states neither the amounts nor the protocols.
 - [e-clearing.net](https://www.e-clearing.net/) 💲 - Roaming hub founded in Germany in 2014, over OCPI and OCHP. Public price list with an onboarding fee, a maintenance fee and, for some roles, a fee per transaction.
 - [eNAPI](https://enapi.com/) - Roaming hub founded in Germany in 2024, over OCPI 2.1.1, 2.2.1 and 2.3.0; the CPO and the eMSP sign their agreements with each other. The connection is free, and the vendor plans to earn from optional services such as financial clearing.
+- [EVPanda](https://evpanda.io/) - Hosted roaming hub for CPOs and eMSPs over OCPI 2.2.1 and 2.3.0, with version translation, simulator-based onboarding tests, message validation and CDR reconciliation; contracts, invoices and payments remain between partners. Hub pricing is not published.
 - [Gireve](https://gireve.com/) 💲 - Roaming hub founded in France in 2013, over eMIP, which it develops, and OCPI 2.1.1 and 2.2.1. Sold by subscription, with fees set in an order form and no public price list.
 - [Hubject](https://hubject.com/) 💲 - Roaming hub founded in Germany in 2012, which runs the intercharge network and develops OICP. Connecting a CPO has a setup fee and a monthly fee; the plans for an eMSP are not priced publicly.
 <!-- END GENERATED RESOURCES: roaming_hub -->

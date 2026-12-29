@@ -417,7 +417,7 @@ Projects kept out of the main [README](README.md) list — which only features a
 
 - [ChargeMap/autocharge-vehicles-database](https://github.com/ChargeMap/autocharge-vehicles-database) (⭐ 1 · 💤 2025-02-18)
 
-## To refine (263 projects)
+## To refine (266 projects)
 
 <a id="to-refine-ocpp"></a>
 
@@ -565,6 +565,9 @@ Projects kept out of the main [README](README.md) list — which only features a
 - [Paritosh8-AI/AgenticEV_RCA](https://github.com/Paritosh8-AI/AgenticEV_RCA) - An AI-driven root cause analysis and causal inference engine that analyzes OCPP 1.6-J and OCPI telemetry to automatically diagnose failures in EV charging networks (OCPP 1.6 · Python · ⭐ 1).
 - [opencpo/opencpo-admin](https://github.com/opencpo/opencpo-admin) - A FastAPI-based CPO admin dashboard for managing OCPP charging networks with real-time message viewing, charger control, session monitoring, tariff management, and certificate lifecycle management (HTML · ⭐ 1).
 - [kccricket/grizzle-ocpp-proxy](https://github.com/kccricket/grizzle-ocpp-proxy) - A proxy that repairs malformed OCPP frames from Grizzl-E EV chargers and forwards them to an OCPP server (OCPP 1.6 · Python · ⭐ 0).
+- [evpanda-labs/evpanda-go](https://github.com/evpanda-labs/evpanda-go) - Go SDK for passive OCPP and OCPI traffic capture, with bounded buffering and batched delivery to the EVPanda ingestion API (API key required) (Go · ⭐ 0).
+- [evpanda-labs/evpanda-node](https://github.com/evpanda-labs/evpanda-node) - Node.js SDK for passive OCPP and OCPI traffic capture, with bounded buffering and batched delivery to the EVPanda ingestion API (API key required) (TypeScript · ⭐ 0).
+- [evpanda-labs/evpanda-py](https://github.com/evpanda-labs/evpanda-py) - Python SDK for passive OCPP and OCPI traffic capture, with bounded buffering and batched delivery to the EVPanda ingestion API (API key required) (Python · ⭐ 0).
 
 <a id="to-refine-ocpp-testing--conformance"></a>
 
