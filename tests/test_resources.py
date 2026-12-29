@@ -133,6 +133,28 @@ def test_source_model_pricing_and_data_license_are_independent(tmp_path):
   assert resources.load(TREE, write(tmp_path / "r.csv", *rows)) == rows
 
 
+def test_custom_terms_are_proprietary_only_when_they_restrict_reuse():
+  """The licence of each was read. Empty with `source_available` means custom terms that
+  have no SPDX identifier, and `proprietary` a verified restriction."""
+  facts = {r["repo"]: (r["source_model"], r["code_license"]) for r in resources.load(
+    pipeline.CATEGORY_TREE) if r["kind"] == "project"}
+  for repo in ("codetics-software/ev-server-lite",            # attribution, reuse allowed
+               "universaldevices/oadr30"):                    # reuse without conditions
+    assert facts[repo] == ("source_available", "")
+  for repo in ("robeertm/ev-charge-tracker",                  # no modification
+               "amolsurjuse/ocpp-service"):                   # all rights reserved
+    assert facts[repo] == ("source_available", "proprietary")
+
+
+def test_a_project_row_leaves_out_what_is_sold_beside_the_repository():
+  """One documents a paid API, the other holds a sample of a paid dataset."""
+  facts = {r["repo"]: r for r in resources.load(pipeline.CATEGORY_TREE)
+           if r["kind"] == "project"}
+  assert "chargeprice/chargeprice-api-docs" not in facts
+  sample = facts["vbalagovic/cars-dataset"]
+  assert (sample["data_license"], sample["pricing"], sample["deployment"]) == ("proprietary", "", "")
+
+
 @pytest.mark.parametrize("fields, problem", [
   ({"sources": ""}, "sources is empty"),
   ({"checked_at": ""}, "checked_at is empty"),

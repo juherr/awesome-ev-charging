@@ -175,7 +175,7 @@ README blocks, `data/resources.json` and `data/project-facts.json`, offline and 
 | `categories` | `Main > Sub` labels of `CATEGORY_TREE`, separated by `\|` |
 | `description` | The README text, written as the [editorial policy](#how-descriptions-are-written) asks. Inline Markdown links are allowed |
 | `source_model` | `open_source`, `source_available` (public code without an OSI-approved licence) or `closed_source` |
-| `code_license`, `data_license` | An SPDX identifier from the lists in `resources.py`, or `proprietary` when the terms restrict reuse. Add a missing identifier there, after checking it on [spdx.org](https://spdx.org/licenses/) |
+| `code_license`, `data_license` | An SPDX identifier from the lists in `resources.py`, or `proprietary` when the terms were read and restrict use, modification or redistribution. Add a missing identifier there, after checking it on [spdx.org](https://spdx.org/licenses/) |
 | `pricing`, `pricing_url` | `free`, `freemium` (a lasting free plan, and a paid one) or `paid` (quote-only and trial-only included), for the listed use, and the page that says so |
 | `deployment` | `hosted`, `self_hosted`, `local`; several are separated by `\|` |
 | `status` | `active` or `discontinued`. A discontinued row leaves the README and stays in the file |
@@ -191,18 +191,28 @@ listing. Such a row leaves `repo` empty and cites the repository in `sources`.
 A row has one price for all its `deployment` values. When the hosted edition has another
 price than the one you host yourself, do not mix them: give the hosted service its own
 row, if it is in scope by itself, and keep only the other `deployment` values on the
-first row. A `project` row describes the published code, so an enterprise edition or a
-commercial licence sold beside it goes in no column. A time-limited trial is not a free
-edition.
+first row. A time-limited trial is not a free edition.
+
+A `project` row describes what the repository publishes, and nothing sold beside it: not
+an enterprise edition, a commercial licence, the API that the repository documents, or
+the full dataset of which it holds a sample. Those facts go in no column of the row.
 
 A `project` row is not an entry. It adds verified facts to a repository that the
 generated listing already has: fill `repo`, the facts, `sources` and `checked_at`, and
 leave `name`, `url`, `categories`, `description` and `status` empty. Use it when GitHub
 does not detect the licence, or to record a price or a deployment. Read the licence
 file: a public repository is not evidence of an open-source licence. When the code is
-under a choice of licences, record one of them. When its licence has no SPDX identifier,
-fill `source_model` and leave `code_license` empty, or use `proprietary` if the terms
-forbid reuse.
+under a choice of licences, record one of them.
+
+A custom licence has no SPDX identifier. Read what it allows:
+
+| The terms | `source_model` | `code_license` |
+| --- | --- | --- |
+| Allow use, modification and redistribution, with conditions of their own (`codetics-software/ev-server-lite`: a mandatory attribution) | `source_available` | Empty |
+| Forbid or restrict one of the three (`robeertm/ev-charge-tracker`: no modification, no redistribution) | `source_available` | `proprietary` |
+
+So `source_available` with an empty `code_license` means custom terms, to be read in
+`sources`. It does not say that they are restrictive.
 
 **The 💲 marker** is derived from `pricing` (`freemium` or `paid`), so never type it in a
 description. It is about the listed resource, not its vendor: free software with a paid

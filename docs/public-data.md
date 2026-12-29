@@ -227,7 +227,7 @@ date: none exists for it, so none is invented.
 | `links` | array | The `{text, url}` links of the description, in order, and without their position (see below) |
 | `categories` | non-empty array | `{main, sub}` facets, with the labels of `projects.json` |
 | `source_model` | `open_source`, `source_available`, `closed_source` or null | Whether the code is published, and under which kind of licence |
-| `code_license`, `data_license` | string or null | An SPDX identifier, or `proprietary` when the terms restrict reuse |
+| `code_license`, `data_license` | string or null | An SPDX identifier, or `proprietary` when the terms restrict use, modification or redistribution. `null` with `source_model: "source_available"` means custom terms without an identifier, not restrictive ones |
 | `pricing` | `free`, `freemium`, `paid` or null | The price of the listed use. `paid` includes quote-only offers and offers with only a trial |
 | `pricing_url` | string or null | The page that states it |
 | `deployment` | non-empty array or null | `hosted`, `self_hosted`, `local` |

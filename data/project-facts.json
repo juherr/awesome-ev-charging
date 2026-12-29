@@ -102,22 +102,6 @@
     },
     {
       "checked_at": "2026-12-29",
-      "code_license": null,
-      "data_license": null,
-      "deployment": [
-        "hosted"
-      ],
-      "docs_url": null,
-      "pricing": "paid",
-      "pricing_url": "https://github.com/chargeprice/chargeprice-api-docs#commercial-access",
-      "project_id": "chargeprice/chargeprice-api-docs",
-      "source_model": null,
-      "sources": [
-        "https://github.com/chargeprice/chargeprice-api-docs#readme"
-      ]
-    },
-    {
-      "checked_at": "2026-12-29",
       "code_license": "Apache-2.0",
       "data_license": null,
       "deployment": null,
@@ -885,8 +869,8 @@
       "data_license": "proprietary",
       "deployment": null,
       "docs_url": null,
-      "pricing": "paid",
-      "pricing_url": "https://github.com/vbalagovic/cars-dataset#pricing",
+      "pricing": null,
+      "pricing_url": null,
       "project_id": "vbalagovic/cars-dataset",
       "source_model": null,
       "sources": [

@@ -60,7 +60,8 @@ OTHER_LICENSES = {
   "CDLA-Permissive-2.0", "OGL-UK-3.0", "PDDL-1.0", "PolyForm-Noncommercial-1.0.0",
   "SSPL-1.0", "etalab-2.0",
 }
-# Not a licence but a sentinel: the terms were read, and they restrict reuse.
+# Not a licence but a sentinel: the terms were read, and they restrict use, modification
+# or redistribution. A custom licence that allows all three has no identifier: leave empty.
 PROPRIETARY = "proprietary"
 LICENSES = OSI_LICENSES | OTHER_LICENSES | {PROPRIETARY}
 
