@@ -46,6 +46,12 @@ test('keeps unknown apart, and shows an unknown option of the address', async ({
   await page.goto('csms/?ocpp=9.9');
   await expect(page.getByLabel('OCPP version')).toHaveValue('9.9');
   await expect(page.locator(rows)).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Reset' }).click();
+  await expectQuery(page, '');
+  await expect(page.getByLabel('OCPP version')).toHaveValue('');
+  await expect(page.getByLabel('OCPP version').locator('option', { hasText: '9.9' })).toHaveCount(0);
+  await expect(page.locator(rows)).toHaveCount(csmsProducts.length);
 });
 
 test('follows Back to an older address of the same page', async ({ page }) => {

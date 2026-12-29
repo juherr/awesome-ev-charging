@@ -39,8 +39,9 @@ redistribute.
 
 `Product` links to the vendor's site (or its repository), `Company` to its OCA
 participant page. 💲 after a product marks one whose vendor publishes a price list
-or sells it on quote. A product without it is not guaranteed to be free: its price
-is usually just unverified. `API` is `Y` when a reliable source documents an API, linked
+or sells it on quote. It says nothing about the licence, and a product without it is
+not necessarily free or non-commercial: its price is usually just unverified, and a
+source-available licence can require payment for some uses. `API` is `Y` when a reliable source documents an API, linked
 when that documentation is public and unlinked when it sits behind a login.
 
 <!-- BEGIN GENERATED CSMS -->

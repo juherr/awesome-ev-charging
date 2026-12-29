@@ -1,4 +1,8 @@
 ---
+/**
+ * The 💲 marker in words. It says "Paid offer", not "Commercial": it reports a verified
+ * price, and an entry without it may well be commercial or restricted by its licence.
+ */
 interface Props {
   /** The caller's rule: `isCommercial` of lib/facts.ts, or `isSold` of lib/csms.ts. */
   commercial: boolean;
@@ -10,7 +14,7 @@ const { commercial } = Astro.props;
 {
   commercial && (
     <span class="badge badge-commercial">
-      <span aria-hidden="true">💲</span> Commercial
+      <span aria-hidden="true">💲</span> Paid offer
     </span>
   )
 }

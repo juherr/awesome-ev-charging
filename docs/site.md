@@ -31,7 +31,7 @@ notice says so. A small script filters, sorts and keeps the URL query parameters
 product deployed both ways answers to each model, OCPI is a checkbox because it is only ever
 attested or unknown, and the badge follows the CSMS `pricing` vocabulary (`isSold`).
 
-The curated facts, their filters and the rule of the 💲 **Commercial** badge are in
+The curated facts, their filters and the rule of the 💲 **Paid offer** badge are in
 `site/src/lib/facts.ts`, shared by both pages. The badge is derived from `pricing`, never
 stored. A project without a record is `unknown` in the three filters, which is not `free`.
 A project page shows the licence detected by the host and the curated one side by side,
