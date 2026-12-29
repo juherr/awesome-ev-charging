@@ -26,6 +26,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import requests
 
+import pages
 import pipeline
 
 # --- Configuration ------------------------------------------------------------
@@ -451,6 +452,21 @@ def _text(value):
   return text
 
 
+def _text_links(line):
+  """`_text` for a line that holds `<url>` links, which must stay links.
+
+  An issue URL becomes a code span instead: a link would reference that issue.
+  """
+  out = []
+  for part in re.split(r"(<https?://[^>\s]+>)", line):
+    if part.startswith("<http"):
+      out.append(f"`{part[1:-1]}`" if _ISSUE_URL_RE.search(part) else part)
+    else:
+      # `_text` trims, and the spaces around a link belong to the line.
+      out.append(re.sub(r"\S(?:.*\S)?", lambda m: _text(m[0]), part))
+  return "".join(out)
+
+
 def _code(line):
   """A source line as a code span, its list marker dropped, link syntax kept."""
   line = re.sub(r"^(?:[-*+]|\d+\.)\s+", "", line)
@@ -482,10 +498,15 @@ def _section(title, lines):
 
 
 HAND_LISTED_SECTION = "Hand-listed repositories to check"
+PAGES_SECTION = "Cited pages to check"
 
 
-def render_report(results, source_names, failures, hand_listed=()):
-  """The Markdown review report: deterministic, so identical inputs give identical bytes."""
+def render_report(results, source_names, failures, hand_listed=(), page_lines=None):
+  """The Markdown review report: deterministic, so identical inputs give identical bytes.
+
+  `page_lines` comes from `pages.run`; None means that the pages were not checked,
+  and leaves the section out.
+  """
   by = {s: [r for r in results if r.status == s] for s in STATUSES}
   out = ["# Discovery report", "",
          "Candidates linked by external lists, compared with the catalogue.",
@@ -499,6 +520,8 @@ def render_report(results, source_names, failures, hand_listed=()):
   out.append("")
   out += _section("Failed sources", [f"- `{n}`: {failures[n]}" for n in sorted(failures)])
   out += _section(HAND_LISTED_SECTION, [f"- {name}: {problem}" for name, problem in hand_listed])
+  if page_lines is not None:
+    out += _section(PAGES_SECTION, [_text_links(line) for line in page_lines])
   out += ["## New", "", "### GitHub repositories", ""]
   out += [line for r in by["new"] if r.kind == "repo" for line in _new_repo(r)] or ["None.", ""]
   out += ["### Other URLs", ""]
@@ -521,7 +544,7 @@ def render_report(results, source_names, failures, hand_listed=()):
 ISSUE_MARKER = "<!-- discovery-report -->"
 ISSUE_BODY_LIMIT = 65536  # GitHub's maximum issue body length, in characters
 # Kept, in this order, when the whole report does not fit in the issue body.
-ISSUE_SECTIONS = ("Summary", HAND_LISTED_SECTION, "New", "Changed", "Unavailable")
+ISSUE_SECTIONS = ("Summary", HAND_LISTED_SECTION, PAGES_SECTION, "New", "Changed", "Unavailable")
 
 
 def _report_sections(report):
@@ -588,7 +611,7 @@ def _source_repos(sources, headers):
   return names
 
 
-def run(sources, tracked, headers):
+def run(sources, tracked, headers, page_lines=None):
   """Fetch, resolve and classify; return `(report, whether any source was read)`."""
   texts, failures = fetch_sources(sources, headers)
   repos, urls = collect_candidates(texts)
@@ -603,7 +626,8 @@ def run(sources, tracked, headers):
                     for n in related})
     results = classify(repos, urls, lookups, tracked, source_repos)
   hand_listed = check_hand_listed(tracked.hand_listed, lookups)
-  return render_report(results, [s.name for s in sources], failures, hand_listed), bool(texts)
+  return render_report(results, [s.name for s in sources], failures, hand_listed,
+                       page_lines), bool(texts)
 
 
 def main(argv=None):
@@ -619,6 +643,8 @@ def main(argv=None):
   parser.add_argument("--token", help="GitHub token")
   parser.add_argument("--issue-body", help="also write the rolling issue's body here")
   parser.add_argument("--workflow-url", help="the workflow whose runs' artifacts hold the full report")
+  parser.add_argument("--check-pages", action="store_true",
+                      help="also report the pages the curated CSVs cite that are gone or moved")
   args = parser.parse_args(argv)
   if bool(args.issue_body) != bool(args.workflow_url):
     parser.error("--issue-body and --workflow-url go together")
@@ -628,7 +654,8 @@ def main(argv=None):
   except ConfigError as e:
     print(f"error: {e}", file=sys.stderr)
     return 2
-  report, read = run(sources, tracked, pipeline.auth_headers(args.token))
+  page_lines = pages.run() if args.check_pages else None
+  report, read = run(sources, tracked, pipeline.auth_headers(args.token), page_lines)
   os.makedirs(os.path.dirname(args.report) or ".", exist_ok=True)
   with open(args.report, "w", encoding="utf-8", newline="") as f:
     f.write(report)

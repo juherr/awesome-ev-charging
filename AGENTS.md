@@ -88,6 +88,7 @@ file below; what each covers in detail is in
   and the README blocks being a fresh render of it.
 - `tests/test_discovery.py` — `discovery.py` and the committed
   `discovery-sources.toml`, HTTP stubbed, no network.
+- `tests/test_pages.py` — `pages.py`, HTTP stubbed, no network.
 - `tests/test_vendored_assets.py` — pins every vendored file with
   `tests/vendored_assets.sha256`; after a deliberate change, update the
   inventory and run `python tests/vendored_manifest.py --write`, never
@@ -184,7 +185,9 @@ cache, the README fetch and the README scan. It reads the lists configured in
 no code change), compares what they link with the catalogue, and writes a
 deterministic review report with one status per candidate: `new`, `changed`,
 `unavailable`, `excluded` or `existing`. It also reports each
-`HAND_LISTED_REPOS` name that was renamed or deleted. **It never writes curated data**:
+`HAND_LISTED_REPOS` name that was renamed or deleted. With `--check-pages`,
+`pages.py` also reports the pages the curated CSVs cite that are gone or moved.
+**It never writes curated data**:
 acting on the report goes through the usual workflows (`add-project`, ...).
 `.github/workflows/discovery.yml` runs it weekly, publishes the report as an
 artifact and keeps one rolling issue labelled `discovery-report`, edited only

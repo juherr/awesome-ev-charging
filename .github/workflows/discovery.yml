@@ -6,7 +6,8 @@ name: Weekly discovery report
 # artifact, and one rolling issue labelled `discovery-report`. Nothing is
 # committed and no PR is opened. The issue is created once, then its body is
 # edited only when the report changed; it is never commented, closed or
-# reopened. The body holds nothing run-specific, and mentions or issue
+# reopened. With --check-pages, the report also names the pages the curated CSVs
+# cite that are gone or moved. The body holds nothing run-specific, and mentions or issue
 # references in external metadata are neutralised, so the bot pings no one.
 #
 # Auth: the built-in token. It reads public data from the GitHub API (the
@@ -52,6 +53,7 @@ jobs:
         run: |
           mise exec -- python discovery.py \
             --sources discovery-sources.toml \
+            --check-pages \
             --report "$RUNNER_TEMP/discovery-report.md" \
             --issue-body "$RUNNER_TEMP/discovery-issue.md" \
             --workflow-url "$WORKFLOW_URL" \
