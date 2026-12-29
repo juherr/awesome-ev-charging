@@ -78,6 +78,9 @@ function eachToken(tokens: Token[], visit: (t: Token) => void): void {
   }
 }
 
+/** One HTML comment and nothing after it. */
+const COMMENT = /^\s*<!--(?:(?!-->)[\s\S])*-->\s*$/;
+
 /** Render the README section `## <name>` (its heading excluded) to HTML. */
 export function renderReadmeSection(markdown: string, name: string): RenderedSection {
   const tokens = new Lexer({ gfm: true }).lex(markdown);
@@ -128,8 +131,9 @@ export function renderReadmeSection(markdown: string, name: string): RenderedSec
   };
   renderer.image = (token: Tokens.Image) => (linkable(token.href) ? defaultImage(token) : escapeHtml(token.text));
   // Raw HTML, block or inline, renders as text: marked passes it through
-  // untouched, attributes and all, and the rendered sections carry none.
-  renderer.html = ({ text }: Tokens.HTML | Tokens.Tag) => escapeHtml(text);
+  // untouched, attributes and all, and the rendered sections carry none. A lone
+  // comment, such as a `GENERATED` marker, is dropped: GitHub hides it too.
+  renderer.html = ({ text }: Tokens.HTML | Tokens.Tag) => (COMMENT.test(text) ? '' : escapeHtml(text));
 
   const html = new Parser({ gfm: true, renderer }).parse(section);
   return { html, githubUrl: `${README_URL}#${ids.get(tokens[start])}`, headings };
