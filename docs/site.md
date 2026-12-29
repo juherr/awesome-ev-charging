@@ -16,6 +16,7 @@ Pages:
 | `/projects/<owner>/<name>/` | one page per project, `id` lowercased, with its record of `project-facts.json` |
 | `/resources/` | `resources.json`: what the README lists outside the project listing, discontinued ones left out |
 | `/csms/` | `csms.json` |
+| `/data/` | the manifest and git: the JSON files, their schemas, versions and dates |
 | `/specifications/` | `README.md` section `## Specifications` |
 | `/regulations/` | `README.md` section `## Regulation & Standards Bodies` |
 
@@ -55,6 +56,11 @@ The build reads the export from a data directory, `AEC_DATA_DIR`, by default
 or invalid file stops the build with the loader's message. So does a record of
 `project-facts.json` that is repeated or whose project is not in `projects.json`: the row
 of `resources.csv` follows a renamed or removed project.
+
+The footer and `/data/` say when each payload last changed: the date of the last commit
+that touched the file, asked of git at build time (`site/src/lib/dates.ts`), because the
+export carries no date. It needs the full history, which `pages.yml` fetches. In a shallow
+clone, as in `site.yml`, or when the file has uncommitted changes, the date is unknown.
 
 The editorial pages render `README.md` at build time. Its relative links to
 vendored files (`ocpp/…`, `img/…`, `csms.md`, …) are rewritten to the file on
