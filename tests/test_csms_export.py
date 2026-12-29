@@ -42,7 +42,8 @@ def only(certs=(), vendors=(), claims=None):
 
 EXPORTED_FIELDS = {
   "id", "name", "company", "oca_company_url", "website", "repo", "repo_url",
-  "source_available", "ocpp_versions", "certificates", "features_certified",
+  "source_available", "source_model", "pricing_model", "deployment_models",
+  "ocpp_versions", "certificates", "features_certified",
   "features_documented", "ocpi", "iso15118", "eichrecht", "api", "api_docs",
   "pricing", "pricing_url", "changelog", "hq_country", "hq_city",
   "company_founded", "first_release", "latest_version", "latest_version_date",
@@ -180,6 +181,72 @@ def test_free_text_columns_are_copied():
     "hq_country": "France", "hq_city": "Paris", "company_founded": "2019",
     "first_release": "2020", "latest_version": "3.1", "latest_version_date": "2026-01-01",
     "license": "BUSL-1.1", "deployment": "saas", "status": "active", "notes": "A note."}
+
+
+@pytest.mark.parametrize("pricing, model", [
+  ("Free (self-hosted)", "free_self_hosted"), ("Price list", "sold"), ("On request", "sold"),
+  ("Published", None), ("", None)])
+def test_a_price_is_exported_in_comparable_words(pricing, model):
+  record = only(vendors=[vendor(slug="x", product="X", company="C", pricing=pricing)])
+  assert record["pricing_model"] == model
+  assert record["pricing"] == (pricing or None)
+
+
+def test_a_free_edition_of_a_hosted_product_does_not_claim_the_whole_offer_is_free():
+  record = only(vendors=[vendor(slug="x", product="X", company="C", deployment="both",
+                                pricing="Free (self-hosted)")])
+  assert record["deployment_models"] == ["hosted", "self_hosted"]
+  assert record["pricing_model"] == "free_self_hosted"
+
+
+def test_a_known_paid_offer_wins_over_a_free_self_hosted_edition():
+  """The CSV rule: such a product takes the value of its paid offer, and the marker."""
+  entry = vendor(slug="x", product="X", company="C", deployment="both",
+                 source_available="Y", license="MIT", pricing="Price list")
+  record = only(vendors=[entry])
+  assert (record["source_model"], record["pricing_model"]) == ("open_source", "sold")
+  assert csms.is_commercial(entry)
+
+
+def test_an_or_later_licence_cites_its_grant():
+  """The GPL text alone never says that later versions apply."""
+  rows = [row for row in csms.read_csv(os.path.join(ROOT, csms.VENDORS_PATH))
+          if row["license"].endswith("-or-later")]
+  assert rows
+  for row in rows:
+    files = [source for source in row["sources"].split() if "/blob/" in source]
+    assert len(files) >= 2, f"{row['slug']}: cite the notice beside the licence file"
+
+
+def test_every_price_of_the_vocabulary_has_a_model():
+  assert set(csms.PRICING_MODELS) == set(csms.PRICING_VOCAB)
+
+
+@pytest.mark.parametrize("deployment, models", [
+  ("saas", ["hosted"]), ("self-hosted", ["self_hosted"]),
+  ("both", ["hosted", "self_hosted"]), ("", None)])
+def test_a_deployment_is_exported_in_the_words_of_the_resources(deployment, models):
+  record = only(vendors=[vendor(slug="x", product="X", company="C", deployment=deployment)])
+  assert record["deployment_models"] == models
+
+
+@pytest.mark.parametrize("license_, available, model", [
+  ("MIT", "Y", "open_source"), ("BUSL-1.1", "Y", "source_available"),
+  ("CC-BY-NC-4.0", "Y", "source_available"),
+  ("", "Y", None),      # public code whose licence nobody recorded
+  ("MIT", "", None),    # a licence without public code to apply to
+  ("", "", None)])      # never closed_source
+def test_the_licence_of_public_code_decides_the_source_model(license_, available, model):
+  record = only(vendors=[vendor(slug="x", product="X", company="C", license=license_,
+                                source_available=available)])
+  assert record["source_model"] == model
+
+
+@pytest.mark.parametrize("field, value", [
+  ("pricing", "Free"), ("deployment", "on-premise"), ("license", "GPLv3")])
+def test_a_value_outside_the_vocabulary_fails_the_export(field, value):
+  with pytest.raises(SystemExit, match=f"x: {field} is '{value}'"):
+    export(vendors=[vendor(slug="x", product="X", company="C", **{field: value})])
 
 
 def test_the_markdown_pipe_escape_does_not_reach_the_json():

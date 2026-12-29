@@ -66,6 +66,10 @@ export interface CsmsProduct {
   repo: string | null;
   repo_url: string | null;
   source_available: true | null;
+  source_model: Exclude<SourceModel, 'closed_source'> | null;
+  /** `sold`: a paid offer exists. `free_self_hosted` is about that edition: other offers are unknown. */
+  pricing_model: 'free_self_hosted' | 'sold' | null;
+  deployment_models: Exclude<Deployment, 'local'>[] | null;
   ocpp_versions: string[] | null;
   certificates: CsmsCertificate[];
   features_certified: string[];

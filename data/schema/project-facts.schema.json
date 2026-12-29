@@ -7,7 +7,7 @@
   "additionalProperties": false,
   "required": ["schema_version", "project_facts"],
   "properties": {
-    "schema_version": {"const": "1.0"},
+    "schema_version": {"const": "1.1"},
     "project_facts": {"type": "array", "items": {"$ref": "#/$defs/facts"}}
   },
   "$defs": {

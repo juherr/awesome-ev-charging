@@ -80,7 +80,7 @@ def test_the_payload_has_a_fixed_shape_and_formatting(tmp_path):
     payload = json.loads(raw)
     assert raw == json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
     assert "⚡" in raw  # ensure_ascii=False: UTF-8, not \u escapes
-    assert payload["schema_version"] == "1.0"
+    assert payload["schema_version"] == "1.1"
     assert [p["id"] for p in payload["projects"]] == ["acme/a", "zeta/b"]
     assert payload["projects"][1]["full_name"] == "Zeta/b"
 
@@ -237,7 +237,7 @@ def test_render_records_the_projects_payload_in_the_manifest(tmp_path):
     data = out / "data"
     manifest_raw = (data / "manifest.json").read_text(encoding="utf-8")
     manifest = json.loads(manifest_raw)
-    assert manifest["schema_version"] == "1.0"
+    assert manifest["schema_version"] == "1.1"
     entry = manifest["payloads"]["projects"]
     assert entry["file"] == "projects.json"
     assert entry["records"] == 2

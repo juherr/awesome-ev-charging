@@ -90,7 +90,7 @@ Do not "complete" the data by turning `null` into `false`.
 ## `projects.json`
 
 ```json
-{"schema_version": "1.0", "projects": [ … ]}
+{"schema_version": "1.1", "projects": [ … ]}
 ```
 
 One record per repository, sorted by `id`.
@@ -136,7 +136,7 @@ the listing.
 ## `csms.json`
 
 ```json
-{"schema_version": "1.0", "products": [ … ]}
+{"schema_version": "1.1", "products": [ … ]}
 ```
 
 One record per product, sorted by `id`.
@@ -149,6 +149,9 @@ One record per product, sorted by `id`.
 | `website` | string or null | The product's or the vendor's site (a company-level row in `csms.csv` fills it for every product of that company) |
 | `repo`, `repo_url` | string or null | The curated GitHub `owner/name` and its URL |
 | `source_available` | `true` or null | A public repository was found. `null` is unverified |
+| `source_model` | `open_source`, `source_available` or null | Decided by `license`, for public code only: `open_source` needs an OSI-approved licence. `null` when the licence is unknown, never `closed_source` |
+| `pricing_model` | `free_self_hosted`, `sold` or null | What `pricing` is evidence of (see below). `free_self_hosted` does not mean that no paid offer exists |
+| `deployment_models` | non-empty array or null | `deployment` in the words of `resources.json`: `hosted`, `self_hosted` |
 | `ocpp_versions` | non-empty array or null | Certified versions plus the versions the vendor claims (`ocpp_claimed`). Not a certification list: read `certificates` for that |
 | `certificates` | array | Every OCA certificate: `number`, `ocpp_version`, the raw `type` (e.g. `Core + S + C`), `software_version`, registration `date`, `url` |
 | `features_certified` | array | Features an OCA certificate proves, derived from the certificate types |
@@ -166,6 +169,30 @@ link: render it as text, or as a link to `https://github.com/<login>` if you
 want one, never as a URL on its own. Treat any other value without a scheme
 the same way.
 
+### Comparing a product with a resource
+
+`pricing` and `deployment` keep the words of `csms.csv`. `source_model`, `pricing_model`
+and `deployment_models` state the same facts in the words of `resources.json` and
+`project-facts.json`, so that one filter can cover the three files:
+
+| `csms.csv` | Export |
+| --- | --- |
+| `deployment`: `saas`, `self-hosted`, `both` | `deployment_models`: `["hosted"]`, `["self_hosted"]`, `["hosted", "self_hosted"]` |
+| `pricing`: `Free (self-hosted)` | `pricing_model`: `free_self_hosted` |
+| `pricing`: `Price list`, `On request` | `pricing_model`: `sold` |
+| `pricing`: `Published` | `pricing_model`: `null` |
+
+Both `pricing_model` values exist in this file only, because each states less than a word of
+`resources.json`:
+
+- `sold` is evidence of a paid offer, whether or not a free edition exists beside it. It
+  stands for `freemium` or `paid`.
+- `free_self_hosted` is about one edition: the one you host yourself costs nothing. Whether
+  a hosted or commercial offer exists beside it is unknown, so do not read it as `free`.
+
+A product with both a free edition and a known paid offer is `sold`. `license` is an SPDX identifier
+from the lists of `resources.py`, like `code_license`.
+
 ### Certified versus documented features
 
 The two lists are two kinds of evidence and are never merged. A feature may
@@ -182,7 +209,7 @@ Both use the controlled vocabulary of `FEATURE_VOCAB` in `csms.py`.
 ## `resources.json`
 
 ```json
-{"schema_version": "1.0", "resources": [ … ]}
+{"schema_version": "1.1", "resources": [ … ]}
 ```
 
 One record per resource, sorted by `id`. A resource has no star count and no activity
@@ -218,7 +245,7 @@ holds the description with its links in place.
 ## `project-facts.json`
 
 ```json
-{"schema_version": "1.0", "project_facts": [ … ]}
+{"schema_version": "1.1", "project_facts": [ … ]}
 ```
 
 One record per project with curated facts, sorted by `project_id`. Join it to
@@ -232,9 +259,8 @@ The fields are `docs_url`, `source_model`, `code_license`, `data_license`, `pric
 `license` of `projects.json`, which is what GitHub detects.
 
 **The 💲 of the Markdown is not a field.** Derive it: a resource or a project is
-commercial when `pricing` is `freemium` or `paid`; a CSMS product, whose `pricing` has
-its own vocabulary, when it is `Price list` or `On request`. Its absence does not mean
-free.
+commercial when `pricing` is `freemium` or `paid`; a CSMS product, when
+`pricing_model` is `sold`. Its absence does not mean free.
 
 ## Determinism
 
@@ -253,7 +279,7 @@ A diff of `data/` between two commits therefore shows only real changes.
 
 ```json
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "payloads": {
     "csms": {
       "file": "csms.json",
@@ -280,11 +306,13 @@ A diff of `data/` between two commits therefore shows only real changes.
 `schema_version` follows `MAJOR.MINOR`, and every payload and the manifest
 share it.
 
-- A new optional field is a **minor** bump (`1.1`).
+- A new optional field is a **minor** bump (`1.1` to `1.2`).
 - Removing or renaming a field, changing its type, or changing what a value
   means is a **major** bump (`2.0`).
 - A new `kind` in `resources.json` does not bump it: keep a default for a value you do not
   know.
+
+`1.1` added `source_model`, `pricing_model` and `deployment_models` to `csms.json`.
 
 The schema files live next to the data and change in the same commit. The
 schemas are strict (`additionalProperties: false`, `schema_version` pinned to
