@@ -13,7 +13,7 @@
     "project_facts": {
       "file": "project-facts.json",
       "inputs": {
-        "site/fixtures/resources.csv": "8e2039fc64c32cd1ced4814902ee35b2664511f00de42f47a6cdbce5992ed4ca"
+        "site/fixtures/resources.csv": "851ee8c93971bc1a0b1da184dee254f2b58ce7fee2809e7a6ac2f0ccd58a7c8a"
       },
       "records": 2,
       "sha256": "a8768a76e0d25d97eaef606beb61b5f58f22eccb60d756220703bf8c2938fb1d"
@@ -29,10 +29,10 @@
     "resources": {
       "file": "resources.json",
       "inputs": {
-        "site/fixtures/resources.csv": "8e2039fc64c32cd1ced4814902ee35b2664511f00de42f47a6cdbce5992ed4ca"
+        "site/fixtures/resources.csv": "851ee8c93971bc1a0b1da184dee254f2b58ce7fee2809e7a6ac2f0ccd58a7c8a"
       },
-      "records": 5,
-      "sha256": "d442d2ae754862ba0aa3cf09df6a7c56dc30c913c61ad444b0f8b140baf21719"
+      "records": 6,
+      "sha256": "3d7130bbf66ebe640712e41d3ad213b3eef54d465094e8ed19b8870beeb694e4"
     }
   },
   "schema_version": "1.0"

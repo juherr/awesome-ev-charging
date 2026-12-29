@@ -143,6 +143,35 @@
       ],
       "status": "active",
       "url": "https://github.com/open-charge-example/dataset"
+    },
+    {
+      "categories": [
+        {
+          "main": "OCPI",
+          "sub": "Misc"
+        }
+      ],
+      "checked_at": "2026-12-28",
+      "code_license": null,
+      "data_license": null,
+      "deployment": [
+        "hosted"
+      ],
+      "description": "Roaming hub whose price nobody has checked",
+      "docs_url": null,
+      "id": "roam-example-hub",
+      "kind": "roaming_hub",
+      "links": [],
+      "name": "Roam Example Hub",
+      "pricing": null,
+      "pricing_url": null,
+      "repo": null,
+      "source_model": null,
+      "sources": [
+        "https://evidence.example.com/roam-example-hub"
+      ],
+      "status": "active",
+      "url": "https://hub.example.com"
     }
   ],
   "schema_version": "1.0"

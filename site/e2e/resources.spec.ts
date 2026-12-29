@@ -6,7 +6,7 @@ const cards = 'li[data-id]:visible';
 test('combines filters, hides the empty sections and keeps them on reload', async ({ page }) => {
   await page.goto('resources/');
   await page.getByLabel('Deployment').selectOption('hosted');
-  await expect(page.locator(cards)).toHaveCount(2);
+  await expect(page.locator(cards)).toHaveCount(3);
   await page.getByLabel('Pricing').selectOption('paid');
   await expectQuery(page, '?pricing=paid&deployment=hosted');
   await page.reload();

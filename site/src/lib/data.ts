@@ -94,7 +94,7 @@ export interface CsmsProduct {
 export type Pricing = 'free' | 'freemium' | 'paid';
 export type SourceModel = 'open_source' | 'source_available' | 'closed_source';
 export type Deployment = 'hosted' | 'self_hosted' | 'local';
-export type ResourceKind = 'tool' | 'certification' | 'dataset' | 'api';
+export type ResourceKind = 'tool' | 'certification' | 'dataset' | 'api' | 'roaming_hub';
 
 /** What resources.csv records about a resource or a project, checked by hand. */
 export interface CuratedFacts {

@@ -243,14 +243,16 @@ Roaming relies on ID Registration Offices (IDRO) that assign and publish the ope
 - [Identification Registration Repository](https://alternative-fuels-observatory.ec.europa.eu/markets-and-policy/identification-registration-repository) - The European reference, maintained by the European Alternative Fuels Observatory.
 - [IDRO Directory](https://idro.juherr.dev/) - A global directory aggregating e-mobility identifiers from national and regional IDRO registries.
 
-Roaming platforms (hubs) that interconnect CPOs and eMSPs, by founding year:
+Roaming platforms (hubs) that interconnect CPOs and eMSPs:
 
-- 🇩🇪 [Hubject](https://hubject.com/) (2012)
-- 🇫🇷 [Gireve](https://gireve.com/) (2013)
-- 🇨🇦 [ChargeHub Passport Hub](https://chargehub.com/en/ev-business-solutions/passport-ev-roaming-hub) (2013)
-- 🇩🇪 [e-clearing.net](https://www.e-clearing.net/) (2014)
-- 🇩🇪 [eNAPI](https://enapi.com/) (2024)
-- 🇫🇷 [CO-OP ev](https://www.co-opev.com/) (2026)
+<!-- BEGIN GENERATED RESOURCES: roaming_hub -->
+- [ChargeHub Passport Hub](https://chargehub.com/en/ev-business-solutions/passport-ev-roaming-hub) 💲 - Roaming hub for North America, founded in Canada in 2013, over OCPI. No upfront integration cost; the hub adds a roaming fee to each session.
+- [CO-OP ev](https://www.co-opev.com/) 💲 - Roaming hub founded in France in 2026 on a cooperative model: it charges fees and returns part of the profit to its members. Its site states neither the amounts nor the protocols.
+- [e-clearing.net](https://www.e-clearing.net/) 💲 - Roaming hub founded in Germany in 2014, over OCPI and OCHP. Public price list with an onboarding fee, a maintenance fee and, for some roles, a fee per transaction.
+- [eNAPI](https://enapi.com/) - Roaming hub founded in Germany in 2024, over OCPI 2.1.1, 2.2.1 and 2.3.0; the CPO and the eMSP sign their agreements with each other. The connection is free, and the vendor plans to earn from optional services such as financial clearing.
+- [Gireve](https://gireve.com/) 💲 - Roaming hub founded in France in 2013, over eMIP, which it develops, and OCPI 2.1.1 and 2.2.1. Sold by subscription, with fees set in an order form and no public price list.
+- [Hubject](https://hubject.com/) 💲 - Roaming hub founded in Germany in 2012, which runs the intercharge network and develops OICP. Connecting a CPO has a setup fee and a monthly fee; the plans for an eMSP are not priced publicly.
+<!-- END GENERATED RESOURCES: roaming_hub -->
 
 ### OICP (Open InterCharge Protocol)
 
@@ -1016,6 +1018,6 @@ The list targets developers: open-source projects, tools, libraries, protocol im
 
 The easiest way to contribute is to [open an issue](https://github.com/juherr/awesome-ev-charging/issues/new/choose) using the "Add a link" template.
 
-You can also submit a pull request. Note that the project listing above is **generated** — descriptions and categories are edited in `classifications.csv`, and the hosted tools, programmes, datasets and data APIs in `resources.csv`, not by hand in this file. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full workflow.
+You can also submit a pull request. Note that the project listing above is **generated** — descriptions and categories are edited in `classifications.csv`, and the hosted tools, programmes, datasets, data APIs and roaming hubs in `resources.csv`, not by hand in this file. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full workflow.
 
 To reuse the data rather than the Markdown, the listing and the CSMS catalogue are also published as JSON: see [the public data contract](docs/public-data.md).
