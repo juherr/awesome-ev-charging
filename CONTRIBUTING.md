@@ -182,7 +182,8 @@ README blocks, `data/resources.json` and `data/project-facts.json`, offline and 
 | `sources`, `checked_at` | The pages the facts come from, and the day they were last checked |
 
 `source_model`, `pricing` and the two licences are separate facts: never deduce one
-from another. **An empty cell means unknown**, so leave it empty rather than guess.
+from another. **An empty cell means unknown**, so leave it empty rather than guess. The
+only exception is the `code_license` of a custom licence, described below.
 
 A hosted service and the code behind it are two entries. The Open Charge Map API is a
 row here, and its server, `openchargemap/ocm-system`, stays a project of the generated
