@@ -557,9 +557,21 @@ def test_the_coverage_puts_the_most_linked_candidates_to_review_first():
         "| Source | Candidates | Linked by no other list |", "| --- | --- | --- |",
         "| x | 5 | 1 |", "| y | 5 | 0 |", "| z | 2 | 0 |", "",
         "5 candidates are linked by several lists. Those to review:", "",
-        "- a/three: changed (sources: x, y, z)",
-        "- a/two: new (sources: x, y)",
+        "- [a/three](https://github.com/a/three): changed (sources: x, y, z)",
+        "- [a/two](https://github.com/a/two): new (sources: x, y)",
         "- <https://e.example>: new (sources: y, z)"]
+
+
+def test_the_coverage_ignores_a_failed_source_that_a_result_names():
+    results = [linked("new", "a/one", "failed", "x"), linked("new", "a/two", "failed", "x", "y"),
+               linked("new", "a/three", "failed")]
+    report = discovery.render_report(results, ["x", "y", "failed"], {"failed": "not found"})
+    section = report.split("## Coverage across lists\n\n")[1].split("\n\n## ")[0]
+    assert section.splitlines() == [
+        "| Source | Candidates | Linked by no other list |", "| --- | --- | --- |",
+        "| x | 2 | 1 |", "| y | 1 | 0 |", "",
+        "1 candidates are linked by several lists. Those to review:", "",
+        "- [a/two](https://github.com/a/two): new (sources: x, y)"]
 
 
 def test_one_readable_list_has_no_coverage_to_compare():

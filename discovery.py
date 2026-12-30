@@ -484,10 +484,14 @@ def _field(label, value):
   return f"- {label}: {_text(value)}".rstrip()
 
 
+def _repo_link(r):
+  return f"[{r.name}]({(r.data or {}).get('html_url') or 'https://github.com/' + r.name})"
+
+
 def _new_repo(r):
   data = r.data or {}
   archived = data.get("archived")
-  lines = [f"#### [{r.name}]({data.get('html_url') or 'https://github.com/' + r.name})", "",
+  lines = [f"#### {_repo_link(r)}", "",
            _field("Sources", ", ".join(r.sources)),
            _field("Description", data.get("description")),
            _field("Archived", None if archived is None else ("yes" if archived else "no")),
@@ -509,18 +513,20 @@ def _coverage(results, source_names):
   """How the lists overlap: what each one alone links, and the untracked shared candidates.
 
   A candidate that several lists link is the first one to review. An `existing` one
-  only counts: the catalogue already has it.
+  only counts: the catalogue already has it. Only `source_names`, the lists that were
+  read, count as sources, whatever else a result names.
   """
+  linked = [(r, [s for s in r.sources if s in source_names]) for r in results]
   lines = ["| Source | Candidates | Linked by no other list |", "| --- | --- | --- |"]
   for name in source_names:
-    linked = [r for r in results if name in r.sources]
-    lines.append(f"| {name} | {len(linked)} | {sum(len(r.sources) == 1 for r in linked)} |")
-  shared = [r for r in results if len(r.sources) > 1]
+    counts = [len(sources) for _, sources in linked if name in sources]
+    lines.append(f"| {name} | {len(counts)} | {counts.count(1)} |")
+  shared = [(r, sources) for r, sources in linked if len(sources) > 1]
   lines += ["", f"{len(shared)} candidates are linked by several lists. Those to review:", ""]
-  review = sorted((r for r in shared if r.status not in ("existing", "excluded")),
-                  key=lambda r: (-len(r.sources), STATUSES.index(r.status), r.name.lower()))
-  return lines + ([f"- {f'<{r.name}>' if r.kind == 'url' else r.name}: {r.status} "
-                   f"(sources: {', '.join(r.sources)})" for r in review] or ["None."])
+  review = sorted(((r, sources) for r, sources in shared if r.status not in ("existing", "excluded")),
+                  key=lambda c: (-len(c[1]), STATUSES.index(c[0].status), c[0].name.lower()))
+  return lines + ([f"- {f'<{r.name}>' if r.kind == 'url' else _repo_link(r)}: {r.status} "
+                   f"(sources: {', '.join(sources)})" for r, sources in review] or ["None."])
 
 
 HAND_LISTED_SECTION = "Hand-listed repositories to check"
