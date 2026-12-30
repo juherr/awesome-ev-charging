@@ -137,6 +137,8 @@ ADDITIONAL_REPOS = {
   "enesismail/ocpp-go",
   # Monorepo whose packages/ocpi is a TypeScript OCPI library (#125).
   "OpenConditions/openconditions",
+  # TypeScript OCPI framework with no matching topic (#224).
+  "evpanda-labs/ocpikit-ts",
 }
 # Repositories hosted on Codeberg (Forgejo), as owner/repo. Ingest reads them
 # from Codeberg's API, enrich reads their README there, and they render like any
