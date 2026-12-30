@@ -134,9 +134,15 @@ describe('labels', () => {
 });
 
 describe('isSold', () => {
-  it('follows csms.is_commercial: a price list or a quote, nothing else', () => {
-    const sold = ['Price list', 'On request', 'Published', 'Free (self-hosted)', null].filter((pricing) => isSold({ pricing }));
-    expect(sold).toEqual(['Price list', 'On request']);
+  it('follows csms.is_commercial: only a product known to be sold', () => {
+    const sold = (['sold', 'free_self_hosted', null] as const).filter((pricing_model) => isSold({ pricing_model }));
+    expect(sold).toEqual(['sold']);
+  });
+
+  it('ignores the deployment, so a hosted edition beside a free one is not called paid without evidence', () => {
+    const mixed = { deployment_models: ['hosted', 'self_hosted'] };
+    expect(isSold({ ...mixed, pricing_model: 'free_self_hosted' } as const)).toBe(false);
+    expect(isSold({ ...mixed, pricing_model: 'sold' } as const)).toBe(true);
   });
 });
 

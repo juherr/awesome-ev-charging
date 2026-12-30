@@ -8197,117 +8197,6 @@
       "categories": [
         {
           "main": "OCPP",
-          "sub": "Message inspection"
-        },
-        {
-          "main": "OCPI",
-          "sub": "Misc"
-        }
-      ],
-      "curation": "to_refine",
-      "deprecated": null,
-      "description": "Go SDK for passive OCPP and OCPI traffic capture, with bounded buffering and batched delivery to the EVPanda ingestion API (API key required).",
-      "discovered_via": [
-        "manual"
-      ],
-      "dormant": false,
-      "forks": 0,
-      "full_name": "evpanda-labs/evpanda-go",
-      "host": "github",
-      "id": "evpanda-labs/evpanda-go",
-      "language": "Go",
-      "license": "MIT License",
-      "ocpi_versions": null,
-      "ocpp_versions": null,
-      "primary_category": {
-        "main": "OCPP",
-        "sub": "Message inspection"
-      },
-      "pushed_at": "2026-08-31T07:57:42Z",
-      "stars": 0,
-      "topics": [],
-      "updated_at": "2026-08-31T07:57:12Z",
-      "url": "https://github.com/evpanda-labs/evpanda-go"
-    },
-    {
-      "archived": false,
-      "categories": [
-        {
-          "main": "OCPP",
-          "sub": "Message inspection"
-        },
-        {
-          "main": "OCPI",
-          "sub": "Misc"
-        }
-      ],
-      "curation": "to_refine",
-      "deprecated": null,
-      "description": "Node.js SDK for passive OCPP and OCPI traffic capture, with bounded buffering and batched delivery to the EVPanda ingestion API (API key required).",
-      "discovered_via": [
-        "manual"
-      ],
-      "dormant": false,
-      "forks": 0,
-      "full_name": "evpanda-labs/evpanda-node",
-      "host": "github",
-      "id": "evpanda-labs/evpanda-node",
-      "language": "TypeScript",
-      "license": "MIT License",
-      "ocpi_versions": null,
-      "ocpp_versions": null,
-      "primary_category": {
-        "main": "OCPP",
-        "sub": "Message inspection"
-      },
-      "pushed_at": "2026-08-31T07:57:45Z",
-      "stars": 0,
-      "topics": [],
-      "updated_at": "2026-08-31T07:59:06Z",
-      "url": "https://github.com/evpanda-labs/evpanda-node"
-    },
-    {
-      "archived": false,
-      "categories": [
-        {
-          "main": "OCPP",
-          "sub": "Message inspection"
-        },
-        {
-          "main": "OCPI",
-          "sub": "Misc"
-        }
-      ],
-      "curation": "to_refine",
-      "deprecated": null,
-      "description": "Python SDK for passive OCPP and OCPI traffic capture, with bounded buffering and batched delivery to the EVPanda ingestion API (API key required).",
-      "discovered_via": [
-        "manual"
-      ],
-      "dormant": false,
-      "forks": 0,
-      "full_name": "evpanda-labs/evpanda-py",
-      "host": "github",
-      "id": "evpanda-labs/evpanda-py",
-      "language": "Python",
-      "license": "MIT License",
-      "ocpi_versions": null,
-      "ocpp_versions": null,
-      "primary_category": {
-        "main": "OCPP",
-        "sub": "Message inspection"
-      },
-      "pushed_at": "2026-08-31T07:57:48Z",
-      "stars": 0,
-      "topics": [],
-      "updated_at": "2026-08-31T07:57:49Z",
-      "url": "https://github.com/evpanda-labs/evpanda-py"
-    },
-    {
-      "archived": false,
-      "categories": [
-        {
-          "main": "OCPP",
           "sub": "Server"
         },
         {
@@ -27578,5 +27467,5 @@
       "url": "https://github.com/zzerk/OCPP-J-Server"
     }
   ],
-  "schema_version": "1.0"
+  "schema_version": "1.1"
 }

@@ -5,10 +5,10 @@
       "inputs": {
         "csms-certificates.csv": "da70b284072505ac176581c6f027b2250e3d4dfb3aea133915c44f63a82f614c",
         "csms-features.csv": "b23b86e4b95b28768eff333db386a940ed254843a18a94d5ef6d4ad22452088c",
-        "csms.csv": "e88aafac07eef697cb6d4101287d16bba05d66f76760be1e71576be25e24a23d"
+        "csms.csv": "a40849be4977008bdf551c1e55ea9aa0e89c627ce72734b4264ca0fb612bb5c8"
       },
       "records": 299,
-      "sha256": "8001de5e952f2f49d5942cddf3ebff4cc24b287fdce3058d2f4c5f35a6f81f93"
+      "sha256": "5a50aae8aedf8c98461eefb9b92f1f843a073281104b27a4cfbdf7baae60634c"
     },
     "project_facts": {
       "file": "project-facts.json",
@@ -16,7 +16,7 @@
         "site/fixtures/resources.csv": "851ee8c93971bc1a0b1da184dee254f2b58ce7fee2809e7a6ac2f0ccd58a7c8a"
       },
       "records": 2,
-      "sha256": "a8768a76e0d25d97eaef606beb61b5f58f22eccb60d756220703bf8c2938fb1d"
+      "sha256": "bf39ec12e3b7b9cf9831daef02cd585a842eb98133e0adf64dd158cc53edfe65"
     },
     "projects": {
       "file": "projects.json",
@@ -24,7 +24,7 @@
         "site/fixtures/repos.enriched.csv": "a2167281346ae4b691dbbfa72a2b33d9b95f47e15825fd34074b2e4ec7f3b00e"
       },
       "records": 23,
-      "sha256": "b4354d66ef928af9771ad1cc829237907bfe39647e7126b949d00af8f84241bf"
+      "sha256": "adafba83e4c78d496014855a42bed8d2509e9d8f3156b12383fe94baa8b8a9b3"
     },
     "resources": {
       "file": "resources.json",
@@ -32,8 +32,8 @@
         "site/fixtures/resources.csv": "851ee8c93971bc1a0b1da184dee254f2b58ce7fee2809e7a6ac2f0ccd58a7c8a"
       },
       "records": 6,
-      "sha256": "3d7130bbf66ebe640712e41d3ad213b3eef54d465094e8ed19b8870beeb694e4"
+      "sha256": "fc87ef31038e0cd88b5bce3c2aaacd84688b7312384d09b24c4a4fa13e763cab"
     }
   },
-  "schema_version": "1.0"
+  "schema_version": "1.1"
 }

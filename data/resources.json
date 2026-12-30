@@ -364,14 +364,14 @@
           "sub": "Misc"
         }
       ],
-      "checked_at": "2026-12-29",
+      "checked_at": "2026-12-30",
       "code_license": null,
       "data_license": null,
       "deployment": [
         "hosted"
       ],
       "description": "Hosted roaming hub for CPOs and eMSPs over OCPI 2.2.1 and 2.3.0, with version translation, simulator-based onboarding tests, message validation and CDR reconciliation; contracts, invoices and payments remain between partners. Hub pricing is not published",
-      "docs_url": "https://evpanda.io/product",
+      "docs_url": null,
       "id": "evpanda",
       "kind": "roaming_hub",
       "links": [],
@@ -895,5 +895,5 @@
       "url": "https://veriapi.pro/api/sarj-istasyonu-api"
     }
   ],
-  "schema_version": "1.0"
+  "schema_version": "1.1"
 }

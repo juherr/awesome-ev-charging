@@ -17,6 +17,8 @@ It does:
   link it;
 - look up every repository the README lists by hand, linked by a source or not,
   and report those renamed or deleted;
+- with `--check-pages`, open every page the curated CSVs cite, and report those
+  that are gone or moved (see [Cited pages](#cited-pages));
 - write one report, the same bytes for the same inputs;
 - with `--issue-body` and `--workflow-url`, also write the body of the rolling
   issue (see [Workflow and artifact](#workflow-and-artifact)).
@@ -37,6 +39,7 @@ cache, the README fetch and the README scan. Do not fold it into
 ```bash
 mise run discover   # writes discovery-report.md (git-ignored)
 python discovery.py --sources discovery-sources.toml --report <path> [--token T]
+#   [--check-pages]: also check the pages of the curated CSVs (a few minutes)
 #   [--issue-body <path> --workflow-url <url>]: also write the issue body
 ```
 
@@ -172,6 +175,33 @@ above all from an older report:
 A change of case alone is not reported. A hand-listed repository that a source
 links also gets a status by the rules above, like any other tracked one.
 
+## Cited pages
+
+With `--check-pages`, `pages.py` opens each address of `resources.csv` (`url`,
+`docs_url`, `pricing_url`, `sources`), `csms.csv` (`website`, `api_docs`,
+`pricing_url`, `changelog`, `sources`) and `csms-features.csv` (`source_url`).
+The weekly workflow passes the flag; `mise run discover` does not. Nothing edits
+the CSV files: each finding is a page to read.
+
+| Outcome | When | Where it goes |
+| --- | --- | --- |
+| Gone | 404 or 410, or a host name that does not exist, twice in a row | The report |
+| Moved | A permanent redirect (301, 308) to another address, or any redirect of an inner page to a home page | The report |
+| Uncertain | A refusal (403, 429), a timeout, a TLS or a server error, too many redirects, a redirect to an address that is not http(s) | The job log only |
+
+Many of these sites refuse automated reading, so an uncertain page says nothing.
+It also changes from one week to the next, which would edit the rolling issue for
+no reason. A change of scheme, `www.` or trailing slash is not a move. A site that
+answers 200 with a "not found" text is not detected.
+
+The section also lists the active rows of `resources.csv` whose `checked_at` is
+more than a year old, missing, not a `YYYY-MM-DD` date, or in the future.
+`csms.csv` has no such date.
+
+The check never costs the report: after ten minutes it opens no other page and the
+section says that it is incomplete, and if it fails the section says so. The job log
+gives its duration.
+
 ## Report
 
 The report has no timestamp and sorts everything (statuses in a fixed order,
@@ -182,6 +212,9 @@ bytes and a re-run adds nothing to review. Sections:
   source.
 - **Failed sources**: name and reason.
 - **Hand-listed repositories to check**: name and problem (see above).
+- **Cited pages to check**, with `--check-pages` only: each page that is gone or
+  moved, with the cells that hold it, then the rows of `resources.csv` to
+  read again.
 - **New**: per repository, its canonical link, sources, description, archived
   flag, last push, licence (SPDX id), related tracked projects (tracked
   repositories with the same name under another owner, a possible duplicate)
@@ -209,7 +242,7 @@ to the workflow (each run's `discovery-report` artifact holds the full
 report), then the report. Nothing in it is specific to a run, so an unchanged
 report gives an unchanged body. When the report is longer than GitHub's
 65,536 characters, the body keeps the summary and the `Hand-listed
-repositories to check`, `New`, `Changed` and `Unavailable` sections, whole while they fit, cut on a line boundary
+repositories to check`, `Cited pages to check`, `New`, `Changed` and `Unavailable` sections, whole while they fit, cut on a line boundary
 otherwise, and ends with a line pointing at the workflow's artifacts for the
 full report.
 
@@ -237,6 +270,9 @@ the bot pings no one and links no other issue. The job's token holds
 | Hand-listed, `now <owner/name>` | [Check the destination again](#hand-listed-repositories), then update the README link and `HAND_LISTED_REPOS` to its current name |
 | Hand-listed, `not found` | Replace or remove the README entry, and update `HAND_LISTED_REPOS` |
 | Hand-listed, `lookup failed` | Nothing to do now; check again at the next run |
+| Cited page, `Gone` | Look for the new address or another source. Without one, in `resources.csv` and `csms.csv`, empty the cells it supports, or set `status` to `discontinued` if the resource or the product is gone; in `csms-features.csv`, delete the row, which cannot stay without a source |
+| Cited page, `Moved` | Read the new page. If it still supports the cells, replace the address, and update `checked_at` in `resources.csv` |
+| Row not checked for a year | Read its sources again, then update `checked_at` |
 | Failed source | Check the entry of `discovery-sources.toml`; remove a source that is gone for good |
 
 ## Deviations from issue #120

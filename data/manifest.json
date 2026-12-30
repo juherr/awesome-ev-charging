@@ -5,35 +5,35 @@
       "inputs": {
         "csms-certificates.csv": "da70b284072505ac176581c6f027b2250e3d4dfb3aea133915c44f63a82f614c",
         "csms-features.csv": "b23b86e4b95b28768eff333db386a940ed254843a18a94d5ef6d4ad22452088c",
-        "csms.csv": "e88aafac07eef697cb6d4101287d16bba05d66f76760be1e71576be25e24a23d"
+        "csms.csv": "a40849be4977008bdf551c1e55ea9aa0e89c627ce72734b4264ca0fb612bb5c8"
       },
       "records": 299,
-      "sha256": "8001de5e952f2f49d5942cddf3ebff4cc24b287fdce3058d2f4c5f35a6f81f93"
+      "sha256": "5a50aae8aedf8c98461eefb9b92f1f843a073281104b27a4cfbdf7baae60634c"
     },
     "project_facts": {
       "file": "project-facts.json",
       "inputs": {
-        "resources.csv": "79b69784fe8291210a9478134db4e5fd2b25cd9b5b97bce1de60c86fa240ed5e"
+        "resources.csv": "d6c7f6584a2fdae2f7e4af75577630053477c125576a6e35006b18e26c12a9c9"
       },
-      "records": 28,
-      "sha256": "7fcde5b71b43aed5e6cd7335c2ac229e531a34db99dcf1f610931bf627e135fd"
+      "records": 25,
+      "sha256": "6c64c4f6b7c7853e25907e50b165250a375fb61b2816aef59d219d2203dbdad8"
     },
     "projects": {
       "file": "projects.json",
       "inputs": {
-        "repos.enriched.csv": "b482f3fe933b7d3b4da9d193fc2a2801963c283349e1ea6b87d5ca83309fbae7"
+        "repos.enriched.csv": "aa3873bb2513c847a819688b35c29cbb9dea08c461faabdaa54ecca9c09f9bd1"
       },
-      "records": 654,
-      "sha256": "71631f963388c1bade01d73c32b3f5dfe19a43cb32dc52e08410877f3397e10d"
+      "records": 651,
+      "sha256": "04653a199a2cf9eec0cd7ec1d7918f9eb1d3e56f7f7f29ea451430b2c5b74f2f"
     },
     "resources": {
       "file": "resources.json",
       "inputs": {
-        "resources.csv": "79b69784fe8291210a9478134db4e5fd2b25cd9b5b97bce1de60c86fa240ed5e"
+        "resources.csv": "d6c7f6584a2fdae2f7e4af75577630053477c125576a6e35006b18e26c12a9c9"
       },
       "records": 29,
-      "sha256": "8768a85889744820c0bba4cdf9c93b1667bd065caa4ee0172ba5a6d8f9e640dc"
+      "sha256": "3edcbb04ecc5dd30f5859aba1d25842ff530469aaaa424b3deb8d167292c8d53"
     }
   },
-  "schema_version": "1.0"
+  "schema_version": "1.1"
 }

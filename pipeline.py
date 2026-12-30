@@ -137,10 +137,8 @@ ADDITIONAL_REPOS = {
   "enesismail/ocpp-go",
   # Monorepo whose packages/ocpi is a TypeScript OCPI library (#125).
   "OpenConditions/openconditions",
-  # Passive OCPP/OCPI traffic capture SDKs for EVPanda.
-  "evpanda-labs/evpanda-go",
-  "evpanda-labs/evpanda-node",
-  "evpanda-labs/evpanda-py",
+  # TypeScript OCPI framework with no matching topic (#224).
+  "evpanda-labs/ocpikit-ts",
 }
 # Repositories hosted on Codeberg (Forgejo), as owner/repo. Ingest reads them
 # from Codeberg's API, enrich reads their README there, and they render like any
@@ -313,10 +311,6 @@ SUBCATEGORY_ALIASES = {
 # (pipe-joined) form. Applied at render time, so it survives re-classification
 # and `enrich --refresh`.
 CATEGORY_OVERRIDES = {
-  # Capture SDKs, not protocol implementations; OCPI has no inspection category.
-  "evpanda-labs/evpanda-go": "OCPP > Message inspection|OCPI > Misc",
-  "evpanda-labs/evpanda-node": "OCPP > Message inspection|OCPI > Misc",
-  "evpanda-labs/evpanda-py": "OCPP > Message inspection|OCPI > Misc",
   # Specialist tooling: retain the protocol primary, distinguish inspection,
   # developer tests and security research from libraries and certification.
   "dspace-group/dsv2gshark": "iso15118 > Message inspection",
@@ -450,20 +444,6 @@ ACCEPTED_PROTOCOL_LOSSES = {
 # metadata from Codeberg's API rather than freezing it here, and drops the
 # GitHub mirror left behind under the same name.
 REPO_OVERRIDES = {
-  # Capture is version-agnostic: the README uses /ocpi/2.2/ as an example,
-  # not a supported-version declaration. Preserve the service dependency too.
-  "evpanda-labs/evpanda-go": {
-    "ocpi_versions": "",
-    "description": "Go SDK for passive OCPP and OCPI traffic capture, with bounded buffering and batched delivery to the EVPanda ingestion API (API key required).",
-  },
-  "evpanda-labs/evpanda-node": {
-    "ocpi_versions": "",
-    "description": "Node.js SDK for passive OCPP and OCPI traffic capture, with bounded buffering and batched delivery to the EVPanda ingestion API (API key required).",
-  },
-  "evpanda-labs/evpanda-py": {
-    "ocpi_versions": "",
-    "description": "Python SDK for passive OCPP and OCPI traffic capture, with bounded buffering and batched delivery to the EVPanda ingestion API (API key required).",
-  },
   # The generated description does not say what sets it apart from the
   # dormant upstream it forks (#38).
   "enesismail/ocpp-go": {
@@ -2194,7 +2174,7 @@ def _curation(row):
 
 # --- Public JSON export ------------------------------------------------------
 
-PUBLIC_SCHEMA_VERSION = "1.0"
+PUBLIC_SCHEMA_VERSION = "1.1"
 PROJECTS_EXPORT = "projects.json"
 RESOURCES_EXPORT = "resources.json"
 PROJECT_FACTS_EXPORT = "project-facts.json"
@@ -2298,7 +2278,7 @@ def _relative(path, start="."):
 def write_manifest(export_dir, key, payload_path, input_paths, record_count):
   """Record one payload in `export_dir/manifest.json`, keeping the other entries.
 
-  `manifest.json` is `{"schema_version": "1.0", "payloads": {key: entry}}`, one
+  `manifest.json` is `{"schema_version": "1.1", "payloads": {key: entry}}`, one
   entry per payload (`projects`, `csms`, `resources`,
   `project_facts`), so each render refreshes its own
   entry only. An entry is `{"file", "sha256", "records", "inputs"}`: `file` is
