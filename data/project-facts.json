@@ -18,6 +18,21 @@
       ]
     },
     {
+      "checked_at": "2026-12-29",
+      "code_license": "proprietary",
+      "data_license": null,
+      "deployment": null,
+      "docs_url": null,
+      "pricing": null,
+      "pricing_url": null,
+      "project_id": "amolsurjuse/ocpp-service",
+      "source_model": "source_available",
+      "sources": [
+        "https://github.com/amolsurjuse/ocpp-service#readme",
+        "https://github.com/amolsurjuse/ocpp-service/blob/HEAD/LICENSE"
+      ]
+    },
+    {
       "checked_at": "2026-12-28",
       "code_license": "MIT",
       "data_license": null,
@@ -35,6 +50,23 @@
       ]
     },
     {
+      "checked_at": "2026-12-29",
+      "code_license": "GPL-3.0-only",
+      "data_license": null,
+      "deployment": [
+        "self_hosted"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "beep-technologies/esteban-ocpp",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/Beep-Technologies/esteban-ocpp#readme",
+        "https://github.com/Beep-Technologies/esteban-ocpp/blob/HEAD/LICENSE.md"
+      ]
+    },
+    {
       "checked_at": "2026-12-28",
       "code_license": "MIT",
       "data_license": null,
@@ -49,6 +81,104 @@
       "sources": [
         "https://github.com/c-jimenez/open-ocpp-simu#readme",
         "https://github.com/c-jimenez/open-ocpp-simu/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-29",
+      "code_license": "MIT",
+      "data_license": null,
+      "deployment": [
+        "local"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "chargepi/chargeflow",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/ChargePi/chargeflow#readme",
+        "https://github.com/ChargePi/chargeflow/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-29",
+      "code_license": "Apache-2.0",
+      "data_license": null,
+      "deployment": null,
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "chargex-consortium/ev-charge-seq-state",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/chargex-consortium/ev-charge-seq-state#readme",
+        "https://github.com/chargex-consortium/ev-charge-seq-state/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-29",
+      "code_license": "Apache-2.0",
+      "data_license": null,
+      "deployment": null,
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "charinev/unified-error-codes",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/charinev/unified-error-codes#readme",
+        "https://github.com/charinev/unified-error-codes/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-29",
+      "code_license": null,
+      "data_license": null,
+      "deployment": [
+        "self_hosted"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "codetics-software/ev-server-lite",
+      "source_model": "source_available",
+      "sources": [
+        "https://github.com/codetics-software/ev-server-lite#readme",
+        "https://github.com/codetics-software/ev-server-lite/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-29",
+      "code_license": "CC-BY-NC-4.0",
+      "data_license": null,
+      "deployment": [
+        "self_hosted"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "davbauer/ocpp-manager",
+      "source_model": "source_available",
+      "sources": [
+        "https://github.com/davbauer/ocpp-manager#readme",
+        "https://github.com/davbauer/ocpp-manager/blob/HEAD/LICENSE.md"
+      ]
+    },
+    {
+      "checked_at": "2026-12-29",
+      "code_license": "MIT",
+      "data_license": null,
+      "deployment": [
+        "local"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "dspace-group/dsv2gshark",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/dspace-group/dsV2Gshark#readme",
+        "https://github.com/dspace-group/dsV2Gshark/blob/HEAD/LICENSE"
       ]
     },
     {
@@ -70,6 +200,21 @@
       ]
     },
     {
+      "checked_at": "2026-12-29",
+      "code_license": "MIT",
+      "data_license": null,
+      "deployment": null,
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "elumobility/ocpi-python",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/elumobility/ocpi-python#readme",
+        "https://github.com/elumobility/ocpi-python/blob/HEAD/LICENSE"
+      ]
+    },
+    {
       "checked_at": "2026-12-28",
       "code_license": "MIT",
       "data_license": null,
@@ -87,6 +232,23 @@
       ]
     },
     {
+      "checked_at": "2026-12-29",
+      "code_license": "BUSL-1.1",
+      "data_license": null,
+      "deployment": [
+        "self_hosted"
+      ],
+      "docs_url": null,
+      "pricing": null,
+      "pricing_url": null,
+      "project_id": "evtivity/evtivity-csms",
+      "source_model": "source_available",
+      "sources": [
+        "https://github.com/EVtivity/evtivity-csms#readme",
+        "https://github.com/EVtivity/evtivity-csms/blob/HEAD/LICENSE.md"
+      ]
+    },
+    {
       "checked_at": "2026-12-28",
       "code_license": "Apache-2.0",
       "data_license": null,
@@ -99,6 +261,70 @@
       "sources": [
         "https://github.com/EVtivity/evtivity-ev-tester#readme",
         "https://github.com/EVtivity/evtivity-ev-tester/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-29",
+      "code_license": "BUSL-1.1",
+      "data_license": null,
+      "deployment": null,
+      "docs_url": null,
+      "pricing": null,
+      "pricing_url": null,
+      "project_id": "evtivity/evtivity-mobile-app",
+      "source_model": "source_available",
+      "sources": [
+        "https://github.com/EVtivity/evtivity-mobile-app#readme",
+        "https://github.com/EVtivity/evtivity-mobile-app/blob/HEAD/LICENSE.md"
+      ]
+    },
+    {
+      "checked_at": "2026-12-29",
+      "code_license": "Apache-2.0",
+      "data_license": null,
+      "deployment": [
+        "local"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "flowionab/charge-point-simulator",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/flowionab/charge-point-simulator#readme",
+        "https://github.com/flowionab/charge-point-simulator/blob/HEAD/LICENSE-APACHE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-29",
+      "code_license": "MIT",
+      "data_license": null,
+      "deployment": [
+        "local"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "idaholabresearch/acccs",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/IdahoLabResearch/AcCCS#readme",
+        "https://github.com/IdahoLabResearch/AcCCS/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-29",
+      "code_license": "Apache-2.0",
+      "data_license": null,
+      "deployment": null,
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "juherr/open-idro-directory",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/juherr/open-idro-directory#readme",
+        "https://github.com/juherr/open-idro-directory/blob/HEAD/LICENSE"
       ]
     },
     {
@@ -119,6 +345,21 @@
       ]
     },
     {
+      "checked_at": "2026-12-29",
+      "code_license": "MIT",
+      "data_license": null,
+      "deployment": null,
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "kamrangul87/autodun-ev-finder",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/kamrangul87/autodun-ev-finder#readme",
+        "https://github.com/kamrangul87/autodun-ev-finder/blob/HEAD/LICENSE"
+      ]
+    },
+    {
       "checked_at": "2026-12-28",
       "code_license": "GPL-3.0-only",
       "data_license": null,
@@ -134,6 +375,55 @@
       "sources": [
         "https://github.com/kwtycoon/kilowatt-tycoon#readme",
         "https://github.com/kwtycoon/kilowatt-tycoon/blob/HEAD/Cargo.toml"
+      ]
+    },
+    {
+      "checked_at": "2026-12-29",
+      "code_license": "MIT",
+      "data_license": "CC-BY-4.0",
+      "deployment": [
+        "hosted"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "megatony/swm-charge-finder",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/megatony/swm-charge-finder#readme",
+        "https://github.com/megatony/swm-charge-finder/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-29",
+      "code_license": "MIT",
+      "data_license": null,
+      "deployment": [
+        "self_hosted"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "michael-adler/ha-ocpp-relay",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/michael-adler/ha-ocpp-relay#readme",
+        "https://github.com/michael-adler/ha-ocpp-relay/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-29",
+      "code_license": "MIT",
+      "data_license": null,
+      "deployment": null,
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "mobilityhub-vn/ocpi-rs",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/mobilityhub-vn/ocpi-rs#readme",
+        "https://github.com/mobilityhub-vn/ocpi-rs/blob/HEAD/LICENSE"
       ]
     },
     {
@@ -172,6 +462,55 @@
       ]
     },
     {
+      "checked_at": "2026-12-29",
+      "code_license": "PolyForm-Noncommercial-1.0.0",
+      "data_license": null,
+      "deployment": null,
+      "docs_url": null,
+      "pricing": null,
+      "pricing_url": null,
+      "project_id": "nader0913/ocpp-rag",
+      "source_model": "source_available",
+      "sources": [
+        "https://github.com/nader0913/ocpp-rag#readme",
+        "https://github.com/nader0913/ocpp-rag/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-29",
+      "code_license": "Apache-2.0",
+      "data_license": null,
+      "deployment": [
+        "local"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "ocpp-debugkit/studio",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/ocpp-debugkit/studio#readme",
+        "https://github.com/ocpp-debugkit/studio/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-29",
+      "code_license": "Apache-2.0",
+      "data_license": null,
+      "deployment": [
+        "local"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "ocpp-debugkit/toolkit",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/ocpp-debugkit/toolkit#readme",
+        "https://github.com/ocpp-debugkit/toolkit/blob/HEAD/LICENSE"
+      ]
+    },
+    {
       "checked_at": "2026-12-28",
       "code_license": "Apache-2.0",
       "data_license": null,
@@ -186,6 +525,21 @@
       "sources": [
         "https://github.com/ocpptools/ocpptools#readme",
         "https://github.com/ocpptools/ocpptools/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-29",
+      "code_license": null,
+      "data_license": "CDLA-Permissive-2.0",
+      "deployment": null,
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "open-ev-data/open-ev-data-dataset",
+      "source_model": null,
+      "sources": [
+        "https://github.com/open-ev-data/open-ev-data-dataset#readme",
+        "https://github.com/open-ev-data/open-ev-data-dataset/blob/HEAD/LICENCE"
       ]
     },
     {
@@ -241,6 +595,21 @@
       ]
     },
     {
+      "checked_at": "2026-12-29",
+      "code_license": "Apache-2.0",
+      "data_license": null,
+      "deployment": null,
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "openleadr/openleadr-rs",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/OpenLEADR/openleadr-rs#readme",
+        "https://github.com/OpenLEADR/openleadr-rs/blob/HEAD/LICENSE-APACHE"
+      ]
+    },
+    {
       "checked_at": "2026-12-28",
       "code_license": "MIT",
       "data_license": null,
@@ -255,6 +624,23 @@
       "sources": [
         "https://github.com/otfabric/ocpp-interop#readme",
         "https://github.com/otfabric/ocpp-interop/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-29",
+      "code_license": "MIT",
+      "data_license": null,
+      "deployment": [
+        "local"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "ozgurbayram/ocppsimulator",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/ozgurbayram/OCPPSimulator#readme",
+        "https://github.com/ozgurbayram/OCPPSimulator/blob/HEAD/LICENSE"
       ]
     },
     {
@@ -273,6 +659,21 @@
       "sources": [
         "https://github.com/PlugSecure-Inc/ocpp-simulator-lab#readme",
         "https://github.com/PlugSecure-Inc/ocpp-simulator-lab/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-29",
+      "code_license": null,
+      "data_license": null,
+      "deployment": null,
+      "docs_url": null,
+      "pricing": null,
+      "pricing_url": null,
+      "project_id": "powerly-ev/open-ev-charge-android-app",
+      "source_model": "source_available",
+      "sources": [
+        "https://github.com/powerly-ev/open-ev-charge-android-app#readme",
+        "https://github.com/powerly-ev/open-ev-charge-android-app/blob/HEAD/LICENSE"
       ]
     },
     {
@@ -324,6 +725,23 @@
       "sources": [
         "https://github.com/road-labs/chargestation-one#readme",
         "https://github.com/road-labs/chargestation-one/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-29",
+      "code_license": "proprietary",
+      "data_license": null,
+      "deployment": [
+        "self_hosted"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "robeertm/ev-charge-tracker",
+      "source_model": "source_available",
+      "sources": [
+        "https://github.com/robeertm/ev-charge-tracker#readme",
+        "https://github.com/robeertm/ev-charge-tracker/blob/HEAD/LICENSE"
       ]
     },
     {
@@ -397,6 +815,23 @@
       ]
     },
     {
+      "checked_at": "2026-12-29",
+      "code_license": "AGPL-3.0-only",
+      "data_license": null,
+      "deployment": [
+        "self_hosted"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "srcfl/ftw",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/srcfl/ftw#readme",
+        "https://github.com/srcfl/ftw/blob/HEAD/LICENSE"
+      ]
+    },
+    {
       "checked_at": "2026-12-28",
       "code_license": "MIT",
       "data_license": null,
@@ -411,6 +846,86 @@
       "sources": [
         "https://github.com/tzi-app/tzi-OCTT#readme",
         "https://github.com/tzi-app/tzi-OCTT/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-29",
+      "code_license": null,
+      "data_license": null,
+      "deployment": null,
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "universaldevices/oadr30",
+      "source_model": "source_available",
+      "sources": [
+        "https://github.com/universaldevices/oadr30#readme",
+        "https://github.com/universaldevices/oadr30/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-29",
+      "code_license": null,
+      "data_license": "proprietary",
+      "deployment": null,
+      "docs_url": null,
+      "pricing": null,
+      "pricing_url": null,
+      "project_id": "vbalagovic/cars-dataset",
+      "source_model": null,
+      "sources": [
+        "https://github.com/vbalagovic/cars-dataset#readme"
+      ]
+    },
+    {
+      "checked_at": "2026-12-29",
+      "code_license": "GPL-3.0-only",
+      "data_license": null,
+      "deployment": [
+        "local"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "virta-ltd/charge-device-simulator",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/virta-ltd/charge-device-simulator#readme",
+        "https://github.com/virta-ltd/charge-device-simulator/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "checked_at": "2026-12-29",
+      "code_license": "BSD-3-Clause",
+      "data_license": null,
+      "deployment": [
+        "local"
+      ],
+      "docs_url": null,
+      "pricing": "free",
+      "pricing_url": null,
+      "project_id": "zach401/acnportal",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/zach401/acnportal#readme",
+        "https://github.com/zach401/acnportal/blob/HEAD/LICENSE.txt"
+      ]
+    },
+    {
+      "checked_at": "2026-12-29",
+      "code_license": "MIT",
+      "data_license": null,
+      "deployment": [
+        "local"
+      ],
+      "docs_url": null,
+      "pricing": null,
+      "pricing_url": null,
+      "project_id": "zeloscloud/zelos-extension-v2g",
+      "source_model": "open_source",
+      "sources": [
+        "https://github.com/zeloscloud/zelos-extension-v2g#readme",
+        "https://github.com/zeloscloud/zelos-extension-v2g/blob/HEAD/LICENSE"
       ]
     },
     {

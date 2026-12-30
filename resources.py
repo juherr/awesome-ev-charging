@@ -57,9 +57,11 @@ OSI_LICENSES = {
 OTHER_LICENSES = {
   "BUSL-1.1", "CC-BY-4.0", "CC-BY-NC-4.0", "CC-BY-SA-4.0", "CC0-1.0",
   "DL-DE-BY-2.0", "DL-DE-ZERO-2.0", "Elastic-2.0", "ODC-By-1.0", "ODbL-1.0",
-  "OGL-UK-3.0", "PDDL-1.0", "SSPL-1.0", "etalab-2.0",
+  "CDLA-Permissive-2.0", "OGL-UK-3.0", "PDDL-1.0", "PolyForm-Noncommercial-1.0.0",
+  "SSPL-1.0", "etalab-2.0",
 }
-# Not a licence but a sentinel: the terms were read, and they restrict reuse.
+# Not a licence but a sentinel: the terms were read, and they restrict use, modification
+# or redistribution. A custom licence that allows all three has no identifier: leave empty.
 PROPRIETARY = "proprietary"
 LICENSES = OSI_LICENSES | OTHER_LICENSES | {PROPRIETARY}
 

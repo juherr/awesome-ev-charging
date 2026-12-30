@@ -119,6 +119,42 @@
     {
       "categories": [
         {
+          "main": "Other",
+          "sub": "Analytics & data"
+        }
+      ],
+      "checked_at": "2026-12-30",
+      "code_license": null,
+      "data_license": "proprietary",
+      "deployment": [
+        "hosted"
+      ],
+      "description": "Commercial JSON:API service on the charging tariffs that drivers pay: price of a given charge by tariff and station, with tariff details, operators, e-mobility providers and charging stations, and live station availability for accounts with that access. API key required, 1,000 requests per minute by default; prices are on request, and the free demo has limited data and excludes commercial use. The terms forbid sharing the data without written consent, and restrict the caching of data you publish",
+      "docs_url": "https://chargeprice.github.io/chargeprice-api-docs/",
+      "id": "chargeprice-api",
+      "kind": "api",
+      "links": [
+        {
+          "text": "terms",
+          "url": "https://chargeprice.github.io/chargeprice-api-docs/terms.html"
+        }
+      ],
+      "name": "Chargeprice API",
+      "pricing": "paid",
+      "pricing_url": "https://chargeprice.github.io/chargeprice-api-docs/#how-to-get-access",
+      "repo": null,
+      "source_model": null,
+      "sources": [
+        "https://chargeprice.github.io/chargeprice-api-docs/",
+        "https://chargeprice.github.io/chargeprice-api-docs/terms.html",
+        "https://github.com/chargeprice/chargeprice-api-docs#readme"
+      ],
+      "status": "active",
+      "url": "https://chargeprice.github.io/chargeprice-api-docs/"
+    },
+    {
+      "categories": [
+        {
           "main": "OCPI",
           "sub": "Misc"
         }
