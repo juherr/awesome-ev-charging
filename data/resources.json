@@ -400,6 +400,37 @@
           "sub": "Misc"
         }
       ],
+      "checked_at": "2026-12-30",
+      "code_license": null,
+      "data_license": null,
+      "deployment": [
+        "hosted"
+      ],
+      "description": "Hosted roaming hub for CPOs and eMSPs over OCPI 2.2.1 and 2.3.0, with version translation, simulator-based onboarding tests, message validation and CDR reconciliation; contracts, invoices and payments remain between partners. Hub pricing is not published",
+      "docs_url": null,
+      "id": "evpanda",
+      "kind": "roaming_hub",
+      "links": [],
+      "name": "EVPanda",
+      "pricing": null,
+      "pricing_url": null,
+      "repo": null,
+      "source_model": null,
+      "sources": [
+        "https://evpanda.io/",
+        "https://evpanda.io/product",
+        "https://evpanda.io/terms"
+      ],
+      "status": "active",
+      "url": "https://evpanda.io/"
+    },
+    {
+      "categories": [
+        {
+          "main": "OCPI",
+          "sub": "Misc"
+        }
+      ],
       "checked_at": "2026-12-28",
       "code_license": null,
       "data_license": null,
