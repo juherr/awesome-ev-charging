@@ -2266,7 +2266,7 @@ def test_an_unreadable_codeberg_repo_keeps_its_last_published_record(
 
 @pytest.mark.parametrize("published, versions", [(True, "1.6,2.0.1"), (False, "")])
 def test_an_unreadable_codeberg_readme_keeps_the_published_versions(
-        tmp_path, monkeypatch, published, versions):
+        tmp_path, monkeypatch, capsys, published, versions):
     """Without a published record, the run still fails rather than publish none."""
     name = PUBLISHED["full_name"]
     publish(tmp_path, monkeypatch, *([PUBLISHED] if published else []))
@@ -2279,6 +2279,16 @@ def test_an_unreadable_codeberg_readme_keeps_the_published_versions(
     assert enriched[0]["ocpp_versions"] == versions
     assert enriched[0]["categories"] == "OCPP > Misc"
     assert cache[name]["signals"] == "a-signature-with-the-readme"
+    # Counted either way: `--restamp` is only safe after a run that read them all.
+    assert "README unreadable: 1 " in capsys.readouterr().out
+
+
+def test_an_unreadable_codeberg_readme_without_a_cached_answer_fails_the_run(tmp_path, monkeypatch):
+    """Carrying on would publish the repo without any category."""
+    publish(tmp_path, monkeypatch, PUBLISHED)
+    stub_readmes(monkeypatch, {PUBLISHED["full_name"]: None})
+    run_enrich(tmp_path, [repo(PUBLISHED["full_name"], html_url=PUBLISHED["url"])],
+               lambda row, readme: pytest.fail("nothing to ask the backend"), expect_exit=True)
 
 
 def test_ingest_keeps_the_previous_csv_when_a_codeberg_repo_is_unreadable(tmp_path, monkeypatch):

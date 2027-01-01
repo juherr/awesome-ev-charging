@@ -1892,7 +1892,7 @@ def enrich(args):
       sys.exit(1)
   budget = args.max_llm_calls
   asked = written = 0
-  reused = restamped = classified = failed = unreadable = deferred = 0
+  reused = restamped = classified = failed = unreadable = recovered = deferred = 0
   with open(args.out, "w", encoding="utf-8", newline="") as f:
     writer = csv.DictWriter(f, fieldnames=CSV_FIELDS + ["categories", "ocpp_versions", "ocpi_versions"])
     writer.writeheader()
@@ -1926,13 +1926,14 @@ def enrich(args):
         # codeberg_record, keep what the last export published.
         published = (published_project(row["full_name"])
                      if (row.get("html_url") or "").startswith(CODEBERG_WEB) else {})
-        if published:
+        # Without a usable answer in the cache there is no category to keep: fail.
+        if published and row["categories"]:
+          recovered += 1
           for field in ("ocpp_versions", "ocpi_versions"):
             row[field] = ",".join(published.get(field) or [])
           print(f"::warning::Could not read the README of {row['full_name']} on Codeberg; "
                 "keeping its last published versions.")
-        else:
-          unreadable += 1
+        unreadable += 1
         tag = "⚠️  README unreadable"
       elif (prev and signature_matches(prev, signature)
             and ((prev.get("categories") or "").strip()
@@ -2045,8 +2046,8 @@ def enrich(args):
   # metadata. The cache is already saved, so a rerun only pays for what is
   # left. A 404 is not this — no README is a fact about the repo. Nor is a
   # Codeberg repo already published: it kept its versions above.
-  if unreadable:
-    print(f"❌ {unreadable} README(s) could not be read (rate limit or GitHub "
+  if unreadable > recovered:
+    print(f"❌ {unreadable - recovered} README(s) could not be read (rate limit or GitHub "
           f"error) — refusing to publish their protocol versions as empty. "
           f"Re-run once GitHub answers.")
     sys.exit(1)
