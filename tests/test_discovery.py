@@ -537,9 +537,46 @@ def test_report_lists_each_status_with_its_fields(fork_http):
     ]:
         assert line in report
     headings = [l for l in report.splitlines() if l.startswith("## ")]
-    assert headings == ["## Summary", "## Failed sources",
+    assert headings == ["## Summary", "## Coverage across lists", "## Failed sources",
                         "## Hand-listed repositories to check", "## New", "## Changed",
                         "## Unavailable", "## Excluded", "## Existing"]
+
+
+def linked(status, name, *sources, kind="repo"):
+    return discovery.Result(status, kind, name, list(sources), {})
+
+
+def test_the_coverage_puts_the_most_linked_candidates_to_review_first():
+    results = [linked("new", "a/one", "x"), linked("new", "a/two", "x", "y"),
+               linked("changed", "a/three", "x", "y", "z"), linked("existing", "a/four", "x", "y"),
+               linked("excluded", "a/five", "x", "y"),
+               linked("new", "https://e.example", "y", "z", kind="url")]
+    report = discovery.render_report(results, ["z", "x", "y"], {})
+    section = report.split("## Coverage across lists\n\n")[1].split("\n\n## ")[0]
+    assert section.splitlines() == [
+        "| Source | Candidates | Linked by no other list |", "| --- | --- | --- |",
+        "| x | 5 | 1 |", "| y | 5 | 0 |", "| z | 2 | 0 |", "",
+        "5 candidates are linked by several lists. Those to review:", "",
+        "- [a/three](https://github.com/a/three): changed (sources: x, y, z)",
+        "- [a/two](https://github.com/a/two): new (sources: x, y)",
+        "- <https://e.example>: new (sources: y, z)"]
+
+
+def test_the_coverage_ignores_a_failed_source_that_a_result_names():
+    results = [linked("new", "a/one", "failed", "x"), linked("new", "a/two", "failed", "x", "y"),
+               linked("new", "a/three", "failed")]
+    report = discovery.render_report(results, ["x", "y", "failed"], {"failed": "not found"})
+    section = report.split("## Coverage across lists\n\n")[1].split("\n\n## ")[0]
+    assert section.splitlines() == [
+        "| Source | Candidates | Linked by no other list |", "| --- | --- | --- |",
+        "| x | 2 | 1 |", "| y | 1 | 0 |", "",
+        "1 candidates are linked by several lists. Those to review:", "",
+        "- [a/two](https://github.com/a/two): new (sources: x, y)"]
+
+
+def test_one_readable_list_has_no_coverage_to_compare():
+    report = discovery.render_report([linked("new", "a/one", "x")], ["x", "y"], {"y": "not found"})
+    assert discovery.COVERAGE_SECTION not in report
 
 
 def test_report_is_byte_identical_across_runs(fork_http):
@@ -741,7 +778,7 @@ def test_issue_body_over_the_limit_keeps_the_counts_and_actionable_sections():
     assert body.startswith("<!-- discovery-report -->\n")
     assert "| new | 1 | 0 |" in body
     headings = [l for l in body.splitlines() if l.startswith("## ")]
-    assert headings == ["## Summary", "## New", "## Changed", "## Unavailable"]
+    assert headings == ["## Summary", "## Failed sources", "## New", "## Changed", "## Unavailable"]
     for title in ("new", "changed", "unavailable"):
         assert all(f"- {title} item {i}" in body for i in range(2))
     assert "- new item 2" in body
@@ -758,6 +795,25 @@ def test_issue_body_keeps_whole_sections_while_they_fit():
     assert "- unavailable item 0" in body
     assert "- unavailable item 399" not in body
     assert "## Excluded" not in body and "## Existing" not in body
+
+
+def test_a_large_coverage_hides_no_alert_and_no_candidate_section():
+    results = [linked("unavailable", f"a/repo-{i:04}", "x", "y") for i in range(1000)]
+    for r in results:
+        r.reason = "not found"
+    report = discovery.render_report([linked("new", "b/new", "x"), *results], ["x", "y", "z"],
+                                     {"z": "not found"}, [("c/gone", "deleted")], ["- <https://e.example>: 404"])
+    body = discovery.issue_body(report, WORKFLOW_URL)
+    assert len(report) > 65536 >= len(body)
+    assert [l for l in body.splitlines() if l.startswith("## ")] == [
+        "## Summary", "## Failed sources", "## Hand-listed repositories to check",
+        "## Cited pages to check", "## Coverage across lists", "## New", "## Changed", "## Unavailable"]
+    for kept in ("- `z`: not found", "- c/gone: deleted", "- <https://e.example>: 404", "b/new"):
+        assert kept in body
+    coverage = body.split("## Coverage across lists\n")[1].split("\n## ")[0]
+    assert "a/repo-0049" in coverage and "a/repo-0050" not in coverage
+    assert "950 more in the full report." in coverage
+    assert "a/repo-0999" in report.split("## Coverage across lists\n")[1].split("\n## ")[0]
 
 
 def test_issue_body_never_exceeds_the_limit_even_for_one_huge_section():

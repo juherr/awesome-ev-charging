@@ -484,10 +484,14 @@ def _field(label, value):
   return f"- {label}: {_text(value)}".rstrip()
 
 
+def _repo_link(r):
+  return f"[{r.name}]({(r.data or {}).get('html_url') or 'https://github.com/' + r.name})"
+
+
 def _new_repo(r):
   data = r.data or {}
   archived = data.get("archived")
-  lines = [f"#### [{r.name}]({data.get('html_url') or 'https://github.com/' + r.name})", "",
+  lines = [f"#### {_repo_link(r)}", "",
            _field("Sources", ", ".join(r.sources)),
            _field("Description", data.get("description")),
            _field("Archived", None if archived is None else ("yes" if archived else "no")),
@@ -500,6 +504,30 @@ def _new_repo(r):
 
 def _section(title, lines):
   return [f"## {title}", "", *(lines or ["None."]), ""]
+
+
+COVERAGE_SECTION = "Coverage across lists"
+FAILED_SECTION = "Failed sources"
+
+
+def _coverage(results, source_names):
+  """How the lists overlap: what each one alone links, and the untracked shared candidates.
+
+  A candidate that several lists link is the first one to review. An `existing` one
+  only counts: the catalogue already has it. Only `source_names`, the lists that were
+  read, count as sources, whatever else a result names.
+  """
+  linked = [(r, [s for s in r.sources if s in source_names]) for r in results]
+  lines = ["| Source | Candidates | Linked by no other list |", "| --- | --- | --- |"]
+  for name in source_names:
+    counts = [len(sources) for _, sources in linked if name in sources]
+    lines.append(f"| {name} | {len(counts)} | {counts.count(1)} |")
+  shared = [(r, sources) for r, sources in linked if len(sources) > 1]
+  lines += ["", f"{len(shared)} candidates are linked by several lists. Those to review:", ""]
+  review = sorted(((r, sources) for r, sources in shared if r.status not in ("existing", "excluded")),
+                  key=lambda c: (-len(c[1]), STATUSES.index(c[0].status), c[0].name.lower()))
+  return lines + ([f"- {f'<{r.name}>' if r.kind == 'url' else _repo_link(r)}: {r.status} "
+                   f"(sources: {', '.join(sources)})" for r, sources in review] or ["None."])
 
 
 HAND_LISTED_SECTION = "Hand-listed repositories to check"
@@ -523,7 +551,10 @@ def render_report(results, source_names, failures, hand_listed=(), page_lines=No
   out += [f"| {n} | " + " | ".join(str(sum(n in r.sources for r in by[s])) for s in STATUSES) + " |"
           for n in sorted(source_names) if n not in failures]
   out.append("")
-  out += _section("Failed sources", [f"- `{n}`: {failures[n]}" for n in sorted(failures)])
+  read = [n for n in sorted(source_names) if n not in failures]
+  if len(read) > 1:
+    out += _section(COVERAGE_SECTION, _coverage(results, read))
+  out += _section(FAILED_SECTION, [f"- `{n}`: {failures[n]}" for n in sorted(failures)])
   out += _section(HAND_LISTED_SECTION, [f"- {name}: {problem}" for name, problem in hand_listed])
   if page_lines is not None:
     out += _section(PAGES_SECTION, [_text_links(line) for line in page_lines])
@@ -549,7 +580,21 @@ def render_report(results, source_names, failures, hand_listed=(), page_lines=No
 ISSUE_MARKER = "<!-- discovery-report -->"
 ISSUE_BODY_LIMIT = 65536  # GitHub's maximum issue body length, in characters
 # Kept, in this order, when the whole report does not fit in the issue body.
-ISSUE_SECTIONS = ("Summary", HAND_LISTED_SECTION, PAGES_SECTION, "New", "Changed", "Unavailable")
+# The short alerts come first, so that no long list can push them out.
+ISSUE_SECTIONS = ("Summary", FAILED_SECTION, HAND_LISTED_SECTION, PAGES_SECTION, COVERAGE_SECTION,
+                  "New", "Changed", "Unavailable")
+# The shared candidates that a truncated body lists; the full report has them all.
+ISSUE_COVERAGE_PREVIEW = 50
+
+
+def _coverage_preview(text):
+  """The coverage section with its first `ISSUE_COVERAGE_PREVIEW` candidates."""
+  lines = text.splitlines(keepends=True)
+  items = [i for i, line in enumerate(lines) if line.startswith("- ")]
+  extra = len(items) - ISSUE_COVERAGE_PREVIEW
+  if extra <= 0:
+    return text
+  return "".join(lines[:items[ISSUE_COVERAGE_PREVIEW]]) + f"\n{extra} more in the full report.\n\n"
 
 
 def _report_sections(report):
@@ -568,7 +613,7 @@ def issue_body(report, workflow_url, limit=ISSUE_BODY_LIMIT):
   Depends only on its arguments, and `workflow_url` is the same for every run,
   so an unchanged report gives an unchanged body. When the whole report does
   not fit, keep its preamble, the counts and the actionable sections
-  (`ISSUE_SECTIONS`), whole while they fit; the first one that does not fit is
+  (`ISSUE_SECTIONS`, the coverage as a preview), whole while they fit; the first one that does not fit is
   cut on a line boundary, the rest dropped, and a closing line points at the
   workflow's artifacts.
   """
@@ -584,6 +629,8 @@ def issue_body(report, workflow_url, limit=ISSUE_BODY_LIMIT):
   if len(head) > budget:
     raise ValueError(f"an issue body limit of {limit} cannot hold the marker and the note")
   sections = dict(_report_sections(report))
+  if COVERAGE_SECTION in sections:
+    sections[COVERAGE_SECTION] = _coverage_preview(sections[COVERAGE_SECTION])
   kept = head
   for title in ("", *ISSUE_SECTIONS):
     text = sections.get(title, "")

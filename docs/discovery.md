@@ -210,6 +210,10 @@ bytes and a re-run adds nothing to review. Sections:
 
 - **Summary**: counts per status for repositories and other URLs, then per
   source.
+- **Coverage across lists**, when at least two sources were read: per source, how
+  many candidates it links and how many no other list does, then the candidates to
+  review that several lists link, the most linked first. Being in several lists is a
+  hint to review it first, not a reason to add it.
 - **Failed sources**: name and reason.
 - **Hand-listed repositories to check**: name and problem (see above).
 - **Cited pages to check**, with `--check-pages` only: each page that is gone or
@@ -241,10 +245,11 @@ external lists ». Its body, written by `discovery.py --issue-body <path>
 to the workflow (each run's `discovery-report` artifact holds the full
 report), then the report. Nothing in it is specific to a run, so an unchanged
 report gives an unchanged body. When the report is longer than GitHub's
-65,536 characters, the body keeps the summary and the `Hand-listed
-repositories to check`, `Cited pages to check`, `New`, `Changed` and `Unavailable` sections, whole while they fit, cut on a line boundary
-otherwise, and ends with a line pointing at the workflow's artifacts for the
-full report.
+65,536 characters, the body keeps the summary, then the `Failed sources`,
+`Hand-listed repositories to check`, `Cited pages to check`, `Coverage across
+lists` (its first 50 shared candidates), `New`, `Changed` and `Unavailable`
+sections, whole while they fit, cut on a line boundary otherwise, and ends with
+a line pointing at the workflow's artifacts for the full report.
 
 The issue is created once, then its body is edited only when it differs from
 the new one; the workflow never comments, closes or reopens it. Closing it is
@@ -281,5 +286,4 @@ the bot pings no one and links no other issue. The job's token holds
   [Workflow and artifact](#workflow-and-artifact)).
 - No suggested category for a new candidate: the classifier runs when the
   candidate is added through `add-project`. Tracked in #140.
-- No comparison across several lists: the configuration has one source so
-  far. Tracked in #139.
+- The comparison across several lists came with the second source, in #139.
