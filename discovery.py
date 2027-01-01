@@ -507,6 +507,7 @@ def _section(title, lines):
 
 
 COVERAGE_SECTION = "Coverage across lists"
+FAILED_SECTION = "Failed sources"
 
 
 def _coverage(results, source_names):
@@ -553,7 +554,7 @@ def render_report(results, source_names, failures, hand_listed=(), page_lines=No
   read = [n for n in sorted(source_names) if n not in failures]
   if len(read) > 1:
     out += _section(COVERAGE_SECTION, _coverage(results, read))
-  out += _section("Failed sources", [f"- `{n}`: {failures[n]}" for n in sorted(failures)])
+  out += _section(FAILED_SECTION, [f"- `{n}`: {failures[n]}" for n in sorted(failures)])
   out += _section(HAND_LISTED_SECTION, [f"- {name}: {problem}" for name, problem in hand_listed])
   if page_lines is not None:
     out += _section(PAGES_SECTION, [_text_links(line) for line in page_lines])
@@ -579,7 +580,21 @@ def render_report(results, source_names, failures, hand_listed=(), page_lines=No
 ISSUE_MARKER = "<!-- discovery-report -->"
 ISSUE_BODY_LIMIT = 65536  # GitHub's maximum issue body length, in characters
 # Kept, in this order, when the whole report does not fit in the issue body.
-ISSUE_SECTIONS = ("Summary", COVERAGE_SECTION, HAND_LISTED_SECTION, PAGES_SECTION, "New", "Changed", "Unavailable")
+# The short alerts come first, so that no long list can push them out.
+ISSUE_SECTIONS = ("Summary", FAILED_SECTION, HAND_LISTED_SECTION, PAGES_SECTION, COVERAGE_SECTION,
+                  "New", "Changed", "Unavailable")
+# The shared candidates that a truncated body lists; the full report has them all.
+ISSUE_COVERAGE_PREVIEW = 50
+
+
+def _coverage_preview(text):
+  """The coverage section with its first `ISSUE_COVERAGE_PREVIEW` candidates."""
+  lines = text.splitlines(keepends=True)
+  items = [i for i, line in enumerate(lines) if line.startswith("- ")]
+  extra = len(items) - ISSUE_COVERAGE_PREVIEW
+  if extra <= 0:
+    return text
+  return "".join(lines[:items[ISSUE_COVERAGE_PREVIEW]]) + f"\n{extra} more in the full report.\n\n"
 
 
 def _report_sections(report):
@@ -598,7 +613,7 @@ def issue_body(report, workflow_url, limit=ISSUE_BODY_LIMIT):
   Depends only on its arguments, and `workflow_url` is the same for every run,
   so an unchanged report gives an unchanged body. When the whole report does
   not fit, keep its preamble, the counts and the actionable sections
-  (`ISSUE_SECTIONS`), whole while they fit; the first one that does not fit is
+  (`ISSUE_SECTIONS`, the coverage as a preview), whole while they fit; the first one that does not fit is
   cut on a line boundary, the rest dropped, and a closing line points at the
   workflow's artifacts.
   """
@@ -614,6 +629,8 @@ def issue_body(report, workflow_url, limit=ISSUE_BODY_LIMIT):
   if len(head) > budget:
     raise ValueError(f"an issue body limit of {limit} cannot hold the marker and the note")
   sections = dict(_report_sections(report))
+  if COVERAGE_SECTION in sections:
+    sections[COVERAGE_SECTION] = _coverage_preview(sections[COVERAGE_SECTION])
   kept = head
   for title in ("", *ISSUE_SECTIONS):
     text = sections.get(title, "")

@@ -245,10 +245,11 @@ external lists ». Its body, written by `discovery.py --issue-body <path>
 to the workflow (each run's `discovery-report` artifact holds the full
 report), then the report. Nothing in it is specific to a run, so an unchanged
 report gives an unchanged body. When the report is longer than GitHub's
-65,536 characters, the body keeps the summary and the `Coverage across lists`, `Hand-listed
-repositories to check`, `Cited pages to check`, `New`, `Changed` and `Unavailable` sections, whole while they fit, cut on a line boundary
-otherwise, and ends with a line pointing at the workflow's artifacts for the
-full report.
+65,536 characters, the body keeps the summary, then the `Failed sources`,
+`Hand-listed repositories to check`, `Cited pages to check`, `Coverage across
+lists` (its first 50 shared candidates), `New`, `Changed` and `Unavailable`
+sections, whole while they fit, cut on a line boundary otherwise, and ends with
+a line pointing at the workflow's artifacts for the full report.
 
 The issue is created once, then its body is edited only when it differs from
 the new one; the workflow never comments, closes or reopens it. Closing it is
