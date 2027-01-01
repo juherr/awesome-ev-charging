@@ -146,6 +146,8 @@ ADDITIONAL_REPOS = {
 # curation itself: `_promotion` lifts them into the selection.
 CODEBERG_API = "https://codeberg.org/api/v1"
 CODEBERG_WEB = "https://codeberg.org/"
+# The last published listing, read when a repository cannot be.
+PUBLISHED_PROJECTS = "data/projects.json"
 CODEBERG_REPOS = {
   "slash909uk/ocpp-domoticz-bridge",
   "ikarius/httpie-ocpi-auth",
@@ -653,6 +655,20 @@ def fetch_readme_content(repo_full_name, headers, html_url=None):
 # Every Codeberg request goes out with empty headers: the GitHub token the rest
 # of the pipeline carries must never leave for another host.
 
+class CodebergUnreadable(Exception):
+  """Codeberg answered neither with the data nor with a 404."""
+
+
+def published_project(full_name):
+  """The repository's record in the committed `data/projects.json`, or {}."""
+  try:
+    with open(PUBLISHED_PROJECTS, encoding="utf-8") as f:
+      projects = json.load(f)["projects"]
+  except (OSError, ValueError, KeyError):
+    return {}
+  return next((p for p in projects if p["full_name"].lower() == full_name.lower()), {})
+
+
 _README_FILE = re.compile(r"readme(\.\w+)?", re.IGNORECASE)
 
 
@@ -685,8 +701,8 @@ def codeberg_last_commit(full_name, obj):
   """Return the UTC date of the last commit on a Codeberg repo's default branch.
 
   `""` when there is none to read (an empty repository, or a branch answering
-  404). Any other failure aborts the run, like an unreadable repository: the
-  date decides dormancy, and a row without it would read as active.
+  404). Any other failure makes the repository unreadable: the date decides
+  dormancy, and a row without it would read as active.
   """
   branch = obj.get("default_branch")
   if obj.get("empty") or not branch:
@@ -694,8 +710,7 @@ def codeberg_last_commit(full_name, obj):
   data = github_request_cached(f"{CODEBERG_API}/repos/{full_name}/branches/{branch}",
                                headers={}, missing={})
   if data is None:
-    raise SystemExit(f"❌ Could not read the {branch} branch of {full_name} from "
-                     "Codeberg; aborting before the output CSV is written.")
+    raise CodebergUnreadable(f"the {branch} branch of {full_name}")
   return _utc_z((data.get("commit") or {}).get("timestamp")) or ""
 
 
@@ -703,21 +718,31 @@ def codeberg_record(full_name):
   """Build the CSV record of a Codeberg repository, or None if it was deleted.
 
   `pushed_at` is the last commit on the default branch, `updated_at` the
-  repository's last known modification. Any failure other than a 404 aborts
-  the run: skipping the repo would drop it from the listing at the next render,
-  since its GitHub mirror is excluded.
+  repository's last known modification. On any failure other than a 404 the
+  last published record stands in, with a warning: skipping the repo would drop
+  it from the listing at the next render, since its GitHub mirror is excluded.
+  A repository never published has no such record, and aborts the run.
   """
   gone = object()
-  obj = github_request_cached(f"{CODEBERG_API}/repos/{full_name}", headers={}, missing=gone)
-  if obj is gone:
-    print(f"::warning::{full_name} is gone from Codeberg (404); skipping it.")
-    return None
-  if obj is None:
-    raise SystemExit(f"❌ Could not read {full_name} from Codeberg; "
-                     "aborting before the output CSV is written.")
-  if not obj:
-    return None
-  github_shaped = dict(forgejo_repo_as_github(obj), pushed_at=codeberg_last_commit(full_name, obj))
+  try:
+    obj = github_request_cached(f"{CODEBERG_API}/repos/{full_name}", headers={}, missing=gone)
+    if obj is gone:
+      print(f"::warning::{full_name} is gone from Codeberg (404); skipping it.")
+      return None
+    if obj is None:
+      raise CodebergUnreadable(full_name)
+    if not obj:
+      return None
+    github_shaped = dict(forgejo_repo_as_github(obj),
+                         pushed_at=codeberg_last_commit(full_name, obj))
+  except CodebergUnreadable as e:
+    published = published_project(full_name)
+    if not published:
+      raise SystemExit(f"❌ Could not read {e} from Codeberg, and {PUBLISHED_PROJECTS} has no "
+                       "record of it; aborting before the output CSV is written.")
+    print(f"::warning::Could not read {e} from Codeberg; keeping its last published record.")
+    github_shaped = dict(published, html_url=published["url"], license=None,
+                         stargazers_count=published["stars"], forks_count=published["forks"])
   return build_repo_record(github_shaped, "codeberg", set(), set())
 
 
@@ -1867,7 +1892,7 @@ def enrich(args):
       sys.exit(1)
   budget = args.max_llm_calls
   asked = written = 0
-  reused = restamped = classified = failed = unreadable = deferred = 0
+  reused = restamped = classified = failed = unreadable = recovered = deferred = 0
   with open(args.out, "w", encoding="utf-8", newline="") as f:
     writer = csv.DictWriter(f, fieldnames=CSV_FIELDS + ["categories", "ocpp_versions", "ocpi_versions"])
     writer.writeheader()
@@ -1897,6 +1922,17 @@ def enrich(args):
         row["categories"] = stale.get("categories", "")
         description = stale.get("description", "")
         cacheable = False
+        # Codeberg can refuse our requests for good, which no rerun fixes: like
+        # codeberg_record, keep what the last export published.
+        published = (published_project(row["full_name"])
+                     if (row.get("html_url") or "").startswith(CODEBERG_WEB) else {})
+        # Without a usable answer in the cache there is no category to keep: fail.
+        if published and row["categories"]:
+          recovered += 1
+          for field in ("ocpp_versions", "ocpi_versions"):
+            row[field] = ",".join(published.get(field) or [])
+          print(f"::warning::Could not read the README of {row['full_name']} on Codeberg; "
+                "keeping its last published versions.")
         unreadable += 1
         tag = "⚠️  README unreadable"
       elif (prev and signature_matches(prev, signature)
@@ -2008,9 +2044,10 @@ def enrich(args):
   # the README alone and cached nowhere, so carrying on would render that
   # repo without them: a transient GitHub failure published as empty
   # metadata. The cache is already saved, so a rerun only pays for what is
-  # left. A 404 is not this — no README is a fact about the repo.
-  if unreadable:
-    print(f"❌ {unreadable} README(s) could not be read (rate limit or GitHub "
+  # left. A 404 is not this — no README is a fact about the repo. Nor is a
+  # Codeberg repo already published: it kept its versions above.
+  if unreadable > recovered:
+    print(f"❌ {unreadable - recovered} README(s) could not be read (rate limit or GitHub "
           f"error) — refusing to publish their protocol versions as empty. "
           f"Re-run once GitHub answers.")
     sys.exit(1)

@@ -2161,7 +2161,8 @@ def test_a_codeberg_repo_without_commits_has_no_push_date(tmp_path, monkeypatch,
 @pytest.mark.parametrize("branch_response", [FakeResponse(503), FakeResponse(429)])
 def test_an_unreadable_codeberg_branch_fails_the_run(tmp_path, monkeypatch, branch_response):
     """Writing the row without its push date would publish a dormancy verdict
-    nothing supports; abort like an unreadable repo does."""
+    nothing supports; abort like an unreadable, never published repo does."""
+    monkeypatch.setattr(pipeline, "PUBLISHED_PROJECTS", str(tmp_path / "none.json"))
     stub_codeberg(monkeypatch, tmp_path, {
         REPO_URL: FakeJsonResponse(200, FORGEJO_REPO), BRANCH_URL: branch_response})
     with pytest.raises(SystemExit, match="slash909uk/ocpp-domoticz-bridge"):
@@ -2227,6 +2228,67 @@ def test_an_unreadable_codeberg_repo_fails_the_run(tmp_path, monkeypatch, get):
     monkeypatch.setattr(pipeline.requests, "get", get)
     with pytest.raises(SystemExit, match="acme/bridge"):
         pipeline.codeberg_record("acme/bridge")
+
+
+PUBLISHED = {
+    "full_name": "slash909uk/ocpp-domoticz-bridge", "description": "Published.",
+    "url": "https://codeberg.org/slash909uk/ocpp-domoticz-bridge", "language": "Python",
+    "license": None, "stars": 4, "forks": 2, "topics": ["ocpp"], "archived": False,
+    "pushed_at": "2020-01-01T00:00:00Z", "updated_at": "2020-02-01T00:00:00Z",
+    "ocpp_versions": ["1.6", "2.0.1"], "ocpi_versions": None,
+}
+
+
+def publish(tmp_path, monkeypatch, *projects):
+    path = tmp_path / "projects.json"
+    path.write_text(pipeline.json.dumps({"projects": projects}), encoding="utf-8")
+    monkeypatch.setattr(pipeline, "PUBLISHED_PROJECTS", str(path))
+
+
+@pytest.mark.parametrize("routes", [
+    {REPO_URL: FakeResponse(403)},
+    {REPO_URL: FakeJsonResponse(200, FORGEJO_REPO), BRANCH_URL: FakeResponse(403)},
+])
+def test_an_unreadable_codeberg_repo_keeps_its_last_published_record(
+        tmp_path, monkeypatch, capsys, routes):
+    stub_codeberg(monkeypatch, tmp_path, routes)
+    publish(tmp_path, monkeypatch, PUBLISHED)
+    record = pipeline.codeberg_record("slash909uk/ocpp-domoticz-bridge")
+    assert set(record) == set(pipeline.CSV_FIELDS)
+    assert (record["stars"], record["forks"], record["topics"]) == (4, 2, "ocpp")
+    assert record["html_url"] == PUBLISHED["url"]
+    assert record["license"] == "N/A"
+    assert record["source"] == "codeberg"
+    # Dormancy still ages: it is computed now, from the published push date.
+    assert (record["pushed_at"], record["dormant"]) == (PUBLISHED["pushed_at"], "true")
+    assert "::warning::Could not read" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("published, versions", [(True, "1.6,2.0.1"), (False, "")])
+def test_an_unreadable_codeberg_readme_keeps_the_published_versions(
+        tmp_path, monkeypatch, capsys, published, versions):
+    """Without a published record, the run still fails rather than publish none."""
+    name = PUBLISHED["full_name"]
+    publish(tmp_path, monkeypatch, *([PUBLISHED] if published else []))
+    stub_readmes(monkeypatch, {name: None})
+    previous = cached(name, "OCPP > Misc", signals="a-signature-with-the-readme")
+    enriched, cache = run_enrich(
+        tmp_path, [repo(name, html_url=PUBLISHED["url"])],
+        lambda row, readme: pytest.fail("nothing to ask the backend"),
+        cache=[previous], expect_exit=not published)
+    assert enriched[0]["ocpp_versions"] == versions
+    assert enriched[0]["categories"] == "OCPP > Misc"
+    assert cache[name]["signals"] == "a-signature-with-the-readme"
+    # Counted either way: `--restamp` is only safe after a run that read them all.
+    assert "README unreadable: 1 " in capsys.readouterr().out
+
+
+def test_an_unreadable_codeberg_readme_without_a_cached_answer_fails_the_run(tmp_path, monkeypatch):
+    """Carrying on would publish the repo without any category."""
+    publish(tmp_path, monkeypatch, PUBLISHED)
+    stub_readmes(monkeypatch, {PUBLISHED["full_name"]: None})
+    run_enrich(tmp_path, [repo(PUBLISHED["full_name"], html_url=PUBLISHED["url"])],
+               lambda row, readme: pytest.fail("nothing to ask the backend"), expect_exit=True)
 
 
 def test_ingest_keeps_the_previous_csv_when_a_codeberg_repo_is_unreadable(tmp_path, monkeypatch):
