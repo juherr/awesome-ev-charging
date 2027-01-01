@@ -129,7 +129,7 @@
       "deployment": [
         "hosted"
       ],
-      "description": "Commercial JSON:API service on the charging tariffs that drivers pay: price of a given charge by tariff and station, with tariff details, operators, e-mobility providers and charging stations, and live station availability for accounts with that access. API key required, 1,000 requests per minute by default and 400 on the price and tariff detail endpoints; prices are on request, and the free demo has limited data and excludes commercial use. The terms forbid sharing the data without written consent, and restrict the caching of data you publish",
+      "description": "Commercial JSON:API service on the charging tariffs that drivers pay: price of a given charge by tariff and station, with tariff details, operators, e-mobility providers and charging stations, and live station availability for accounts with that access. API key required, 1,000 requests per minute by default; prices are on request, and the free demo has limited data and excludes commercial use. The terms forbid sharing the data without written consent, and restrict the caching of data you publish",
       "docs_url": "https://chargeprice.github.io/chargeprice-api-docs/",
       "id": "chargeprice-api",
       "kind": "api",
